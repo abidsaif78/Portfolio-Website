@@ -18,6 +18,7 @@ import ServicesSection from './components/ServicesSection';
 import TestimonialsSection from './components/TestimonialsSection';
 import ContactSection from './components/ContactSection';
 import Cursor from './components/Cursor';
+import UxExtras from './components/UxExtras';
 
 const AdminApp = lazy(() => import('./admin/Login'));
 const SECTIONS = {
@@ -93,6 +94,7 @@ function PortfolioApp() {
       </Helmet>
       <SmoothScroll>
         <Cursor />
+        <UxExtras />
         <Navigation />
         <main style={{ position: 'relative', zIndex: 1 }}>
           <Hero />
