@@ -2163,7 +2163,8 @@
       "formSentText": "Thank you. Abid will get back to you within 24 hours.",
       "formOpenedTitle": "Almost done",
       "formOpenedText": "Your email app should now be open. Press send there to deliver the message.",
-      "formFailed": "The message could not be sent. Please email directly:"
+      "formFailed": "The message could not be sent. Please email directly:",
+      "navResume": "Resume"
     }
   },
   "ar": {
@@ -4330,7 +4331,8 @@
       "formSentText": "شكراً لك. سيتواصل معك عابد خلال 24 ساعة.",
       "formOpenedTitle": "خطوة أخيرة",
       "formOpenedText": "يُفترض أن تطبيق البريد قد فُتح. اضغط إرسال هناك لتصل رسالتك.",
-      "formFailed": "تعذر إرسال الرسالة. راسلني مباشرة:"
+      "formFailed": "تعذر إرسال الرسالة. راسلني مباشرة:",
+      "navResume": "السيرة الذاتية"
     }
   },
   "savedStyles": [],

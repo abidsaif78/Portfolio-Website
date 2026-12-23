@@ -59,6 +59,7 @@ export default function Navigation() {
   const allLinks = [
     { label: t.navWork, href: '#work' }, { label: t.navExperience, href: '#experience' },
     { label: t.navAbout, href: '#about' }, { label: t.navContact, href: '#contact' },
+    { label: t.navResume || 'Resume', href: `${import.meta.env.BASE_URL}Abid_Saif_CV.pdf`, download: true },
   ];
   const links = allLinks.filter(({ href }) => !hidden.includes(href));
 
@@ -112,9 +113,9 @@ export default function Navigation() {
         {/* Desktop: Right nav */}
         {!isSmall && (
           <div style={{ display: 'flex', alignItems: 'center', gap: '22px' }}>
-            {links.map(({ label, href }) => (
+            {links.map(({ label, href, download }) => (
               <Magnetic key={label} scale={1.1}>
-                <a href={href}
+                <a href={href} download={download}
                   style={{ display: 'block', padding: '10px', fontFamily: 'var(--font-display)', fontSize: '13px', fontWeight: 600, color: textColor, opacity: 0.72, transition: 'color 0.3s ease, opacity 0.3s ease' }}
                   onMouseEnter={e => { e.target.style.opacity = 1; e.target.style.color = 'var(--accent)'; }}
                   onMouseLeave={e => { e.target.style.opacity = 0.72; e.target.style.color = textColor; }}
@@ -252,10 +253,11 @@ export default function Navigation() {
           >
             {/* Nav links */}
             <nav style={{ flex: 1 }}>
-              {links.map(({ label, href }, i) => (
+              {links.map(({ label, href, download }, i) => (
                 <motion.a
                   key={label}
                   href={href}
+                  download={download}
                   initial={{ opacity: 0, x: -24 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.05 + i * 0.07, duration: 0.4 }}
