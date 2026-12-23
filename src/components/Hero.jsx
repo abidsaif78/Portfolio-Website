@@ -3,6 +3,8 @@ import { useEffect, useRef } from 'react';
 import { useLocale } from '../hooks/useLocale';
 import { parseRows } from '../data/siteModel';
 import Rich from './Rich';
+import HeroRipple from './HeroRipple';
+import HeroDepth from './HeroDepth';
 import './Hero.css';
 
 const MEDIA_DEFAULTS = { type: 'image', src: `${import.meta.env.BASE_URL}hero.jpg`, scale: 1, posX: 50, posY: 25, brightness: 145, contrast: 100, blur: 0, overlayStrength: 28 };
@@ -58,7 +60,10 @@ export default function Hero() {
           {media.type === 'video'
             ? <video className={darkOnly} key={media.src} src={media.src} autoPlay muted loop playsInline preload="metadata" style={look} />
             : media.src && <img className={darkOnly} src={media.src} alt={content.nav.name} fetchPriority="high" style={look} />}
+          {media.type !== 'video' && media.src && /\/hero\.jpg$/.test(media.src) && <HeroDepth className={darkOnly} src={media.src} depthSrc={`${import.meta.env.BASE_URL}hero-depth.png`} posX={media.posX} posY={media.posY} look={look} hostRef={ref} />}
+          {media.type !== 'video' && media.src && !/\/hero\.jpg$/.test(media.src) && <HeroRipple className={darkOnly} src={media.src} posX={media.posX} posY={media.posY} look={look} hostRef={ref} />}
           {media.lightSrc && <img className="light-only" src={media.lightSrc} alt={content.nav.name} style={look} />}
+          {media.type !== 'video' && media.lightSrc && <HeroRipple className="light-only" src={media.lightSrc} posX={media.posX} posY={media.posY} look={look} hostRef={ref} />}
         </div>
       </motion.div>
       <div className="hero-spot" aria-hidden="true" />
