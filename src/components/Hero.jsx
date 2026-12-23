@@ -1,5 +1,5 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { useLocale } from '../hooks/useLocale';
 import { parseRows } from '../data/siteModel';
 import Rich from './Rich';
@@ -15,6 +15,32 @@ export default function Hero() {
   const mediaY = useTransform(scrollYProgress, [0, 1], ['0%', '15%']);
   const textY = useTransform(scrollYProgress, [0, 1], ['0%', '18%']);
   const opacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
+
+  // Spotlight + slight parallax that follow the pointer (fine pointers only, never with reduced motion).
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 901px) and (prefers-reduced-motion: no-preference)').matches) return;
+    const target = { x: 0.5, y: 0.5 }, cur = { x: 0.5, y: 0.5 };
+    let raf = 0, active = false;
+    const tick = () => {
+      cur.x += (target.x - cur.x) * 0.1; cur.y += (target.y - cur.y) * 0.1;
+      el.style.setProperty('--mx', `${(cur.x * 100).toFixed(2)}%`);
+      el.style.setProperty('--my', `${(cur.y * 100).toFixed(2)}%`);
+      el.style.setProperty('--px', `${((0.5 - cur.x) * 22).toFixed(2)}px`);
+      el.style.setProperty('--py', `${((0.5 - cur.y) * 14).toFixed(2)}px`);
+      const settled = Math.abs(target.x - cur.x) + Math.abs(target.y - cur.y) < 0.001;
+      raf = active || !settled ? requestAnimationFrame(tick) : 0;
+    };
+    const move = (e) => {
+      const r = el.getBoundingClientRect();
+      target.x = (e.clientX - r.left) / r.width; target.y = (e.clientY - r.top) / r.height;
+      active = true; el.style.setProperty('--spot', '1');
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    const leave = () => { active = false; target.x = 0.5; target.y = 0.5; el.style.setProperty('--spot', '0'); if (!raf) raf = requestAnimationFrame(tick); };
+    el.addEventListener('pointermove', move); el.addEventListener('pointerleave', leave);
+    return () => { cancelAnimationFrame(raf); el.removeEventListener('pointermove', move); el.removeEventListener('pointerleave', leave); };
+  }, []);
 
   const media = { ...MEDIA_DEFAULTS, ...(content.hero.media || {}) };
   const look = {
@@ -35,6 +61,7 @@ export default function Hero() {
           {media.lightSrc && <img className="light-only" src={media.lightSrc} alt={content.nav.name} style={look} />}
         </div>
       </motion.div>
+      <div className="hero-spot" aria-hidden="true" />
       <div className="hero-shade" style={{ '--strength': media.overlayStrength / 100 }} />
 
       <motion.div className="hero-body" style={{ y: textY, opacity }}>

@@ -54,3 +54,14 @@
   .hero-proof li { padding-inline: 14px; }
   .hero-proof strong { font-size: 20px; }
 }
+
+/* Pointer spotlight: warm light follows the cursor over the photo; parallax drifts the photo opposite. */
+.hero { --mx: 50%; --my: 50%; --px: 0px; --py: 0px; --spot: 0; }
+.hero-spot { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: var(--spot); transition: opacity 0.6s var(--ease-expo);
+  background: radial-gradient(circle 340px at var(--mx) var(--my), rgba(255, 232, 190, 0.34), rgba(201, 169, 110, 0.10) 55%, transparent 72%);
+  mix-blend-mode: soft-light; }
+@media (min-width: 901px) {
+  .hero-shift { transform: translate3d(var(--px), var(--py), 0) translateX(9%) scale(1.04); }
+  :root[dir="rtl"] .hero-shift { transform: translate3d(var(--px), var(--py), 0) translateX(-9%) scale(1.04); }
+}
+@media (max-width: 900px), (hover: none) { .hero-spot { display: none; } }
