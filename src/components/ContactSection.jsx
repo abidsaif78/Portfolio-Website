@@ -1,6 +1,7 @@
 import { motion, useInView } from 'framer-motion';
 import { useRef, useState } from 'react';
 import { useLocale } from '../hooks/useLocale';
+import { useLanguage } from '../hooks/useLanguage';
 import { useBreakpoint } from '../hooks/useBreakpoint';
 import Rich from './Rich';
 import ContactIcon from './ContactIcon';
@@ -26,8 +27,10 @@ export default function ContactSection() {
   const [status, setStatus] = useState('idle');
   const [trap, setTrap] = useState('');
   const content = useLocale();
+  const { lang } = useLanguage();
   const { isMobile, isTablet } = useBreakpoint();
   const c = content.contact;
+  const bookingUrl = /^https:\/\//i.test(c.bookingUrl || '') ? c.bookingUrl.trim() : '';
   const t = content.text;
 
   const submit = async e => {
@@ -114,6 +117,17 @@ export default function ContactSection() {
               <p style={{ fontFamily: 'var(--font-body)', fontSize: '16px', lineHeight: 1.8, color: 'var(--text-muted)', marginBottom: '48px', maxWidth: '380px' }}>
                 {c.subtext}
               </p>
+
+              {bookingUrl && (
+                <motion.a href={bookingUrl} target="_blank" rel="noopener noreferrer"
+                  whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}
+                  style={{
+                    display: 'inline-flex', alignItems: 'center', gap: '10px', minHeight: '48px', padding: '0 26px',
+                    marginBottom: '36px', borderRadius: '100px', background: 'var(--accent)', color: 'var(--bg-dark)',
+                    fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '13px', letterSpacing: '0.04em',
+                  }}
+                >📅 {lang === 'ar' ? 'احجز مكالمة' : 'Book a call'} ↗</motion.a>
+              )}
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', marginBottom: '40px' }}>
                 {[

@@ -1,0 +1,24 @@
+/* Scroll depth (see parallax.js). Everything here is gated on [data-parallax="on"] and uses the independent
+   `translate` / `scale` properties, so it never fights framer-motion's transforms. */
+[data-parallax="on"] :is(#experience, #about, #services, #testimonials, #contact) { position: relative; isolation: isolate; overflow: clip; }
+
+/* 1. Ambient glow behind each section drifts slower than the content. */
+[data-parallax="on"] :is(#experience, #about, #services, #testimonials, #contact)::before {
+  content: ''; position: absolute; inset: -18% -8%; z-index: -1; pointer-events: none; will-change: translate;
+  background:
+    radial-gradient(38% 34% at 14% 28%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%),
+    radial-gradient(34% 30% at 88% 78%, color-mix(in srgb, var(--accent-2) 9%, transparent), transparent 70%);
+  translate: 0 calc(var(--p, 0) * -70px);
+}
+[data-parallax="on"] #experience::before { transform: scaleX(-1); }
+
+/* 2. Big section titles float a touch against the scroll. */
+[data-parallax="on"] :is(#work, #experience, #about, #services, #testimonials, #contact) h2 { translate: 0 calc(var(--p, 0) * -16px); }
+
+/* 3. Project covers drift inside their frames (the frames clip them). */
+[data-parallax="on"] .work-stage img:not(.page) { scale: 1.07; translate: 0 calc(var(--p, 0) * 12px); }
+[data-parallax="on"] .work-grid img { scale: 1.1; translate: 0 calc(var(--p, 0) * 10px); }
+
+/* 4. Cards in a row sit at slightly different depths. */
+[data-parallax="on"] #services [class*="card"]:nth-child(even),
+[data-parallax="on"] #testimonials [class*="card"]:nth-child(even) { translate: 0 calc(var(--p, 0) * -14px); }

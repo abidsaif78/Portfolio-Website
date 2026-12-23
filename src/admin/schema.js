@@ -14,6 +14,7 @@ export const FORMS = {
     f('heading', 'Heading'), f('subtext', 'Subtext', 'textarea'), f('email', 'Email', 'email', shared), f('phone', 'Phone', 'text', shared),
     f('location', 'Location'), f('availability', 'Availability note'), f('behance', 'Behance', 'url', shared),
     f('linkedin', 'LinkedIn', 'url', shared), f('facebook', 'Facebook', 'url', shared), f('youtube', 'YouTube', 'url', shared),
+    f('bookingUrl', 'Booking link (Calendly, Cal.com… shows a Book a call button)', 'url', shared),
     f('formMode', 'Contact form delivery', 'select', { ...shared, heading: 'Contact form', options: [
       ['mailto', "Open the visitor's email app (no setup)"], ['web3forms', 'Web3Forms (arrives in your inbox)'], ['endpoint', 'Other form service (https endpoint)'],
     ] }),
@@ -40,11 +41,14 @@ FORMS.text = { group: 'text', fields: [
 export const LISTS = {
   projects: {
     title: 'Projects', one: 'project', label: i => i.title, meta: i => [i.category, i.year].filter(Boolean).join(' · '), thumb: i => i.image,
-    blank: { category: '', title: 'New project', industry: '', company: '', year: '', desc: '', tags: [], accent: '#c9a96e', image: '', screens: [], hidden: false, featured: false },
+    blank: { category: '', title: 'New project', industry: '', company: '', year: '', desc: '', role: '', problem: '', solution: '', result: '', tags: [], accent: '#c9a96e', image: '', screens: [], hidden: false, featured: false },
     fields: [
       f('hidden', 'Hidden from visitors', 'toggle', shared), f('featured', 'Featured (shown first)', 'toggle', shared),
       f('image', 'Cover image', 'image', shared), f('screens', 'Slideshow screens', 'gallery', shared), f('title', 'Title'), f('category', 'Category'), f('industry', 'Industry (shown in the work list)'),
-      f('company', 'Company'), f('year', 'Year', 'text', shared), f('desc', 'Description', 'textarea'), f('tags', 'Tags', 'tags'), f('accent', 'Accent colour', 'color', shared),
+      f('company', 'Company'), f('year', 'Year', 'text', shared), f('desc', 'Description', 'textarea'),
+      f('role', 'Case study: your role (optional)', 'text', { heading: 'Case study (optional: shown in the project view only when filled in)' }), f('problem', 'Case study: the challenge', 'textarea'),
+      f('solution', 'Case study: your approach', 'textarea'), f('result', 'Case study: the outcome', 'textarea'),
+      f('tags', 'Tags', 'tags'), f('accent', 'Accent colour', 'color', shared),
     ],
   },
   experience: {

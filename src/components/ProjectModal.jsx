@@ -1,23 +1,50 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence, useMotionValue, animate as animateValue } from 'framer-motion';
 import PdfDownloads from './PdfDownloads';
-import { ZoomIn, ZoomOut, Maximize2 } from 'lucide-react';
+import { useLanguage } from '../hooks/useLanguage';
+import { useBreakpoint } from '../hooks/useBreakpoint';
+import ViewerBar from './ViewerBar';
+import ScreenOverview from './ScreenOverview';
+import { linkedScreen } from '../data/projectLink';
+import { createPortal } from 'react-dom';
+import { ZoomIn, ZoomOut, Maximize2, Play } from 'lucide-react';
+import PrototypePlayer from './PrototypePlayer';
+import { prototypeFor } from '../data/prototypes';
 
 const MIN_ZOOM = 1;
 const MAX_ZOOM = 4;
 const ZOOM_STEP = 0.5;
+const SPEEDS = [2000, 3000, 5000];
+const STEP_COPY = { en: { prev: 'Previous project', next: 'Next project', all: 'All screens', tryApp: 'Try the app · tap through it' }, ar: { prev: 'المشروع السابق', next: 'المشروع التالي', all: 'كل الشاشات', tryApp: 'جرّب التطبيق · تنقّل داخله' } };
 const clampZoom = z => Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, +z.toFixed(2)));
 
-export default function ProjectModal({ project, onClose }) {
-  const [activeScreen, setActiveScreen] = useState(0);
+const STUDY_COPY = {
+  en: { role: 'My role', problem: 'The challenge', solution: 'My approach', result: 'The outcome' },
+  ar: { role: 'دوري', problem: 'التحدي', solution: 'أسلوبي', result: 'النتيجة' },
+};
+const STUDY_KEYS = ['role', 'problem', 'solution', 'result'];
+
+export default function ProjectModal({ project, onClose, onStepProject }) {
+  const [activeScreen, setActiveScreen] = useState(() => linkedScreen(project, project?.screens?.length || 1));
   const [isPlaying, setIsPlaying] = useState(false);
-  const [playSpeed] = useState(3000);
+  const [playSpeed, setPlaySpeed] = useState(SPEEDS[1]);
+  const [overview, setOverview] = useState(false);
+  const [cinema, setCinema] = useState(false);
+  const [proto, setProto] = useState(false);
+  const prototype = prototypeFor(project?.id);
+  const cardRef = useRef(null);
   const [zoom, setZoom] = useState(1);
   const timerRef = useRef(null);
   const boundsRef = useRef(null);
   const panX = useMotionValue(0);
   const panY = useMotionValue(0);
   const scaleMV = useMotionValue(1);
+  const { lang } = useLanguage();
+  const { isMobile, isTablet } = useBreakpoint();
+  const narrow = isMobile || isTablet;
+  const studyCopy = STUDY_COPY[lang] || STUDY_COPY.en;
+  const stepCopy = STEP_COPY[lang] || STEP_COPY.en;
+  const study = STUDY_KEYS.filter(k => project?.[k]?.trim());
 
   useEffect(() => {
     const controls = animateValue(scaleMV, zoom, { duration: 0.25, ease: [0.16, 1, 0.3, 1] });
@@ -60,14 +87,39 @@ export default function ProjectModal({ project, onClose }) {
     setActiveScreen(s => s === 0 ? screens.length - 1 : s - 1);
   }, [screens.length, resetZoom]);
 
+  const toggleCinema = useCallback(() => {
+    setCinema(on => {
+      const next = !on;
+      if (next) cardRef.current?.requestFullscreen?.().catch(() => {});
+      else if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
+      return next;
+    });
+  }, []);
+
+  // Leaving browser fullscreen with Esc also leaves cinema mode.
+  useEffect(() => {
+    const onChange = () => { if (!document.fullscreenElement) setCinema(false); };
+    document.addEventListener('fullscreenchange', onChange);
+    return () => document.removeEventListener('fullscreenchange', onChange);
+  }, []);
+
   const handleKey = useCallback((e) => {
-    if (e.key === 'Escape') onClose();
+    if (proto) return;
+    if (e.key === 'Escape') {
+      if (overview) setOverview(false);
+      else if (cinema) toggleCinema();
+      else onClose();
+    }
+    if (e.key === 'g' || e.key === 'G') setOverview(v => !v);
+    if (e.key === 'f' || e.key === 'F') toggleCinema();
+    if (e.key === '[') onStepProject?.(-1);
+    if (e.key === ']') onStepProject?.(1);
     if (e.key === 'ArrowRight') nextScreen();
     if (e.key === 'ArrowLeft')  prevScreen();
     if (e.key === '+' || e.key === '=') zoomIn();
     if (e.key === '-' || e.key === '_') zoomOut();
     if (e.key === '0') resetZoom();
-  }, [onClose, nextScreen, prevScreen, zoomIn, zoomOut, resetZoom]);
+  }, [onClose, onStepProject, proto, overview, cinema, toggleCinema, nextScreen, prevScreen, zoomIn, zoomOut, resetZoom]);
 
   useEffect(() => {
     document.addEventListener('keydown', handleKey);
@@ -123,27 +175,29 @@ export default function ProjectModal({ project, onClose }) {
       >
         <motion.div
           key="modal-card"
+          ref={cardRef}
           initial={{ opacity: 0, scale: 0.92, y: 40 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.92, y: 40 }}
           transition={{ type: 'spring', damping: 30, stiffness: 300, mass: 0.8 }}
           onClick={e => e.stopPropagation()}
           style={{
-            width: '100%', maxWidth: '1400px', height: '85vh',
+            width: '100%', maxWidth: cinema ? 'none' : '1400px', height: cinema ? '100vh' : narrow ? '92vh' : '85vh',
             background: '#060606',
             border: '1px solid rgba(242,237,232,0.08)',
-            borderRadius: '24px',
+            borderRadius: cinema ? 0 : '24px',
             overflow: 'hidden',
             display: 'grid',
-            gridTemplateColumns: '420px 1fr',
+            gridTemplateColumns: cinema || narrow ? '1fr' : '420px 1fr',
+            gridTemplateRows: narrow && !cinema ? 'minmax(260px, 52%) minmax(0, 1fr)' : undefined,
             boxShadow: '0 50px 150px rgba(8,8,8,1)',
             position: 'relative',
           }}
         >
           {/* ── LEFT: Project Info ── */}
           <div style={{
-            display: 'flex', flexDirection: 'column',
-            padding: '48px 40px',
+            display: cinema ? 'none' : 'flex', flexDirection: 'column', order: narrow ? 2 : 0, minHeight: 0,
+            padding: narrow ? '26px 22px' : '48px 40px',
             borderRight: '1px solid rgba(242,237,232,0.05)',
             overflowY: 'auto',
             background: '#080808',
@@ -193,6 +247,34 @@ export default function ProjectModal({ project, onClose }) {
               fontFamily: 'var(--font-body)', fontSize: '15px', lineHeight: 1.85,
               color: 'rgba(242,237,232,0.45)', marginBottom: '32px',
             }}>{project.desc}</p>
+
+            {study.length > 0 && (
+              <div style={{ display: 'grid', gap: '22px', marginBottom: '36px', paddingTop: '28px', borderTop: '1px solid #1d1d1d' }}>
+                {study.map(k => (
+                  <div key={k}>
+                    <p style={{
+                      fontFamily: 'var(--font-display)', fontSize: '10px', fontWeight: 800, letterSpacing: '0.15em',
+                      color: project.accent, textTransform: 'uppercase', margin: '0 0 8px',
+                    }}>{studyCopy[k]}</p>
+                    <p dir="auto" style={{
+                      fontFamily: 'var(--font-body)', fontSize: '15px', lineHeight: 1.8, color: 'rgba(242,237,232,0.72)', margin: 0,
+                    }}>{project[k]}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {prototype && (
+              <button type="button" onClick={() => setProto(true)} style={{
+                display: 'inline-flex', alignItems: 'center', gap: '10px', marginBottom: '20px',
+                padding: '14px 22px', borderRadius: '100px', border: 'none', cursor: 'pointer',
+                background: project.accent, color: '#06130f', fontWeight: 800, fontSize: '14px',
+                fontFamily: 'var(--font-display)', letterSpacing: '0.01em',
+                boxShadow: `0 10px 30px ${project.accent}55`,
+              }}>
+                <Play size={16} fill="currentColor" />{stepCopy.tryApp}
+              </button>
+            )}
 
             <div style={{ marginBottom: '32px', '--tint': project.accent }}><PdfDownloads project={project} /></div>
 
@@ -246,21 +328,38 @@ export default function ProjectModal({ project, onClose }) {
                       {isPlaying ? 'PAUSE SLIDESHOW' : 'AUTO PLAY'}
                     </button>
                   )}
+                  {screens.length > 1 && (
+                    <button type="button" aria-label="Autoplay speed" title="Autoplay speed"
+                      onClick={() => setPlaySpeed(s => SPEEDS[(SPEEDS.indexOf(s) + 1) % SPEEDS.length])}
+                      style={{ background: 'none', border: '1px solid #222', color: '#888', borderRadius: '100px', padding: '0 12px', fontSize: '10px', fontWeight: 800, cursor: 'pointer', letterSpacing: '0.05em' }}
+                    >{playSpeed / 1000}s</button>
+                  )}
                   <button onClick={prevScreen} aria-label="Previous screen" style={{ background: 'none', border: '1px solid #222', color: '#888', width: '44px', height: '44px', borderRadius: '50%', cursor: 'pointer', fontSize: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>←</button>
                   <button onClick={nextScreen} aria-label="Next screen" style={{ background: 'none', border: '1px solid #222', color: '#888', width: '44px', height: '44px', borderRadius: '50%', cursor: 'pointer', fontSize: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>→</button>
                 </div>
               </div>
             )}
+
+            {onStepProject && (
+              <div style={{ display: 'flex', gap: '10px', marginTop: '28px', paddingTop: '22px', borderTop: '1px solid rgba(242,237,232,0.06)' }}>
+                {[[-1, '← ' + stepCopy.prev], [1, stepCopy.next + ' →']].map(([dir, text]) => (
+                  <button key={dir} type="button" onClick={() => onStepProject(dir)}
+                    style={{ flex: 1, minHeight: '44px', padding: '0 12px', borderRadius: '100px', cursor: 'pointer', background: 'transparent', border: `1px solid ${project.accent}55`, color: '#f2ede8', fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: '11px', direction: 'ltr' }}>
+                    {text}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* ── RIGHT: Draggable Slideshow ── */}
-          <div style={{ display: 'flex', flexDirection: 'column', overflow: 'hidden', position: 'relative', background: '#080808' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', overflow: 'hidden', position: 'relative', order: narrow ? 1 : 0, minHeight: 0, background: `radial-gradient(ellipse at 50% 38%, ${project.accent}22, #080808 68%)` }}>
             
             {/* Close button (top right) */}
             <button
               onClick={onClose}
               style={{
-                position: 'absolute', top: '24px', right: '24px', zIndex: 100,
+                position: 'absolute', top: narrow ? '12px' : '24px', right: narrow ? '12px' : '24px', zIndex: 100,
                 width: '44px', height: '44px', borderRadius: '50%',
                 background: 'rgba(8,8,8,0.5)', border: '1px solid rgba(242,237,232,0.1)',
                 color: '#f2ede8', fontSize: '18px', cursor: 'pointer',
@@ -271,6 +370,18 @@ export default function ProjectModal({ project, onClose }) {
               onMouseEnter={e => { e.currentTarget.style.scale = '1.1'; e.currentTarget.style.background = '#e05555'; }}
               onMouseLeave={e => { e.currentTarget.style.scale = '1'; e.currentTarget.style.background = 'rgba(8,8,8,0.5)'; }}
             >✕</button>
+
+            <ViewerBar lang={lang} project={project} screen={activeScreen} src={screens[activeScreen]} accent={project.accent}
+              overview={overview} cinema={cinema} compact={narrow} onOverview={() => setOverview(v => !v)} onCinema={toggleCinema} />
+            {overview && (
+              <ScreenOverview screens={screens} active={activeScreen} accent={project.accent} title={project.title} label={stepCopy.all}
+                onPick={i => { resetZoom(); setActiveScreen(i); setOverview(false); }} onClose={() => setOverview(false)} />
+            )}
+
+            {proto && prototype && createPortal(
+              <PrototypePlayer prototype={prototype} accent={project.accent} onClose={() => setProto(false)} />,
+              document.body
+            )}
 
             {/* Slideshow area */}
             <div ref={boundsRef} title="Scroll or double-click to zoom · Drag to pan" style={{ flex: 1, position: 'relative', cursor: zoom > 1 ? 'grab' : 'zoom-in', overflow: 'hidden' }}>

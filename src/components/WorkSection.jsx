@@ -7,6 +7,7 @@ import ProjectModal from './ProjectModal';
 import Rich from './Rich';
 import { PROJECT_GROUPS, projectGroups, visibleProjects } from '../data/siteModel';
 import { previewFor } from '../data/previews';
+import { projectLink, linkedProjectId } from '../data/projectLink';
 import PdfDownloads from './PdfDownloads';
 import WorkSlides from './WorkSlides';
 import './Work.css';
@@ -27,9 +28,9 @@ const DESKTOP = '(min-width: 901px)';
 
 const COPY = {
   en: { search: 'Search projects, industries, tags…', clear: 'Clear search', list: 'List view', grid: 'Grid view', sort: 'Sort', featured: 'Featured first', az: 'A to Z',
-    surprise: 'Surprise me', showing: (a, b) => `Showing ${a} of ${b} projects`, none: 'No projects match that search.', reset: 'Clear filters', prev: 'Previous project', next: 'Next project', hint: '↑ ↓ to browse · Enter to open' },
+    surprise: 'Surprise me', copy: 'Copy link', copied: 'Link copied ✓', related: 'More like this', study: 'Case study', screens: n => `${n} screens`, showing: (a, b) => `Showing ${a} of ${b} projects`, none: 'No projects match that search.', reset: 'Clear filters', prev: 'Previous project', next: 'Next project', hint: '↑ ↓ to browse · Enter to open' },
   ar: { search: 'ابحث في المشاريع والمجالات والوسوم…', clear: 'مسح البحث', list: 'عرض قائمة', grid: 'عرض شبكة', sort: 'الترتيب', featured: 'المميز أولاً', az: 'أبجدي',
-    surprise: 'فاجئني', showing: (a, b) => `عرض ${a} من ${b} مشروعاً`, none: 'لا توجد مشاريع مطابقة لبحثك.', reset: 'مسح التصفية', prev: 'المشروع السابق', next: 'المشروع التالي', hint: '↑ ↓ للتصفح · Enter للفتح' },
+    surprise: 'فاجئني', copy: 'نسخ الرابط', copied: 'تم نسخ الرابط ✓', related: 'مشاريع مشابهة', study: 'دراسة حالة', screens: n => `${n} شاشات`, showing: (a, b) => `عرض ${a} من ${b} مشروعاً`, none: 'لا توجد مشاريع مطابقة لبحثك.', reset: 'مسح التصفية', prev: 'المشروع السابق', next: 'المشروع التالي', hint: '↑ ↓ للتصفح · Enter للفتح' },
 };
 const haystack = project => [project.title, project.industry, project.category, project.company, project.year, ...(project.tags || [])].join(' ').toLowerCase();
 
@@ -58,26 +59,59 @@ function Row({ project, number, active, onActivate, onFocus, onOpen }) {
   );
 }
 
-function Preview({ project, viewLabel, onOpen, position, total, onStep, labels }) {
+const hasStudy = project => ['problem', 'solution', 'result'].some(k => project[k]?.trim());
+
+function ShareButton({ project, labels }) {
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(projectLink(project)); } catch { window.prompt(labels.copy, projectLink(project)); return; }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1800);
+  };
+  return <button type="button" className="work-share" onClick={copy} aria-live="polite">{copied ? labels.copied : `🔗 ${labels.copy}`}</button>;
+}
+
+function Preview({ project, viewLabel, onOpen, position, total, onStep, labels, related, onPick }) {
   const { cover, pages } = small(project);
+  const facts = [project.company?.split('·')[0].trim(), project.year, project.industry].filter(Boolean);
+  const screenCount = project.screens?.length || 0;
   return (
     <aside className="work-preview" style={tint(project)}>
-      <WorkSlides key={project.id} project={project} cover={cover} onOpen={onOpen} />
-      {pages.length > 0 && (
-        <button type="button" className="work-pages" onClick={() => onOpen(project)} tabIndex={-1} aria-hidden="true">
-          {pages.map(src => <img key={src} src={src} alt="" decoding="async" />)}
-        </button>
-      )}
+      <WorkSlides key={project.id} project={project} cover={cover} pages={pages} onOpen={onOpen} />
       <div className="work-step">
         <button type="button" onClick={() => onStep(-1)} aria-label={labels.prev}>←</button>
         <span aria-hidden="true"><b>{String(position).padStart(2, '0')}</b> / {String(total).padStart(2, '0')}</span>
         <button type="button" onClick={() => onStep(1)} aria-label={labels.next}>→</button>
       </div>
       <h3>{project.title}</h3>
+      {(facts.length > 0 || screenCount > 1 || hasStudy(project)) && (
+        <ul className="work-facts">
+          {facts.map(fact => <li key={fact}>{fact}</li>)}
+          {screenCount > 1 && <li>{labels.screens(screenCount)}</li>}
+          {hasStudy(project) && <li className="study">✦ {labels.study}</li>}
+        </ul>
+      )}
       {(project.tags || []).length > 0 && <ul className="work-tags">{project.tags.slice(0, 4).map(tag => <li key={tag}>{tag}</li>)}</ul>}
       <p>{project.desc}</p>
-      <button type="button" className="work-view" onClick={() => onOpen(project)}>{viewLabel}</button>
+      <div className="work-actions">
+        <button type="button" className="work-view" onClick={() => onOpen(project)}>{viewLabel}</button>
+        <ShareButton key={project.id} project={project} labels={labels} />
+      </div>
       <PdfDownloads project={project} />
+      {related.length > 0 && (
+        <div className="work-related">
+          <p>{labels.related}</p>
+          <ul>
+            {related.map(item => (
+              <li key={item.id} style={tint(item)}>
+                <button type="button" onClick={() => onPick(item)}>
+                  {shortName(item.title)}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </aside>
   );
 }
@@ -92,6 +126,7 @@ export default function WorkSection() {
   const [expanded, setExpanded] = useState(false);
   const [activeId, setActiveId] = useState(null);
   const [modalProject, setModalProject] = useState(null);
+  const [linkedId, setLinkedId] = useState(linkedProjectId);
   const { lang } = useLanguage();
   const c = COPY[lang] || COPY.en;
   const [query, setQuery] = useState('');
@@ -189,6 +224,39 @@ export default function WorkSection() {
     const next = (at + dir + shown.length) % shown.length;
     reveal(shown[next], next);
   };
+  // "More like this": other shown projects that share a category with the active one.
+  const related = active
+    ? shown.filter(p => p.id !== active.id && (groupsById.get(p.id) || []).some(g => (groupsById.get(active.id) || []).includes(g))).slice(0, 3)
+    : [];
+  const openProject = modalProject || (linkedId ? projects.find(p => p.id === linkedId) : null);
+  // Walk to the previous / next project without closing the viewer.
+  const stepProject = dir => {
+    const at = shown.findIndex(p => p.id === openProject.id);
+    if (at < 0 || shown.length < 2) return;
+    setModalProject(shown[(at + dir + shown.length) % shown.length]);
+    setLinkedId(null);
+    if (window.location.hash.includes('project=')) window.history.replaceState(null, '', window.location.pathname + window.location.search);
+  };
+  const closeProject = () => {
+    setModalProject(null);
+    setLinkedId(null);
+    if (window.location.hash.includes('project=')) window.history.replaceState(null, '', window.location.pathname + window.location.search);
+  };
+  // A shared link (#project=02) scrolls to the work and opens that project once.
+  const arrivedByLink = useRef(Boolean(linkedId));
+  useEffect(() => {
+    if (arrivedByLink.current) ref.current?.scrollIntoView();
+    // A link pasted into a tab that is already open.
+    const onHash = () => {
+      const id = new URLSearchParams(window.location.hash.slice(1)).get('project');
+      if (!id) return;
+      setModalProject(null);
+      setLinkedId(id);
+      ref.current?.scrollIntoView();
+    };
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
   const surprise = () => { if (shown.length) setModalProject(shown[Math.floor(Math.random() * shown.length)]); };
   // Arrow keys walk the list rows; Enter and Space keep opening the focused project.
   const onListKey = e => {
@@ -287,7 +355,8 @@ export default function WorkSection() {
             )}
           </div>
           <Preview project={active} viewLabel={t.viewProject} onOpen={setModalProject}
-            position={shown.findIndex(p => p.id === active.id) + 1} total={shown.length} onStep={step} labels={c} />
+            position={shown.findIndex(p => p.id === active.id) + 1} total={shown.length} onStep={step} labels={c}
+            related={related} onPick={item => reveal(item, shown.findIndex(p => p.id === item.id))} />
         </div>
       )}
 
@@ -297,7 +366,7 @@ export default function WorkSection() {
         </button>
       )}
 
-      {modalProject && <ProjectModal project={modalProject} onClose={() => setModalProject(null)} />}
+      {openProject && <ProjectModal key={openProject.id} project={openProject} onClose={closeProject} onStepProject={stepProject} />}
     </section>
   );
 }

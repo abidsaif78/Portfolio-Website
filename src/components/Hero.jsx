@@ -3,6 +3,7 @@ import { useEffect, useRef, lazy, Suspense } from 'react';
 import { useLocale } from '../hooks/useLocale';
 import { parseRows } from '../data/siteModel';
 import Rich from './Rich';
+import CountUp from './CountUp';
 const HeroRipple = lazy(() => import('./HeroRipple'));
 const HeroDepth = lazy(() => import('./HeroDepth'));
 import './Hero.css';
@@ -84,7 +85,7 @@ export default function Hero() {
           </div>
           <ul className="hero-proof">
             {parseRows(t.heroProof, ['value', 'label']).map(({ value, label }) => (
-              <li key={`${value}-${label}`}><strong>{value}</strong><span>{label}</span></li>
+              <li key={`${value}-${label}`}><strong><CountUp value={value} /></strong><span>{label}</span></li>
             ))}
           </ul>
         </motion.div>

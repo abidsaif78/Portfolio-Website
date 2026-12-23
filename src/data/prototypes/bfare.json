@@ -1,0 +1,680 @@
+{
+ "id": "03",
+ "title": "Bfare",
+ "device": {
+  "w": 390,
+  "h": 844
+ },
+ "start": "splash",
+ "screens": [
+  {
+   "id": "splash",
+   "name": "Splash",
+   "src": "prototypes/bfare/splash.webp",
+   "hot": [],
+   "auto": {
+    "to": "onboarding-book-rides",
+    "ms": 1500,
+    "fx": "dissolve"
+   }
+  },
+  {
+   "id": "onboarding-book-rides",
+   "name": "Onboarding: Book Rides",
+   "src": "prototypes/bfare/onboarding-book-rides.webp",
+   "hot": [
+    {
+     "x": 0.0,
+     "y": 0.0,
+     "w": 1.0,
+     "h": 1.0,
+     "to": "onboarding-send-packages",
+     "fx": "push",
+     "dir": "left",
+     "label": "Onboarding: Book Rides"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "onboarding-send-packages",
+   "name": "Onboarding: Send Packages",
+   "src": "prototypes/bfare/onboarding-send-packages.webp",
+   "hot": [
+    {
+     "x": 0.0,
+     "y": 0.0,
+     "w": 1.0,
+     "h": 1.0,
+     "to": "onboarding-realtime-tracking",
+     "fx": "push",
+     "dir": "left",
+     "label": "Onboarding: Send Packages"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "onboarding-realtime-tracking",
+   "name": "Onboarding: Realtime Tracking",
+   "src": "prototypes/bfare/onboarding-realtime-tracking.webp",
+   "hot": [
+    {
+     "x": 0.1859,
+     "y": 0.7938,
+     "w": 0.6282,
+     "h": 0.0616,
+     "to": "home-pickup",
+     "fx": "dissolve",
+     "dir": null,
+     "label": "Button"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "home-pickup",
+   "name": "Home: Pickup",
+   "src": "prototypes/bfare/home-pickup.webp",
+   "hot": [
+    {
+     "x": 0.0308,
+     "y": 0.8791,
+     "w": 0.7641,
+     "h": 0.0616,
+     "to": "search-dropoff",
+     "fx": "dissolve",
+     "dir": null,
+     "label": "Button"
+    },
+    {
+     "x": 0.0308,
+     "y": 0.0652,
+     "w": 0.1231,
+     "h": 0.0569,
+     "to": "side-menu",
+     "fx": "moveIn",
+     "dir": "left",
+     "label": "Tap target: Menu"
+    },
+    {
+     "x": 0.1538,
+     "y": 0.0652,
+     "w": 0.8154,
+     "h": 0.0569,
+     "to": "search-dropoff",
+     "fx": "dissolve",
+     "dir": null,
+     "label": "Tap target: Search"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "booking-choose-ride",
+   "name": "Booking: Choose Ride",
+   "src": "prototypes/bfare/booking-choose-ride.webp",
+   "hot": [
+    {
+     "x": 0.0308,
+     "y": 0.8791,
+     "w": 0.7641,
+     "h": 0.0616,
+     "to": "driver-on-the-way",
+     "fx": "dissolve",
+     "dir": null,
+     "label": "Button"
+    },
+    {
+     "x": 0.0256,
+     "y": 0.0581,
+     "w": 0.1231,
+     "h": 0.0569,
+     "to": "back",
+     "fx": "instant",
+     "dir": null,
+     "label": "Tap target: Back"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "search-dropoff",
+   "name": "Search Dropoff",
+   "src": "prototypes/bfare/search-dropoff.webp",
+   "hot": [
+    {
+     "x": 0.0103,
+     "y": 0.0604,
+     "w": 0.1231,
+     "h": 0.0569,
+     "to": "back",
+     "fx": "instant",
+     "dir": null,
+     "label": "Tap target: Back 48"
+    },
+    {
+     "x": 0.041,
+     "y": 0.1979,
+     "w": 0.9179,
+     "h": 0.0498,
+     "to": "booking-choose-ride",
+     "fx": "dissolve",
+     "dir": null,
+     "label": "Tap target: Destination"
+    },
+    {
+     "x": 0.0,
+     "y": 0.3874,
+     "w": 1.0,
+     "h": 0.1066,
+     "to": "booking-choose-ride",
+     "fx": "dissolve",
+     "dir": null,
+     "label": "Tap target: Saved Home"
+    },
+    {
+     "x": 0.0,
+     "y": 0.5462,
+     "w": 1.0,
+     "h": 0.1066,
+     "to": "booking-choose-ride",
+     "fx": "dissolve",
+     "dir": null,
+     "label": "Tap target: Recent Halfur Tech"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "driver-arrived",
+   "name": "Driver Arrived",
+   "src": "prototypes/bfare/driver-arrived.webp",
+   "hot": [
+    {
+     "x": 0.041,
+     "y": 0.7678,
+     "w": 0.9179,
+     "h": 0.0877,
+     "to": "on-your-way",
+     "fx": "dissolve",
+     "dir": null,
+     "label": "Driver Card"
+    },
+    {
+     "x": 0.341,
+     "y": 0.8673,
+     "w": 0.3231,
+     "h": 0.0995,
+     "to": "chat",
+     "fx": "dissolve",
+     "dir": null,
+     "label": "Trip Action"
+    },
+    {
+     "x": 0.0256,
+     "y": 0.0581,
+     "w": 0.1231,
+     "h": 0.0569,
+     "to": "back",
+     "fx": "instant",
+     "dir": null,
+     "label": "Tap target: Back"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "driver-on-the-way",
+   "name": "Driver On The Way",
+   "src": "prototypes/bfare/driver-on-the-way.webp",
+   "hot": [
+    {
+     "x": 0.041,
+     "y": 0.4763,
+     "w": 0.9179,
+     "h": 0.0877,
+     "to": "driver-arrived",
+     "fx": "dissolve",
+     "dir": null,
+     "label": "Driver Card"
+    },
+    {
+     "x": 0.341,
+     "y": 0.8673,
+     "w": 0.3231,
+     "h": 0.0995,
+     "to": "chat",
+     "fx": "dissolve",
+     "dir": null,
+     "label": "Trip Action"
+    },
+    {
+     "x": 0.0256,
+     "y": 0.0581,
+     "w": 0.1231,
+     "h": 0.0569,
+     "to": "back",
+     "fx": "instant",
+     "dir": null,
+     "label": "Tap target: Back"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "on-your-way",
+   "name": "On Your Way",
+   "src": "prototypes/bfare/on-your-way.webp",
+   "hot": [
+    {
+     "x": 0.041,
+     "y": 0.7678,
+     "w": 0.9179,
+     "h": 0.0877,
+     "to": "payment-summary",
+     "fx": "dissolve",
+     "dir": null,
+     "label": "Driver Card"
+    },
+    {
+     "x": 0.341,
+     "y": 0.8673,
+     "w": 0.3231,
+     "h": 0.0995,
+     "to": "chat",
+     "fx": "dissolve",
+     "dir": null,
+     "label": "Trip Action"
+    },
+    {
+     "x": 0.0256,
+     "y": 0.0581,
+     "w": 0.1231,
+     "h": 0.0569,
+     "to": "back",
+     "fx": "instant",
+     "dir": null,
+     "label": "Tap target: Back"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "payment-summary",
+   "name": "Payment Summary",
+   "src": "prototypes/bfare/payment-summary.webp",
+   "hot": [
+    {
+     "x": 0.0308,
+     "y": 0.8839,
+     "w": 0.9385,
+     "h": 0.0616,
+     "to": "feedback",
+     "fx": "dissolve",
+     "dir": null,
+     "label": "Button"
+    },
+    {
+     "x": 0.0103,
+     "y": 0.0604,
+     "w": 0.1231,
+     "h": 0.0569,
+     "to": "back",
+     "fx": "instant",
+     "dir": null,
+     "label": "Tap target: Back 48"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "feedback",
+   "name": "Feedback",
+   "src": "prototypes/bfare/feedback.webp",
+   "hot": [
+    {
+     "x": 0.0308,
+     "y": 0.8578,
+     "w": 0.9385,
+     "h": 0.0616,
+     "to": "home-pickup",
+     "fx": "dissolve",
+     "dir": null,
+     "label": "Button"
+    },
+    {
+     "x": 0.0103,
+     "y": 0.0604,
+     "w": 0.1231,
+     "h": 0.0569,
+     "to": "back",
+     "fx": "instant",
+     "dir": null,
+     "label": "Tap target: Back 48"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "edit-profile",
+   "name": "Edit Profile",
+   "src": "prototypes/bfare/edit-profile.webp",
+   "hot": [
+    {
+     "x": 0.0513,
+     "y": 0.8507,
+     "w": 0.8974,
+     "h": 0.0616,
+     "to": "back",
+     "fx": "instant",
+     "dir": null,
+     "label": "Button"
+    },
+    {
+     "x": 0.0103,
+     "y": 0.0604,
+     "w": 0.1231,
+     "h": 0.0569,
+     "to": "back",
+     "fx": "instant",
+     "dir": null,
+     "label": "Tap target: Back 48"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "side-menu",
+   "name": "Side Menu",
+   "src": "prototypes/bfare/side-menu.webp",
+   "hot": [
+    {
+     "x": 0.0,
+     "y": 0.2737,
+     "w": 1.0,
+     "h": 0.0569,
+     "to": "your-rides",
+     "fx": "dissolve",
+     "dir": null,
+     "label": "Menu Item"
+    },
+    {
+     "x": 0.0,
+     "y": 0.3874,
+     "w": 1.0,
+     "h": 0.0569,
+     "to": "notifications",
+     "fx": "dissolve",
+     "dir": null,
+     "label": "Menu Item"
+    },
+    {
+     "x": 0.0,
+     "y": 0.4443,
+     "w": 1.0,
+     "h": 0.0569,
+     "to": "free-rides",
+     "fx": "dissolve",
+     "dir": null,
+     "label": "Menu Item"
+    },
+    {
+     "x": 0.0,
+     "y": 0.5012,
+     "w": 1.0,
+     "h": 0.0569,
+     "to": "help-emergency",
+     "fx": "dissolve",
+     "dir": null,
+     "label": "Menu Item"
+    },
+    {
+     "x": 0.0,
+     "y": 0.5581,
+     "w": 1.0,
+     "h": 0.0569,
+     "to": "settings",
+     "fx": "dissolve",
+     "dir": null,
+     "label": "Menu Item"
+    },
+    {
+     "x": 0.0,
+     "y": 0.6149,
+     "w": 1.0,
+     "h": 0.0569,
+     "to": "onboarding-realtime-tracking",
+     "fx": "dissolve",
+     "dir": null,
+     "label": "Menu Item"
+    },
+    {
+     "x": 0.041,
+     "y": 0.0711,
+     "w": 0.3846,
+     "h": 0.1718,
+     "to": "edit-profile",
+     "fx": "dissolve",
+     "dir": null,
+     "label": "Tap target: Profile"
+    },
+    {
+     "x": 0.6923,
+     "y": 0.1185,
+     "w": 0.3077,
+     "h": 0.1303,
+     "to": "back",
+     "fx": "instant",
+     "dir": null,
+     "label": "Tap target: Close menu"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "settings",
+   "name": "Settings",
+   "src": "prototypes/bfare/settings.webp",
+   "hot": [
+    {
+     "x": 0.0103,
+     "y": 0.0604,
+     "w": 0.1231,
+     "h": 0.0569,
+     "to": "back",
+     "fx": "instant",
+     "dir": null,
+     "label": "Tap target: Back 48"
+    },
+    {
+     "x": 0.0,
+     "y": 0.1386,
+     "w": 1.0,
+     "h": 0.0948,
+     "to": "edit-profile",
+     "fx": "dissolve",
+     "dir": null,
+     "label": "Tap target: Profile row"
+    },
+    {
+     "x": 0.0,
+     "y": 0.4514,
+     "w": 1.0,
+     "h": 0.0474,
+     "to": "emergency-contacts",
+     "fx": "dissolve",
+     "dir": null,
+     "label": "Tap target: Emergency Contacts"
+    },
+    {
+     "x": 0.0,
+     "y": 0.5012,
+     "w": 1.0,
+     "h": 0.0521,
+     "to": "onboarding-realtime-tracking",
+     "fx": "dissolve",
+     "dir": null,
+     "label": "Tap target: Log Out"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "free-rides",
+   "name": "Free Rides",
+   "src": "prototypes/bfare/free-rides.webp",
+   "hot": [
+    {
+     "x": 0.0103,
+     "y": 0.0604,
+     "w": 0.1231,
+     "h": 0.0569,
+     "to": "back",
+     "fx": "instant",
+     "dir": null,
+     "label": "Tap target: Back 48"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "help-emergency",
+   "name": "Help: Emergency",
+   "src": "prototypes/bfare/help-emergency.webp",
+   "hot": [
+    {
+     "x": 0.5,
+     "y": 0.122,
+     "w": 0.5,
+     "h": 0.0557,
+     "to": "help-customer-support",
+     "fx": "instant",
+     "dir": null,
+     "label": "Tab 2"
+    },
+    {
+     "x": 0.0103,
+     "y": 0.0604,
+     "w": 0.1231,
+     "h": 0.0569,
+     "to": "back",
+     "fx": "instant",
+     "dir": null,
+     "label": "Tap target: Back 48"
+    },
+    {
+     "x": 0.2564,
+     "y": 0.3318,
+     "w": 0.4872,
+     "h": 0.237,
+     "to": "emergency-contacts",
+     "fx": "dissolve",
+     "dir": null,
+     "label": "Tap target: Add contacts"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "help-customer-support",
+   "name": "Help: Customer Support",
+   "src": "prototypes/bfare/help-customer-support.webp",
+   "hot": [
+    {
+     "x": 0.0103,
+     "y": 0.0604,
+     "w": 0.1231,
+     "h": 0.0569,
+     "to": "back",
+     "fx": "instant",
+     "dir": null,
+     "label": "Tap target: Back 48"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "your-rides",
+   "name": "Your Rides",
+   "src": "prototypes/bfare/your-rides.webp",
+   "hot": [
+    {
+     "x": 0.0103,
+     "y": 0.0604,
+     "w": 0.1231,
+     "h": 0.0569,
+     "to": "back",
+     "fx": "instant",
+     "dir": null,
+     "label": "Tap target: Back 48"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "emergency-contacts",
+   "name": "Emergency Contacts",
+   "src": "prototypes/bfare/emergency-contacts.webp",
+   "hot": [
+    {
+     "x": 0.0103,
+     "y": 0.0604,
+     "w": 0.1231,
+     "h": 0.0569,
+     "to": "back",
+     "fx": "instant",
+     "dir": null,
+     "label": "Tap target: Back 48"
+    },
+    {
+     "x": 0.0,
+     "y": 0.8934,
+     "w": 1.0,
+     "h": 0.0758,
+     "to": "help-emergency",
+     "fx": "dissolve",
+     "dir": null,
+     "label": "Tap target: Add selected"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "notifications",
+   "name": "Notifications",
+   "src": "prototypes/bfare/notifications.webp",
+   "hot": [
+    {
+     "x": 0.0103,
+     "y": 0.0604,
+     "w": 0.1231,
+     "h": 0.0569,
+     "to": "back",
+     "fx": "instant",
+     "dir": null,
+     "label": "Tap target: Back 48"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "chat",
+   "name": "Chat",
+   "src": "prototypes/bfare/chat.webp",
+   "hot": [
+    {
+     "x": 0.0103,
+     "y": 0.0604,
+     "w": 0.1231,
+     "h": 0.0569,
+     "to": "back",
+     "fx": "instant",
+     "dir": null,
+     "label": "Tap target: Back 48"
+    }
+   ],
+   "auto": null
+  }
+ ]
+}
