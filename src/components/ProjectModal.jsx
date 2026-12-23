@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence, useMotionValue, animate as animateValue } from 'framer-motion';
+import PdfDownloads from './PdfDownloads';
 import { ZoomIn, ZoomOut, Maximize2 } from 'lucide-react';
 
 const MIN_ZOOM = 1;
@@ -192,6 +193,8 @@ export default function ProjectModal({ project, onClose }) {
               fontFamily: 'var(--font-body)', fontSize: '15px', lineHeight: 1.85,
               color: 'rgba(242,237,232,0.45)', marginBottom: '32px',
             }}>{project.desc}</p>
+
+            <div style={{ marginBottom: '32px', '--tint': project.accent }}><PdfDownloads project={project} /></div>
 
             {/* Keywords / Tags */}
             <div style={{ marginBottom: '40px' }}>
