@@ -63,7 +63,8 @@ export default function Hero() {
           {media.type !== 'video' && media.src && /\/hero\.jpg$/.test(media.src) && <HeroDepth className={darkOnly} src={media.src} depthSrc={`${import.meta.env.BASE_URL}hero-depth.png`} posX={media.posX} posY={media.posY} look={look} hostRef={ref} />}
           {media.type !== 'video' && media.src && !/\/hero\.jpg$/.test(media.src) && <HeroRipple className={darkOnly} src={media.src} posX={media.posX} posY={media.posY} look={look} hostRef={ref} />}
           {media.lightSrc && <img className="light-only" src={media.lightSrc} alt={content.nav.name} style={look} />}
-          {media.type !== 'video' && media.lightSrc && <HeroRipple className="light-only" src={media.lightSrc} posX={media.posX} posY={media.posY} look={look} hostRef={ref} />}
+          {media.type !== 'video' && media.lightSrc && /e5408a4689ae8e17e57d\.webp$/.test(media.lightSrc) && <HeroDepth className="light-only" src={media.lightSrc} depthSrc={`${import.meta.env.BASE_URL}hero-depth.png`} posX={media.posX} posY={media.posY} look={look} hostRef={ref} />}
+          {media.type !== 'video' && media.lightSrc && !/e5408a4689ae8e17e57d\.webp$/.test(media.lightSrc) && <HeroRipple className="light-only" src={media.lightSrc} posX={media.posX} posY={media.posY} look={look} hostRef={ref} />}
         </div>
       </motion.div>
       <div className="hero-spot" aria-hidden="true" />
