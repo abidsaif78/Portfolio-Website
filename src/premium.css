@@ -122,3 +122,31 @@ nav[style*="blur"]::after {
 @media (prefers-reduced-motion: reduce) {
   .hero-copy > *, .hero-shift > img { animation: none; }
 }
+
+/* ─── Round 3: advanced ─────────────────────────── */
+
+/* Project preview: 3D tilt + moving glare (driven by src/effects.js) */
+.work-preview { perspective: 1100px; }
+.work-art {
+  --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 50%; --glare: 0;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.5s var(--ease-expo), border-color 0.3s, box-shadow 0.5s var(--ease-expo);
+  will-change: transform;
+}
+.work-art:hover { transform: rotateX(var(--rx)) rotateY(var(--ry)) translateY(-4px); transition-duration: 0.12s, 0.3s, 0.5s; }
+.work-art::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 3;
+  background: radial-gradient(circle 260px at var(--gx) var(--gy), rgba(255,255,255,0.22), transparent 60%);
+  opacity: var(--glare); transition: opacity 0.4s; mix-blend-mode: soft-light;
+}
+
+/* Big section title: wipes in as it scrolls into view (progressive; skipped where unsupported) */
+@supports (animation-timeline: view()) {
+  .work-head h2 {
+    animation: pm-wipe linear both; animation-timeline: view(); animation-range: entry 0% entry 70%;
+  }
+  @keyframes pm-wipe { from { clip-path: inset(0 100% 0 0); opacity: 0.2; transform: translateY(24px); } to { clip-path: inset(0 0 0 0); opacity: 1; transform: none; } }
+  :root[dir="rtl"] .work-head h2 { animation-name: pm-wipe-rtl; }
+  @keyframes pm-wipe-rtl { from { clip-path: inset(0 0 0 100%); opacity: 0.2; transform: translateY(24px); } to { clip-path: inset(0 0 0 0); opacity: 1; transform: none; } }
+}
+@media (prefers-reduced-motion: reduce) { .work-head h2 { animation: none; } .work-art { transform: none !important; } }
