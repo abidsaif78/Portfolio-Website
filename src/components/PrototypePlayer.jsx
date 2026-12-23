@@ -5,8 +5,8 @@ import { useLanguage } from '../hooks/useLanguage';
 import './PrototypePlayer.css';
 
 const COPY = {
-  en: { eyebrow: 'Interactive prototype', sub: 'Tap the real screens to move through the app, just like a user would.', hints: 'Show tap hints', restart: 'Restart', back: 'Back', screens: 'Screens', close: 'Close prototype', step: 'screen' },
-  ar: { eyebrow: 'نموذج تفاعلي', sub: 'اضغط على الشاشات الفعلية للتنقل داخل التطبيق كما يفعل المستخدم.', hints: 'إظهار مواضع الضغط', restart: 'من البداية', back: 'رجوع', screens: 'الشاشات', close: 'إغلاق النموذج', step: 'شاشة' },
+  en: { eyebrow: 'Interactive prototype', sub: 'Tap the real screens to move through the app, just like a user would.', hints: 'Show tap hints', restart: 'Restart', back: 'Back', screens: 'Screens', flows: 'Flows', close: 'Close prototype' },
+  ar: { eyebrow: 'نموذج تفاعلي', sub: 'اضغط على الشاشات الفعلية للتنقل داخل التطبيق كما يفعل المستخدم.', hints: 'إظهار مواضع الضغط', restart: 'من البداية', back: 'رجوع', screens: 'الشاشات', flows: 'المسارات', close: 'إغلاق النموذج' },
 };
 
 const WHOLE_SCREEN = 0.85;
@@ -25,7 +25,9 @@ export default function PrototypePlayer({ prototype, accent, onClose }) {
   const t = COPY[lang] || COPY.en;
   const reduced = useReducedMotion();
   const byId = useMemo(() => Object.fromEntries(prototype.screens.map(s => [s.id, s])), [prototype]);
-  const [trail, setTrail] = useState([prototype.start]);
+  const [flowId, setFlowId] = useState(prototype.flows[0].id);
+  const flow = prototype.flows.find(f => f.id === flowId) || prototype.flows[0];
+  const [trail, setTrail] = useState([prototype.flows[0].start]);
   const [motionInfo, setMotionInfo] = useState({ fx: 'dissolve', back: false });
   const [hints, setHints] = useState(true);
   const closeRef = useRef(null);
@@ -43,7 +45,8 @@ export default function PrototypePlayer({ prototype, accent, onClose }) {
   }, [byId]);
 
   const jump = (id) => { setMotionInfo({ fx: 'dissolve', back: false }); setTrail([id]); };
-  const restart = () => jump(prototype.start);
+  const restart = () => jump(flow.start);
+  const pickFlow = (f) => { setFlowId(f.id); setMotionInfo({ fx: 'dissolve', back: false }); setTrail([f.start]); };
   const goBack = () => go('back');
 
   useEffect(() => {
@@ -70,7 +73,7 @@ export default function PrototypePlayer({ prototype, accent, onClose }) {
     <div className={`proto-backdrop${hints ? ' proto-hints' : ''}`} role="dialog" aria-modal="true" aria-label={`${prototype.title} — ${t.eyebrow}`} style={{ '--proto-accent': accent || '#1fcf9c' }} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
       <button ref={closeRef} type="button" className="proto-close" onClick={onClose} aria-label={t.close}>✕</button>
 
-      <div className="proto-phone">
+      <div className="proto-phone" style={{ '--ar': `${prototype.device.w} / ${prototype.device.h}`, '--arn': prototype.device.w / prototype.device.h }}>
         <div className="proto-screen">
           <AnimatePresence initial={false} custom={motionInfo}>
             <motion.div
@@ -98,6 +101,9 @@ export default function PrototypePlayer({ prototype, accent, onClose }) {
           </AnimatePresence>
         </div>
         <div className="proto-mobilebar">
+          {prototype.flows.length > 1 && prototype.flows.map(f => (
+            <button key={f.id} type="button" className="proto-btn" aria-pressed={f.id === flow.id} onClick={() => pickFlow(f)}>{f.name}</button>
+          ))}
           <button type="button" className="proto-btn" onClick={goBack} disabled={!hasBack}><ArrowLeft size={14} />{t.back}</button>
           <button type="button" className="proto-btn" onClick={restart}><RotateCcw size={14} />{t.restart}</button>
           <button type="button" className="proto-btn" aria-pressed={hints} onClick={() => setHints(v => !v)}><Hand size={14} />{t.hints}</button>
@@ -110,14 +116,21 @@ export default function PrototypePlayer({ prototype, accent, onClose }) {
           <h2 className="proto-title">{prototype.title}</h2>
         </div>
         <p className="proto-sub">{t.sub}</p>
+        {prototype.flows.length > 1 && (
+          <div className="proto-row" role="group" aria-label={t.flows}>
+            {prototype.flows.map(f => (
+              <button key={f.id} type="button" className="proto-btn" aria-pressed={f.id === flow.id} onClick={() => pickFlow(f)}>{f.name}</button>
+            ))}
+          </div>
+        )}
         <div className="proto-row">
           <button type="button" className="proto-btn" onClick={goBack} disabled={!hasBack}><ArrowLeft size={14} />{t.back}</button>
           <button type="button" className="proto-btn" onClick={restart}><RotateCcw size={14} />{t.restart}</button>
           <button type="button" className="proto-btn" aria-pressed={hints} onClick={() => setHints(v => !v)}><Hand size={14} />{t.hints}</button>
         </div>
-        <div className="proto-eyebrow" style={{ color: 'rgba(255,255,255,.45)' }}>{t.screens} · {prototype.screens.length}</div>
+        <div className="proto-eyebrow" style={{ color: 'rgba(255,255,255,.45)' }}>{t.screens} · {flow.screens.length}</div>
         <nav className="proto-list" aria-label={t.screens}>
-          {prototype.screens.map(s => (
+          {flow.screens.map(id => byId[id]).map(s => (
             <button key={s.id} type="button" aria-current={s.id === current.id} onClick={() => jump(s.id)}>{s.name}</button>
           ))}
         </nav>

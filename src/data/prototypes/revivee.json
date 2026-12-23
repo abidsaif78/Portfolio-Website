@@ -1,0 +1,2029 @@
+{
+ "id": "02",
+ "title": "Revivee",
+ "device": {
+  "w": 372.0,
+  "h": 812.0
+ },
+ "flows": [
+  {
+   "id": "driver",
+   "name": "Driver app",
+   "start": "splash-screen-3874",
+   "screens": [
+    "splash-screen-3874",
+    "onboarding-find-chargers-nearby-3892",
+    "onboarding-see-what-s-available-3933",
+    "welcome-choose-how-to-continue-4013",
+    "create-your-account-274",
+    "sign-in-306",
+    "explore-chargers-547",
+    "search-this-area-603",
+    "nearby-stations-659",
+    "search-for-chargers-710",
+    "filter-stations-787",
+    "search-without-location-890",
+    "riverside-charging-964",
+    "route-to-riverside-1352",
+    "wallet-2024",
+    "charging-history-2231",
+    "account-2561",
+    "provider-splash-screen-9712",
+    "provider-onboarding-bring-your-chargers-online-9738",
+    "provider-onboarding-manage-charging-in-real-time-9773",
+    "welcome-to-revivee-provider-9847",
+    "create-provider-account-9572",
+    "provider-sign-in-9630",
+    "host-dashboard-3430",
+    "reset-provider-password-9659",
+    "check-your-work-inbox-9685",
+    "your-stations-3485",
+    "live-station-overview-8167",
+    "pricing-overview-8507",
+    "team-access-8709",
+    "invite-teammate-8750",
+    "invitation-sent-8818",
+    "edit-station-pricing-8542",
+    "review-price-change-8577",
+    "price-change-published-8612",
+    "manage-ports-3565",
+    "active-sessions-8212",
+    "port-health-8276",
+    "incident-inbox-8405",
+    "connector-incident-8440",
+    "resolve-incident-8475",
+    "schedule-maintenance-8311",
+    "review-maintenance-8343",
+    "maintenance-scheduled-8378",
+    "live-session-details-8241",
+    "add-a-location-3156",
+    "choose-a-host-type-3124",
+    "confirm-charger-location-3188",
+    "add-charger-details-3234",
+    "set-access-hours-3269",
+    "set-charging-rates-3301",
+    "write-arrival-instructions-3333",
+    "review-your-listing-3365",
+    "listing-submitted-3400",
+    "host-a-charger-3088",
+    "verify-your-work-email-9604",
+    "provider-onboarding-set-rates-and-track-payouts-9810",
+    "filter-sessions-2282",
+    "add-a-card-2075",
+    "route-overview-1399",
+    "search-results-736",
+    "reset-your-password-337",
+    "check-your-inbox-363",
+    "find-your-next-charge-236",
+    "verify-your-email-390",
+    "find-chargers-nearby-416",
+    "get-charging-updates-449",
+    "add-your-first-ev-485",
+    "you-re-ready-to-charge-517",
+    "onboarding-track-your-charge-3976"
+   ]
+  },
+  {
+   "id": "provider",
+   "name": "Provider app",
+   "start": "provider-splash-screen-9712",
+   "screens": [
+    "provider-splash-screen-9712",
+    "provider-onboarding-bring-your-chargers-online-9738",
+    "provider-onboarding-manage-charging-in-real-time-9773",
+    "welcome-to-revivee-provider-9847",
+    "explore-chargers-547",
+    "create-provider-account-9572",
+    "provider-sign-in-9630",
+    "host-dashboard-3430",
+    "reset-provider-password-9659",
+    "check-your-work-inbox-9685",
+    "your-stations-3485",
+    "live-station-overview-8167",
+    "pricing-overview-8507",
+    "team-access-8709",
+    "invite-teammate-8750",
+    "invitation-sent-8818",
+    "edit-station-pricing-8542",
+    "review-price-change-8577",
+    "price-change-published-8612",
+    "manage-ports-3565",
+    "active-sessions-8212",
+    "port-health-8276",
+    "incident-inbox-8405",
+    "connector-incident-8440",
+    "resolve-incident-8475",
+    "schedule-maintenance-8311",
+    "review-maintenance-8343",
+    "maintenance-scheduled-8378",
+    "live-session-details-8241",
+    "add-a-location-3156",
+    "choose-a-host-type-3124",
+    "confirm-charger-location-3188",
+    "add-charger-details-3234",
+    "set-access-hours-3269",
+    "set-charging-rates-3301",
+    "write-arrival-instructions-3333",
+    "review-your-listing-3365",
+    "listing-submitted-3400",
+    "host-a-charger-3088",
+    "verify-your-work-email-9604",
+    "search-this-area-603",
+    "nearby-stations-659",
+    "search-for-chargers-710",
+    "filter-stations-787",
+    "search-without-location-890",
+    "riverside-charging-964",
+    "route-to-riverside-1352",
+    "wallet-2024",
+    "charging-history-2231",
+    "account-2561",
+    "filter-sessions-2282",
+    "add-a-card-2075",
+    "route-overview-1399",
+    "search-results-736",
+    "provider-onboarding-set-rates-and-track-payouts-9810"
+   ]
+  },
+  {
+   "id": "ops",
+   "name": "Provider live operations",
+   "start": "live-station-overview-8167",
+   "screens": [
+    "live-station-overview-8167",
+    "manage-ports-3565",
+    "active-sessions-8212",
+    "port-health-8276",
+    "incident-inbox-8405",
+    "connector-incident-8440",
+    "resolve-incident-8475",
+    "schedule-maintenance-8311",
+    "review-maintenance-8343",
+    "maintenance-scheduled-8378",
+    "live-session-details-8241"
+   ]
+  }
+ ],
+ "screens": [
+  {
+   "id": "splash-screen-3874",
+   "name": "Splash screen",
+   "src": "prototypes/revivee/splash-screen-3874.webp",
+   "hot": [],
+   "auto": {
+    "to": "onboarding-find-chargers-nearby-3892",
+    "ms": 1200,
+    "fx": "instant"
+   }
+  },
+  {
+   "id": "onboarding-find-chargers-nearby-3892",
+   "name": "Onboarding · Find chargers nearby",
+   "src": "prototypes/revivee/onboarding-find-chargers-nearby-3892.webp",
+   "hot": [
+    {
+     "x": 0.7392,
+     "y": 0.0591,
+     "w": 0.207,
+     "h": 0.0542,
+     "to": "welcome-choose-how-to-continue-4013",
+     "fx": "instant",
+     "label": "Skip onboarding"
+    },
+    {
+     "x": 0.0538,
+     "y": 0.8325,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "onboarding-see-what-s-available-3933",
+     "fx": "instant",
+     "label": "Button / Primary"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "onboarding-see-what-s-available-3933",
+   "name": "Onboarding · See what’s available",
+   "src": "prototypes/revivee/onboarding-see-what-s-available-3933.webp",
+   "hot": [
+    {
+     "x": 0.7392,
+     "y": 0.0591,
+     "w": 0.207,
+     "h": 0.0542,
+     "to": "welcome-choose-how-to-continue-4013",
+     "fx": "instant",
+     "label": "Skip onboarding"
+    },
+    {
+     "x": 0.0538,
+     "y": 0.8325,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "onboarding-track-your-charge-3976",
+     "fx": "instant",
+     "label": "Button / Primary"
+    },
+    {
+     "x": 0.0538,
+     "y": 0.9027,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "onboarding-find-chargers-nearby-3892",
+     "fx": "instant",
+     "label": "Back"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "welcome-choose-how-to-continue-4013",
+   "name": "Welcome · Choose how to continue",
+   "src": "prototypes/revivee/welcome-choose-how-to-continue-4013.webp",
+   "hot": [
+    {
+     "x": 0.0538,
+     "y": 0.7426,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "create-your-account-274",
+     "fx": "instant",
+     "label": "Button / Primary"
+    },
+    {
+     "x": 0.0538,
+     "y": 0.814,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "sign-in-306",
+     "fx": "instant",
+     "label": "Sign in"
+    },
+    {
+     "x": 0.1882,
+     "y": 0.8892,
+     "w": 0.6237,
+     "h": 0.0567,
+     "to": "explore-chargers-547",
+     "fx": "instant",
+     "label": "Continue as guest"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "create-your-account-274",
+   "name": "Create your account",
+   "src": "prototypes/revivee/create-your-account-274.webp",
+   "hot": [
+    {
+     "x": 0.0995,
+     "y": 0.08,
+     "w": 0.0457,
+     "h": 0.0209,
+     "to": "find-your-next-charge-236",
+     "fx": "instant",
+     "label": "back"
+    },
+    {
+     "x": 0.0538,
+     "y": 0.8436,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "verify-your-email-390",
+     "fx": "instant",
+     "label": "Button / Primary"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "sign-in-306",
+   "name": "Sign in",
+   "src": "prototypes/revivee/sign-in-306.webp",
+   "hot": [
+    {
+     "x": 0.0538,
+     "y": 0.8436,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "explore-chargers-547",
+     "fx": "instant",
+     "label": "Button / Primary"
+    },
+    {
+     "x": 0.0538,
+     "y": 0.9138,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "reset-your-password-337",
+     "fx": "instant",
+     "label": "Forgot password?"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "explore-chargers-547",
+   "name": "Explore chargers",
+   "src": "prototypes/revivee/explore-chargers-547.webp",
+   "hot": [
+    {
+     "x": 0.6156,
+     "y": 0.0493,
+     "w": 0.3306,
+     "h": 0.0394,
+     "to": "search-without-location-890",
+     "fx": "instant",
+     "label": "Use current location"
+    },
+    {
+     "x": 0.0538,
+     "y": 0.1724,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "search-for-chargers-710",
+     "fx": "instant",
+     "label": "Button"
+    },
+    {
+     "x": 0.0538,
+     "y": 0.25,
+     "w": 0.3038,
+     "h": 0.0419,
+     "to": "filter-stations-787",
+     "fx": "instant",
+     "label": "Available now"
+    },
+    {
+     "x": 0.379,
+     "y": 0.25,
+     "w": 0.1559,
+     "h": 0.0419,
+     "to": "filter-stations-787",
+     "fx": "instant",
+     "label": "CCS"
+    },
+    {
+     "x": 0.5565,
+     "y": 0.25,
+     "w": 0.2446,
+     "h": 0.0419,
+     "to": "filter-stations-787",
+     "fx": "instant",
+     "label": "Fast charge"
+    },
+    {
+     "x": 0.8226,
+     "y": 0.25,
+     "w": 0.1237,
+     "h": 0.0419,
+     "to": "filter-stations-787",
+     "fx": "instant",
+     "label": "All filters"
+    },
+    {
+     "x": 0.1371,
+     "y": 0.3818,
+     "w": 0.1129,
+     "h": 0.0419,
+     "to": "nearby-stations-659",
+     "fx": "instant",
+     "label": "2 available ports"
+    },
+    {
+     "x": 0.7366,
+     "y": 0.3892,
+     "w": 0.1129,
+     "h": 0.0419,
+     "to": "nearby-stations-659",
+     "fx": "instant",
+     "label": "4 available ports"
+    },
+    {
+     "x": 0.1855,
+     "y": 0.4938,
+     "w": 0.1129,
+     "h": 0.0419,
+     "to": "nearby-stations-659",
+     "fx": "instant",
+     "label": "2 available ports"
+    },
+    {
+     "x": 0.6909,
+     "y": 0.5012,
+     "w": 0.1129,
+     "h": 0.0419,
+     "to": "nearby-stations-659",
+     "fx": "instant",
+     "label": "1 available ports"
+    },
+    {
+     "x": 0.4758,
+     "y": 0.548,
+     "w": 0.1129,
+     "h": 0.0419,
+     "to": "nearby-stations-659",
+     "fx": "instant",
+     "label": "2 available ports"
+    },
+    {
+     "x": 0.3629,
+     "y": 0.4384,
+     "w": 0.2527,
+     "h": 0.0616,
+     "to": "riverside-charging-964",
+     "fx": "instant",
+     "label": "Riverside station pin"
+    },
+    {
+     "x": 0.0538,
+     "y": 0.6084,
+     "w": 0.2554,
+     "h": 0.0443,
+     "to": "nearby-stations-659",
+     "fx": "instant",
+     "label": "Show nearby stations as a list"
+    },
+    {
+     "x": 0.8387,
+     "y": 0.6047,
+     "w": 0.1075,
+     "h": 0.0493,
+     "to": "search-this-area-603",
+     "fx": "instant",
+     "label": "Center map on location"
+    },
+    {
+     "x": 0.0538,
+     "y": 0.8411,
+     "w": 0.4274,
+     "h": 0.0591,
+     "to": "riverside-charging-964",
+     "fx": "instant",
+     "label": "Station details"
+    },
+    {
+     "x": 0.5027,
+     "y": 0.8411,
+     "w": 0.4435,
+     "h": 0.0591,
+     "to": "route-to-riverside-1352",
+     "fx": "instant",
+     "label": "Button / Primary"
+    },
+    {
+     "x": 0.2688,
+     "y": 0.9175,
+     "w": 0.2177,
+     "h": 0.0628,
+     "to": "charging-history-2231",
+     "fx": "instant",
+     "label": "Activity"
+    },
+    {
+     "x": 0.5134,
+     "y": 0.9175,
+     "w": 0.2177,
+     "h": 0.0628,
+     "to": "wallet-2024",
+     "fx": "instant",
+     "label": "Wallet"
+    },
+    {
+     "x": 0.7581,
+     "y": 0.9175,
+     "w": 0.2177,
+     "h": 0.0628,
+     "to": "account-2561",
+     "fx": "instant",
+     "label": "Account"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "search-this-area-603",
+   "name": "Search this area",
+   "src": "prototypes/revivee/search-this-area-603.webp",
+   "hot": [
+    {
+     "x": 0.0538,
+     "y": 0.8436,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "nearby-stations-659",
+     "fx": "instant",
+     "label": "Button / Primary"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "nearby-stations-659",
+   "name": "Nearby stations",
+   "src": "prototypes/revivee/nearby-stations-659.webp",
+   "hot": [
+    {
+     "x": 0.0538,
+     "y": 0.8436,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "explore-chargers-547",
+     "fx": "instant",
+     "label": "Button / Primary"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "search-for-chargers-710",
+   "name": "Search for chargers",
+   "src": "prototypes/revivee/search-for-chargers-710.webp",
+   "hot": [
+    {
+     "x": 0.0538,
+     "y": 0.8436,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "search-results-736",
+     "fx": "instant",
+     "label": "Button / Primary"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "filter-stations-787",
+   "name": "Filter stations",
+   "src": "prototypes/revivee/filter-stations-787.webp",
+   "hot": [
+    {
+     "x": 0.0538,
+     "y": 0.8436,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "nearby-stations-659",
+     "fx": "instant",
+     "label": "Button / Primary"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "search-without-location-890",
+   "name": "Search without location",
+   "src": "prototypes/revivee/search-without-location-890.webp",
+   "hot": [
+    {
+     "x": 0.0538,
+     "y": 0.8436,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "search-results-736",
+     "fx": "instant",
+     "label": "Button / Primary"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "riverside-charging-964",
+   "name": "Riverside Charging",
+   "src": "prototypes/revivee/riverside-charging-964.webp",
+   "hot": [
+    {
+     "x": 0.0995,
+     "y": 0.08,
+     "w": 0.0457,
+     "h": 0.0209,
+     "to": "explore-chargers-547",
+     "fx": "instant",
+     "label": "back"
+    },
+    {
+     "x": 0.0538,
+     "y": 0.8436,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "route-to-riverside-1352",
+     "fx": "instant",
+     "label": "Button / Primary"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "route-to-riverside-1352",
+   "name": "Route to Riverside",
+   "src": "prototypes/revivee/route-to-riverside-1352.webp",
+   "hot": [
+    {
+     "x": 0.0538,
+     "y": 0.8436,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "route-overview-1399",
+     "fx": "instant",
+     "label": "Button / Primary"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "wallet-2024",
+   "name": "Wallet",
+   "src": "prototypes/revivee/wallet-2024.webp",
+   "hot": [
+    {
+     "x": 0.0538,
+     "y": 0.8436,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "add-a-card-2075",
+     "fx": "instant",
+     "label": "Button / Primary"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "charging-history-2231",
+   "name": "Charging history",
+   "src": "prototypes/revivee/charging-history-2231.webp",
+   "hot": [
+    {
+     "x": 0.0538,
+     "y": 0.8436,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "filter-sessions-2282",
+     "fx": "instant",
+     "label": "Button / Primary"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "account-2561",
+   "name": "Account",
+   "src": "prototypes/revivee/account-2561.webp",
+   "hot": [
+    {
+     "x": 0.0538,
+     "y": 0.5727,
+     "w": 0.8925,
+     "h": 0.0899,
+     "to": "provider-splash-screen-9712",
+     "fx": "instant",
+     "label": "Surface"
+    },
+    {
+     "x": 0.8683,
+     "y": 0.6096,
+     "w": 0.0349,
+     "h": 0.016,
+     "to": "provider-splash-screen-9712",
+     "fx": "instant",
+     "label": "arrow"
+    },
+    {
+     "x": 0.207,
+     "y": 0.5874,
+     "w": 0.6425,
+     "h": 0.0246,
+     "to": "provider-splash-screen-9712",
+     "fx": "instant",
+     "label": "Host a charger"
+    },
+    {
+     "x": 0.207,
+     "y": 0.6145,
+     "w": 0.6344,
+     "h": 0.0209,
+     "to": "provider-splash-screen-9712",
+     "fx": "instant",
+     "label": "Manage your charging locations"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "provider-splash-screen-9712",
+   "name": "Provider splash screen",
+   "src": "prototypes/revivee/provider-splash-screen-9712.webp",
+   "hot": [],
+   "auto": {
+    "to": "provider-onboarding-bring-your-chargers-online-9738",
+    "ms": 1200,
+    "fx": "instant"
+   }
+  },
+  {
+   "id": "provider-onboarding-bring-your-chargers-online-9738",
+   "name": "Provider onboarding · Bring your chargers online",
+   "src": "prototypes/revivee/provider-onboarding-bring-your-chargers-online-9738.webp",
+   "hot": [
+    {
+     "x": 0.7419,
+     "y": 0.064,
+     "w": 0.2043,
+     "h": 0.0542,
+     "to": "welcome-to-revivee-provider-9847",
+     "fx": "instant",
+     "label": "Skip provider introduction"
+    },
+    {
+     "x": 0.0538,
+     "y": 0.8325,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "provider-onboarding-manage-charging-in-real-time-9773",
+     "fx": "instant",
+     "label": "Button / Primary"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "provider-onboarding-manage-charging-in-real-time-9773",
+   "name": "Provider onboarding · Manage charging in real time",
+   "src": "prototypes/revivee/provider-onboarding-manage-charging-in-real-time-9773.webp",
+   "hot": [
+    {
+     "x": 0.7419,
+     "y": 0.064,
+     "w": 0.2043,
+     "h": 0.0542,
+     "to": "welcome-to-revivee-provider-9847",
+     "fx": "instant",
+     "label": "Skip provider introduction"
+    },
+    {
+     "x": 0.0538,
+     "y": 0.8325,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "provider-onboarding-set-rates-and-track-payouts-9810",
+     "fx": "instant",
+     "label": "Button / Primary"
+    },
+    {
+     "x": 0.0538,
+     "y": 0.9027,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "provider-onboarding-bring-your-chargers-online-9738",
+     "fx": "instant",
+     "label": "Back"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "welcome-to-revivee-provider-9847",
+   "name": "Welcome to Revivee Provider",
+   "src": "prototypes/revivee/welcome-to-revivee-provider-9847.webp",
+   "hot": [
+    {
+     "x": 0.0538,
+     "y": 0.7426,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "create-provider-account-9572",
+     "fx": "instant",
+     "label": "Button / Primary"
+    },
+    {
+     "x": 0.0538,
+     "y": 0.8165,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "provider-sign-in-9630",
+     "fx": "instant",
+     "label": "Provider sign-in"
+    },
+    {
+     "x": 0.1882,
+     "y": 0.8916,
+     "w": 0.6237,
+     "h": 0.053,
+     "to": "explore-chargers-547",
+     "fx": "instant",
+     "label": "Back to driver mode"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "create-provider-account-9572",
+   "name": "Create provider account",
+   "src": "prototypes/revivee/create-provider-account-9572.webp",
+   "hot": [
+    {
+     "x": 0.0995,
+     "y": 0.08,
+     "w": 0.0457,
+     "h": 0.0209,
+     "to": "welcome-to-revivee-provider-9847",
+     "fx": "instant",
+     "label": "back"
+    },
+    {
+     "x": 0.0538,
+     "y": 0.8436,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "verify-your-work-email-9604",
+     "fx": "instant",
+     "label": "Button / Primary"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "provider-sign-in-9630",
+   "name": "Provider sign-in",
+   "src": "prototypes/revivee/provider-sign-in-9630.webp",
+   "hot": [
+    {
+     "x": 0.0995,
+     "y": 0.08,
+     "w": 0.0457,
+     "h": 0.0209,
+     "to": "welcome-to-revivee-provider-9847",
+     "fx": "instant",
+     "label": "back"
+    },
+    {
+     "x": 0.0538,
+     "y": 0.8436,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "host-dashboard-3430",
+     "fx": "instant",
+     "label": "Button / Primary"
+    },
+    {
+     "x": 0.0538,
+     "y": 0.9138,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "reset-provider-password-9659",
+     "fx": "instant",
+     "label": "Forgot password?"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "host-dashboard-3430",
+   "name": "Host dashboard",
+   "src": "prototypes/revivee/host-dashboard-3430.webp",
+   "hot": [
+    {
+     "x": 0.0538,
+     "y": 0.8436,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "your-stations-3485",
+     "fx": "instant",
+     "label": "Button / Primary"
+    },
+    {
+     "x": 0.0538,
+     "y": 0.7315,
+     "w": 0.2796,
+     "h": 0.0591,
+     "to": "live-station-overview-8167",
+     "fx": "instant",
+     "label": "Live operations"
+    },
+    {
+     "x": 0.3602,
+     "y": 0.7315,
+     "w": 0.2796,
+     "h": 0.0591,
+     "to": "pricing-overview-8507",
+     "fx": "instant",
+     "label": "Pricing"
+    },
+    {
+     "x": 0.6667,
+     "y": 0.7315,
+     "w": 0.2796,
+     "h": 0.0591,
+     "to": "team-access-8709",
+     "fx": "instant",
+     "label": "Team"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "reset-provider-password-9659",
+   "name": "Reset provider password",
+   "src": "prototypes/revivee/reset-provider-password-9659.webp",
+   "hot": [
+    {
+     "x": 0.0995,
+     "y": 0.08,
+     "w": 0.0457,
+     "h": 0.0209,
+     "to": "provider-sign-in-9630",
+     "fx": "instant",
+     "label": "back"
+    },
+    {
+     "x": 0.0538,
+     "y": 0.8436,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "check-your-work-inbox-9685",
+     "fx": "instant",
+     "label": "Button / Primary"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "check-your-work-inbox-9685",
+   "name": "Check your work inbox",
+   "src": "prototypes/revivee/check-your-work-inbox-9685.webp",
+   "hot": [
+    {
+     "x": 0.0995,
+     "y": 0.08,
+     "w": 0.0457,
+     "h": 0.0209,
+     "to": "reset-provider-password-9659",
+     "fx": "instant",
+     "label": "back"
+    },
+    {
+     "x": 0.0538,
+     "y": 0.8436,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "provider-sign-in-9630",
+     "fx": "instant",
+     "label": "Button / Primary"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "your-stations-3485",
+   "name": "Your stations",
+   "src": "prototypes/revivee/your-stations-3485.webp",
+   "hot": [
+    {
+     "x": 0.0995,
+     "y": 0.08,
+     "w": 0.0457,
+     "h": 0.0209,
+     "to": "host-dashboard-3430",
+     "fx": "instant",
+     "label": "back"
+    },
+    {
+     "x": 0.0538,
+     "y": 0.8436,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "add-a-location-3156",
+     "fx": "instant",
+     "label": "Button / Primary"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "live-station-overview-8167",
+   "name": "Live station overview",
+   "src": "prototypes/revivee/live-station-overview-8167.webp",
+   "hot": [
+    {
+     "x": 0.0538,
+     "y": 0.8436,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "manage-ports-3565",
+     "fx": "instant",
+     "label": "Button / Primary"
+    },
+    {
+     "x": 0.0538,
+     "y": 0.7291,
+     "w": 0.2796,
+     "h": 0.0567,
+     "to": "active-sessions-8212",
+     "fx": "instant",
+     "label": "Active sessions"
+    },
+    {
+     "x": 0.3602,
+     "y": 0.7291,
+     "w": 0.2796,
+     "h": 0.0567,
+     "to": "port-health-8276",
+     "fx": "instant",
+     "label": "Port health"
+    },
+    {
+     "x": 0.6667,
+     "y": 0.7291,
+     "w": 0.2796,
+     "h": 0.0567,
+     "to": "incident-inbox-8405",
+     "fx": "instant",
+     "label": "Incidents"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "pricing-overview-8507",
+   "name": "Pricing overview",
+   "src": "prototypes/revivee/pricing-overview-8507.webp",
+   "hot": [
+    {
+     "x": 0.0538,
+     "y": 0.8436,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "edit-station-pricing-8542",
+     "fx": "instant",
+     "label": "Button / Primary"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "team-access-8709",
+   "name": "Team access",
+   "src": "prototypes/revivee/team-access-8709.webp",
+   "hot": [
+    {
+     "x": 0.0538,
+     "y": 0.8436,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "invite-teammate-8750",
+     "fx": "instant",
+     "label": "Button / Primary"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "invite-teammate-8750",
+   "name": "Invite teammate",
+   "src": "prototypes/revivee/invite-teammate-8750.webp",
+   "hot": [
+    {
+     "x": 0.0995,
+     "y": 0.08,
+     "w": 0.0457,
+     "h": 0.0209,
+     "to": "team-access-8709",
+     "fx": "instant",
+     "label": "back"
+    },
+    {
+     "x": 0.0538,
+     "y": 0.8436,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "invitation-sent-8818",
+     "fx": "instant",
+     "label": "Button / Primary"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "invitation-sent-8818",
+   "name": "Invitation sent",
+   "src": "prototypes/revivee/invitation-sent-8818.webp",
+   "hot": [
+    {
+     "x": 0.0995,
+     "y": 0.08,
+     "w": 0.0457,
+     "h": 0.0209,
+     "to": "invite-teammate-8750",
+     "fx": "instant",
+     "label": "back"
+    },
+    {
+     "x": 0.0538,
+     "y": 0.8436,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "team-access-8709",
+     "fx": "instant",
+     "label": "Button / Primary"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "edit-station-pricing-8542",
+   "name": "Edit station pricing",
+   "src": "prototypes/revivee/edit-station-pricing-8542.webp",
+   "hot": [
+    {
+     "x": 0.0995,
+     "y": 0.08,
+     "w": 0.0457,
+     "h": 0.0209,
+     "to": "pricing-overview-8507",
+     "fx": "instant",
+     "label": "back"
+    },
+    {
+     "x": 0.0538,
+     "y": 0.8436,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "review-price-change-8577",
+     "fx": "instant",
+     "label": "Button / Primary"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "review-price-change-8577",
+   "name": "Review price change",
+   "src": "prototypes/revivee/review-price-change-8577.webp",
+   "hot": [
+    {
+     "x": 0.0995,
+     "y": 0.08,
+     "w": 0.0457,
+     "h": 0.0209,
+     "to": "edit-station-pricing-8542",
+     "fx": "instant",
+     "label": "back"
+    },
+    {
+     "x": 0.0538,
+     "y": 0.8436,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "price-change-published-8612",
+     "fx": "instant",
+     "label": "Button / Primary"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "price-change-published-8612",
+   "name": "Price change published",
+   "src": "prototypes/revivee/price-change-published-8612.webp",
+   "hot": [
+    {
+     "x": 0.0995,
+     "y": 0.08,
+     "w": 0.0457,
+     "h": 0.0209,
+     "to": "review-price-change-8577",
+     "fx": "instant",
+     "label": "back"
+    },
+    {
+     "x": 0.0538,
+     "y": 0.8436,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "pricing-overview-8507",
+     "fx": "instant",
+     "label": "Button / Primary"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "manage-ports-3565",
+   "name": "Manage ports",
+   "src": "prototypes/revivee/manage-ports-3565.webp",
+   "hot": [],
+   "auto": null
+  },
+  {
+   "id": "active-sessions-8212",
+   "name": "Active sessions",
+   "src": "prototypes/revivee/active-sessions-8212.webp",
+   "hot": [
+    {
+     "x": 0.0538,
+     "y": 0.8436,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "live-session-details-8241",
+     "fx": "instant",
+     "label": "Button / Primary"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "port-health-8276",
+   "name": "Port health",
+   "src": "prototypes/revivee/port-health-8276.webp",
+   "hot": [
+    {
+     "x": 0.0538,
+     "y": 0.8436,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "schedule-maintenance-8311",
+     "fx": "instant",
+     "label": "Button / Primary"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "incident-inbox-8405",
+   "name": "Incident inbox",
+   "src": "prototypes/revivee/incident-inbox-8405.webp",
+   "hot": [
+    {
+     "x": 0.0538,
+     "y": 0.8436,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "connector-incident-8440",
+     "fx": "instant",
+     "label": "Button / Primary"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "connector-incident-8440",
+   "name": "Connector incident",
+   "src": "prototypes/revivee/connector-incident-8440.webp",
+   "hot": [
+    {
+     "x": 0.0995,
+     "y": 0.08,
+     "w": 0.0457,
+     "h": 0.0209,
+     "to": "incident-inbox-8405",
+     "fx": "instant",
+     "label": "back"
+    },
+    {
+     "x": 0.0538,
+     "y": 0.8436,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "resolve-incident-8475",
+     "fx": "instant",
+     "label": "Button / Primary"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "resolve-incident-8475",
+   "name": "Resolve incident",
+   "src": "prototypes/revivee/resolve-incident-8475.webp",
+   "hot": [
+    {
+     "x": 0.0995,
+     "y": 0.08,
+     "w": 0.0457,
+     "h": 0.0209,
+     "to": "connector-incident-8440",
+     "fx": "instant",
+     "label": "back"
+    },
+    {
+     "x": 0.0538,
+     "y": 0.8436,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "incident-inbox-8405",
+     "fx": "instant",
+     "label": "Button / Primary"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "schedule-maintenance-8311",
+   "name": "Schedule maintenance",
+   "src": "prototypes/revivee/schedule-maintenance-8311.webp",
+   "hot": [
+    {
+     "x": 0.0995,
+     "y": 0.08,
+     "w": 0.0457,
+     "h": 0.0209,
+     "to": "port-health-8276",
+     "fx": "instant",
+     "label": "back"
+    },
+    {
+     "x": 0.0538,
+     "y": 0.8436,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "review-maintenance-8343",
+     "fx": "instant",
+     "label": "Button / Primary"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "review-maintenance-8343",
+   "name": "Review maintenance",
+   "src": "prototypes/revivee/review-maintenance-8343.webp",
+   "hot": [
+    {
+     "x": 0.0995,
+     "y": 0.08,
+     "w": 0.0457,
+     "h": 0.0209,
+     "to": "schedule-maintenance-8311",
+     "fx": "instant",
+     "label": "back"
+    },
+    {
+     "x": 0.0538,
+     "y": 0.8436,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "maintenance-scheduled-8378",
+     "fx": "instant",
+     "label": "Button / Primary"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "maintenance-scheduled-8378",
+   "name": "Maintenance scheduled",
+   "src": "prototypes/revivee/maintenance-scheduled-8378.webp",
+   "hot": [
+    {
+     "x": 0.0995,
+     "y": 0.08,
+     "w": 0.0457,
+     "h": 0.0209,
+     "to": "review-maintenance-8343",
+     "fx": "instant",
+     "label": "back"
+    },
+    {
+     "x": 0.0538,
+     "y": 0.8436,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "port-health-8276",
+     "fx": "instant",
+     "label": "Button / Primary"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "live-session-details-8241",
+   "name": "Live session details",
+   "src": "prototypes/revivee/live-session-details-8241.webp",
+   "hot": [
+    {
+     "x": 0.0995,
+     "y": 0.08,
+     "w": 0.0457,
+     "h": 0.0209,
+     "to": "active-sessions-8212",
+     "fx": "instant",
+     "label": "back"
+    },
+    {
+     "x": 0.0538,
+     "y": 0.8436,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "port-health-8276",
+     "fx": "instant",
+     "label": "Button / Primary"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "add-a-location-3156",
+   "name": "Add a location",
+   "src": "prototypes/revivee/add-a-location-3156.webp",
+   "hot": [
+    {
+     "x": 0.0995,
+     "y": 0.08,
+     "w": 0.0457,
+     "h": 0.0209,
+     "to": "choose-a-host-type-3124",
+     "fx": "instant",
+     "label": "back"
+    },
+    {
+     "x": 0.0538,
+     "y": 0.8436,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "confirm-charger-location-3188",
+     "fx": "instant",
+     "label": "Button / Primary"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "choose-a-host-type-3124",
+   "name": "Choose a host type",
+   "src": "prototypes/revivee/choose-a-host-type-3124.webp",
+   "hot": [
+    {
+     "x": 0.0995,
+     "y": 0.08,
+     "w": 0.0457,
+     "h": 0.0209,
+     "to": "host-a-charger-3088",
+     "fx": "instant",
+     "label": "back"
+    },
+    {
+     "x": 0.0538,
+     "y": 0.8436,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "add-a-location-3156",
+     "fx": "instant",
+     "label": "Button / Primary"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "confirm-charger-location-3188",
+   "name": "Confirm charger location",
+   "src": "prototypes/revivee/confirm-charger-location-3188.webp",
+   "hot": [
+    {
+     "x": 0.0995,
+     "y": 0.08,
+     "w": 0.0457,
+     "h": 0.0209,
+     "to": "add-a-location-3156",
+     "fx": "instant",
+     "label": "back"
+    },
+    {
+     "x": 0.0538,
+     "y": 0.8436,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "add-charger-details-3234",
+     "fx": "instant",
+     "label": "Button / Primary"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "add-charger-details-3234",
+   "name": "Add charger details",
+   "src": "prototypes/revivee/add-charger-details-3234.webp",
+   "hot": [
+    {
+     "x": 0.0995,
+     "y": 0.08,
+     "w": 0.0457,
+     "h": 0.0209,
+     "to": "confirm-charger-location-3188",
+     "fx": "instant",
+     "label": "back"
+    },
+    {
+     "x": 0.0538,
+     "y": 0.8436,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "set-access-hours-3269",
+     "fx": "instant",
+     "label": "Button / Primary"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "set-access-hours-3269",
+   "name": "Set access hours",
+   "src": "prototypes/revivee/set-access-hours-3269.webp",
+   "hot": [
+    {
+     "x": 0.0995,
+     "y": 0.08,
+     "w": 0.0457,
+     "h": 0.0209,
+     "to": "add-charger-details-3234",
+     "fx": "instant",
+     "label": "back"
+    },
+    {
+     "x": 0.0538,
+     "y": 0.8436,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "set-charging-rates-3301",
+     "fx": "instant",
+     "label": "Button / Primary"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "set-charging-rates-3301",
+   "name": "Set charging rates",
+   "src": "prototypes/revivee/set-charging-rates-3301.webp",
+   "hot": [
+    {
+     "x": 0.0995,
+     "y": 0.08,
+     "w": 0.0457,
+     "h": 0.0209,
+     "to": "set-access-hours-3269",
+     "fx": "instant",
+     "label": "back"
+    },
+    {
+     "x": 0.0538,
+     "y": 0.8436,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "write-arrival-instructions-3333",
+     "fx": "instant",
+     "label": "Button / Primary"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "write-arrival-instructions-3333",
+   "name": "Write arrival instructions",
+   "src": "prototypes/revivee/write-arrival-instructions-3333.webp",
+   "hot": [
+    {
+     "x": 0.0995,
+     "y": 0.08,
+     "w": 0.0457,
+     "h": 0.0209,
+     "to": "set-charging-rates-3301",
+     "fx": "instant",
+     "label": "back"
+    },
+    {
+     "x": 0.0538,
+     "y": 0.8436,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "review-your-listing-3365",
+     "fx": "instant",
+     "label": "Button / Primary"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "review-your-listing-3365",
+   "name": "Review your listing",
+   "src": "prototypes/revivee/review-your-listing-3365.webp",
+   "hot": [
+    {
+     "x": 0.0995,
+     "y": 0.08,
+     "w": 0.0457,
+     "h": 0.0209,
+     "to": "write-arrival-instructions-3333",
+     "fx": "instant",
+     "label": "back"
+    },
+    {
+     "x": 0.0538,
+     "y": 0.8436,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "listing-submitted-3400",
+     "fx": "instant",
+     "label": "Button / Primary"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "listing-submitted-3400",
+   "name": "Listing submitted",
+   "src": "prototypes/revivee/listing-submitted-3400.webp",
+   "hot": [
+    {
+     "x": 0.0995,
+     "y": 0.08,
+     "w": 0.0457,
+     "h": 0.0209,
+     "to": "review-your-listing-3365",
+     "fx": "instant",
+     "label": "back"
+    },
+    {
+     "x": 0.0538,
+     "y": 0.8436,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "host-dashboard-3430",
+     "fx": "instant",
+     "label": "Button / Primary"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "host-a-charger-3088",
+   "name": "Host a charger",
+   "src": "prototypes/revivee/host-a-charger-3088.webp",
+   "hot": [
+    {
+     "x": 0.0538,
+     "y": 0.8436,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "choose-a-host-type-3124",
+     "fx": "instant",
+     "label": "Button / Primary"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "verify-your-work-email-9604",
+   "name": "Verify your work email",
+   "src": "prototypes/revivee/verify-your-work-email-9604.webp",
+   "hot": [
+    {
+     "x": 0.0995,
+     "y": 0.08,
+     "w": 0.0457,
+     "h": 0.0209,
+     "to": "create-provider-account-9572",
+     "fx": "instant",
+     "label": "back"
+    },
+    {
+     "x": 0.0538,
+     "y": 0.8436,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "choose-a-host-type-3124",
+     "fx": "instant",
+     "label": "Button / Primary"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "provider-onboarding-set-rates-and-track-payouts-9810",
+   "name": "Provider onboarding · Set rates and track payouts",
+   "src": "prototypes/revivee/provider-onboarding-set-rates-and-track-payouts-9810.webp",
+   "hot": [
+    {
+     "x": 0.7419,
+     "y": 0.064,
+     "w": 0.2043,
+     "h": 0.0542,
+     "to": "welcome-to-revivee-provider-9847",
+     "fx": "instant",
+     "label": "Skip provider introduction"
+    },
+    {
+     "x": 0.0538,
+     "y": 0.8325,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "welcome-to-revivee-provider-9847",
+     "fx": "instant",
+     "label": "Button / Primary"
+    },
+    {
+     "x": 0.0538,
+     "y": 0.9027,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "provider-onboarding-manage-charging-in-real-time-9773",
+     "fx": "instant",
+     "label": "Back"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "filter-sessions-2282",
+   "name": "Filter sessions",
+   "src": "prototypes/revivee/filter-sessions-2282.webp",
+   "hot": [
+    {
+     "x": 0.0538,
+     "y": 0.8436,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "charging-history-2231",
+     "fx": "instant",
+     "label": "Button / Primary"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "add-a-card-2075",
+   "name": "Add a card",
+   "src": "prototypes/revivee/add-a-card-2075.webp",
+   "hot": [
+    {
+     "x": 0.0995,
+     "y": 0.08,
+     "w": 0.0457,
+     "h": 0.0209,
+     "to": "wallet-2024",
+     "fx": "instant",
+     "label": "back"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "route-overview-1399",
+   "name": "Route overview",
+   "src": "prototypes/revivee/route-overview-1399.webp",
+   "hot": [],
+   "auto": null
+  },
+  {
+   "id": "search-results-736",
+   "name": "Search results",
+   "src": "prototypes/revivee/search-results-736.webp",
+   "hot": [
+    {
+     "x": 0.0538,
+     "y": 0.8436,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "explore-chargers-547",
+     "fx": "instant",
+     "label": "Button / Primary"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "reset-your-password-337",
+   "name": "Reset your password",
+   "src": "prototypes/revivee/reset-your-password-337.webp",
+   "hot": [
+    {
+     "x": 0.0538,
+     "y": 0.8436,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "check-your-inbox-363",
+     "fx": "instant",
+     "label": "Button / Primary"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "check-your-inbox-363",
+   "name": "Check your inbox",
+   "src": "prototypes/revivee/check-your-inbox-363.webp",
+   "hot": [
+    {
+     "x": 0.0995,
+     "y": 0.08,
+     "w": 0.0457,
+     "h": 0.0209,
+     "to": "reset-your-password-337",
+     "fx": "instant",
+     "label": "back"
+    },
+    {
+     "x": 0.0538,
+     "y": 0.8436,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "sign-in-306",
+     "fx": "instant",
+     "label": "Button / Primary"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "find-your-next-charge-236",
+   "name": "Find your next charge",
+   "src": "prototypes/revivee/find-your-next-charge-236.webp",
+   "hot": [
+    {
+     "x": 0.0538,
+     "y": 0.8436,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "create-your-account-274",
+     "fx": "instant",
+     "label": "Button / Primary"
+    },
+    {
+     "x": 0.0538,
+     "y": 0.9138,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "sign-in-306",
+     "fx": "instant",
+     "label": "Sign in"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "verify-your-email-390",
+   "name": "Verify your email",
+   "src": "prototypes/revivee/verify-your-email-390.webp",
+   "hot": [
+    {
+     "x": 0.0995,
+     "y": 0.08,
+     "w": 0.0457,
+     "h": 0.0209,
+     "to": "create-your-account-274",
+     "fx": "instant",
+     "label": "back"
+    },
+    {
+     "x": 0.0538,
+     "y": 0.8436,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "find-chargers-nearby-416",
+     "fx": "instant",
+     "label": "Button / Primary"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "find-chargers-nearby-416",
+   "name": "Find chargers nearby",
+   "src": "prototypes/revivee/find-chargers-nearby-416.webp",
+   "hot": [
+    {
+     "x": 0.0995,
+     "y": 0.08,
+     "w": 0.0457,
+     "h": 0.0209,
+     "to": "verify-your-email-390",
+     "fx": "instant",
+     "label": "back"
+    },
+    {
+     "x": 0.0538,
+     "y": 0.8436,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "get-charging-updates-449",
+     "fx": "instant",
+     "label": "Button / Primary"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "get-charging-updates-449",
+   "name": "Get charging updates",
+   "src": "prototypes/revivee/get-charging-updates-449.webp",
+   "hot": [
+    {
+     "x": 0.0995,
+     "y": 0.08,
+     "w": 0.0457,
+     "h": 0.0209,
+     "to": "find-chargers-nearby-416",
+     "fx": "instant",
+     "label": "back"
+    },
+    {
+     "x": 0.0538,
+     "y": 0.8436,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "add-your-first-ev-485",
+     "fx": "instant",
+     "label": "Button / Primary"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "add-your-first-ev-485",
+   "name": "Add your first EV",
+   "src": "prototypes/revivee/add-your-first-ev-485.webp",
+   "hot": [
+    {
+     "x": 0.0995,
+     "y": 0.08,
+     "w": 0.0457,
+     "h": 0.0209,
+     "to": "get-charging-updates-449",
+     "fx": "instant",
+     "label": "back"
+    },
+    {
+     "x": 0.0538,
+     "y": 0.8436,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "you-re-ready-to-charge-517",
+     "fx": "instant",
+     "label": "Button / Primary"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "you-re-ready-to-charge-517",
+   "name": "You’re ready to charge",
+   "src": "prototypes/revivee/you-re-ready-to-charge-517.webp",
+   "hot": [
+    {
+     "x": 0.0995,
+     "y": 0.08,
+     "w": 0.0457,
+     "h": 0.0209,
+     "to": "add-your-first-ev-485",
+     "fx": "instant",
+     "label": "back"
+    },
+    {
+     "x": 0.0538,
+     "y": 0.8436,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "explore-chargers-547",
+     "fx": "instant",
+     "label": "Button / Primary"
+    }
+   ],
+   "auto": null
+  },
+  {
+   "id": "onboarding-track-your-charge-3976",
+   "name": "Onboarding · Track your charge",
+   "src": "prototypes/revivee/onboarding-track-your-charge-3976.webp",
+   "hot": [
+    {
+     "x": 0.7392,
+     "y": 0.0591,
+     "w": 0.207,
+     "h": 0.0542,
+     "to": "welcome-choose-how-to-continue-4013",
+     "fx": "instant",
+     "label": "Skip onboarding"
+    },
+    {
+     "x": 0.0538,
+     "y": 0.8325,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "welcome-choose-how-to-continue-4013",
+     "fx": "instant",
+     "label": "Button / Primary"
+    },
+    {
+     "x": 0.0538,
+     "y": 0.9027,
+     "w": 0.8925,
+     "h": 0.0591,
+     "to": "onboarding-see-what-s-available-3933",
+     "fx": "instant",
+     "label": "Back"
+    }
+   ],
+   "auto": null
+  }
+ ]
+}
