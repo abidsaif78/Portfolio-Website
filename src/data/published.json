@@ -1870,12 +1870,36 @@
     "experience": [
       {
         "id": "01",
+        "role": "UI/UX and Graphic Designer",
+        "company": "Ministry of Interior (MOI)",
+        "sub": "Government · Qatar",
+        "period": "2024 – Present",
+        "desc": "Designing for the Ministry of Interior in Qatar: monthly awareness campaigns, security alerts, interfaces and ministry communications.",
+        "highlights": [
+          "Design the monthly MOI awareness campaigns",
+          "Design security alerts that are clear and quick to read",
+          "Design user interfaces and user experiences",
+          "Create presentation decks and email designs for the ministry"
+        ],
+        "tools": [
+          "Figma",
+          "Photoshop",
+          "Illustrator",
+          "InDesign",
+          "After Effects",
+          "PowerPoint"
+        ],
+        "accent": "#7fa6e0",
+        "current": true
+      },
+      {
+        "id": "02",
         "role": "Lead Graphic Design Specialist",
         "company": "International Medical Company",
         "sub": "Kulud Pharmacy · Qatar",
         "period": "2023 – 2024",
         "accent": "#c9a96e",
-        "current": true,
+        "current": false,
         "desc": "Leading UI/UX improvements and brand strategy for Kulud Pharmacy, one of Qatar’s largest pharmacy chains with 100+ branches.",
         "highlights": [
           "Redesigned the Kulud app UI/UX from research to delivery",
@@ -1892,7 +1916,7 @@
         ]
       },
       {
-        "id": "02",
+        "id": "03",
         "role": "Lead UI/UX Designer",
         "company": "Atlantis Tech",
         "sub": "USA · Remote",
@@ -1914,7 +1938,7 @@
         ]
       },
       {
-        "id": "03",
+        "id": "04",
         "role": "Lead Graphic Design Specialist",
         "company": "Khuld Builders & Developers",
         "sub": "Real Estate · Pakistan",
@@ -1936,7 +1960,7 @@
         ]
       },
       {
-        "id": "04",
+        "id": "05",
         "role": "Lead Graphic Design Specialist",
         "company": "RAMC Events",
         "sub": "Events & Marketing · Pakistan",
@@ -1957,7 +1981,7 @@
         ]
       },
       {
-        "id": "05",
+        "id": "06",
         "role": "UI/UX Designer",
         "company": "Halfur Tech",
         "sub": "Tech Startup · Pakistan",
@@ -4013,12 +4037,36 @@
     "experience": [
       {
         "id": "01",
+        "role": "مصمم UI/UX ومصمم جرافيك",
+        "company": "وزارة الداخلية",
+        "sub": "جهة حكومية · قطر",
+        "period": "2024 – الحاضر",
+        "desc": "التصميم لوزارة الداخلية في قطر: حملات التوعية الشهرية، والتنبيهات الأمنية، والواجهات، ومواد التواصل الخاصة بالوزارة.",
+        "highlights": [
+          "تصميم حملات التوعية الشهرية لوزارة الداخلية",
+          "تصميم تنبيهات أمنية واضحة وسريعة القراءة",
+          "تصميم واجهات المستخدم وتجربة الاستخدام",
+          "إعداد العروض التقديمية وتصاميم البريد الإلكتروني للوزارة"
+        ],
+        "tools": [
+          "Figma",
+          "Photoshop",
+          "Illustrator",
+          "InDesign",
+          "After Effects",
+          "PowerPoint"
+        ],
+        "accent": "#7fa6e0",
+        "current": true
+      },
+      {
+        "id": "02",
         "role": "اختصاصي تصميم جرافيك رئيسي",
         "company": "الشركة الطبية الدولية",
         "sub": "صيدليات كلود · قطر",
-        "period": "2023 – الحاضر",
+        "period": "2023 – 2024",
         "accent": "#c9a96e",
-        "current": true,
+        "current": false,
         "desc": "قيادة تحسينات UI/UX واستراتيجية العلامة لصيدليات كلود، إحدى أكبر سلاسل الصيدليات في قطر بأكثر من 100 فرع.",
         "highlights": [
           "إعادة تصميم واجهة وتجربة تطبيق كلود من البحث حتى التسليم",
@@ -4035,7 +4083,7 @@
         ]
       },
       {
-        "id": "02",
+        "id": "03",
         "role": "مصمم UI/UX رئيسي",
         "company": "أتلانتس تك",
         "sub": "الولايات المتحدة · عن بُعد",
@@ -4057,7 +4105,7 @@
         ]
       },
       {
-        "id": "03",
+        "id": "04",
         "role": "اختصاصي تصميم جرافيك رئيسي",
         "company": "خلد للإنشاءات والتطوير",
         "sub": "عقارات · باكستان",
@@ -4079,7 +4127,7 @@
         ]
       },
       {
-        "id": "04",
+        "id": "05",
         "role": "اختصاصي تصميم جرافيك رئيسي",
         "company": "RAMC للفعاليات",
         "sub": "فعاليات وتسويق · باكستان",
@@ -4100,7 +4148,7 @@
         ]
       },
       {
-        "id": "05",
+        "id": "06",
         "role": "مصمم UI/UX",
         "company": "هالفر تك",
         "sub": "شركة ناشئة · باكستان",
