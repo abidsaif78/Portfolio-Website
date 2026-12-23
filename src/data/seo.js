@@ -1,6 +1,6 @@
 // SEO values shared by the site, the build step and the admin. No Vite or DOM globals.
 
-export const SITE_URL = 'https://abidsaif697-sketch.github.io/Portfolio-Website/';
+export const SITE_URL = 'https://abidsaif78.github.io/Portfolio-Website/';
 export const SEO_DEFAULTS = { title: '', description: '', titleAr: '', descriptionAr: '', keywords: [], image: '', siteUrl: SITE_URL, hideFromSearch: false };
 export const LIMITS = { title: [30, 60], description: [70, 160] };
 

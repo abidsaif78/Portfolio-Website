@@ -91,7 +91,7 @@ function TimelineCard({ job, index, jobsCount }) {
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
           style={{ overflow: 'hidden' }}
         >
-          <div style={{ padding: isMobile ? '0 20px 24px' : '0 32px 32px', borderTop: '1px solid var(--border)', paddingTop: '24px' }}>
+          <div style={{ paddingTop: '24px', paddingBottom: isMobile ? '24px' : '32px', paddingLeft: isMobile ? '20px' : '32px', paddingRight: isMobile ? '20px' : '32px', borderTop: '1px solid var(--border)' }}>
             <p style={{ fontFamily: 'var(--font-body)', fontSize: '15px', lineHeight: 1.8, color: 'var(--text-muted)', marginBottom: '24px' }}>{job.desc}</p>
             <div style={{ marginBottom: '24px' }}>
               <p style={{ fontFamily: 'var(--font-display)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.15em', color: accentText(job.accent), textTransform: 'uppercase', marginBottom: '14px' }}>{labels.highlightsTitle}</p>
