@@ -7,11 +7,17 @@ import AccountLinks from './AccountLinks';
 import { useLanguage } from '../hooks/useLanguage';
 import { useBreakpoint } from '../hooks/useBreakpoint';
 import Magnetic from './Magnetic';
+import '../nav.css';
+import NavPill from './NavPill';
+import SectionDots from './SectionDots';
+import MobileMenu from './MobileMenu';
+import { useActiveSection } from '../hooks/useActiveSection';
 import { toggleMute, getIsMuted } from '../utils/audio';
 
 export default function Navigation() {
-  const { scrollY } = useScroll();
+  const { scrollY, scrollYProgress } = useScroll();
   const [scrolled, setScrolled] = useState(false);
+  const [tucked, setTucked] = useState(false);
   const [menuOpenState, setMenuOpen] = useState(false);
   // Older visits stored 'dark' automatically, so only a stored 'light' counts as a choice.
   const [choice, setChoice] = useState(() => localStorage.getItem('theme_choice') || (localStorage.getItem('theme') === 'light' ? 'light' : null));
@@ -29,7 +35,11 @@ export default function Navigation() {
   };
 
   useEffect(() => {
-    const unsub = scrollY.on('change', (v) => setScrolled(v > 60));
+    const unsub = scrollY.on('change', (v) => {
+      setScrolled(v > 60);
+      // Slide away when scrolling down past the hero, return on the way back up.
+      setTucked(v > 600 && v > (scrollY.getPrevious() ?? 0));
+    });
     return unsub;
   }, [scrollY]);
 
@@ -63,30 +73,34 @@ export default function Navigation() {
   ];
   const links = allLinks.filter(({ href }) => !hidden.includes(href));
 
-  const navBg       = scrolled ? 'rgba(var(--bg-dark-rgb),0.96)' : 'transparent';
-  const borderColor = scrolled ? 'var(--border-h)' : 'transparent';
+  const active = useActiveSection(links.filter((l) => l.href.startsWith('#')).map((l) => l.href.slice(1)));
+  const askSearch = () => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true }));
+
+  const navBg       = (scrolled && isSmall) ? 'rgba(var(--bg-dark-rgb),0.96)' : 'transparent';
+  const borderColor = (scrolled && isSmall) ? 'var(--border-h)' : 'transparent';
   const textColor   = 'var(--text-light)';
 
   return (
     <>
       <motion.nav
-        className={!scrolled && !menuOpen ? 'hero-dark' : undefined}
+        className={[!scrolled && !menuOpen ? 'hero-dark' : '', scrolled ? 'nav-scrolled' : ''].join(' ').trim() || undefined}
+        onFocusCapture={() => setTucked(false)}
         initial={{ y: -80, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+        animate={{ y: tucked && !menuOpen ? -96 : 0, opacity: 1 }}
+        transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1], delay: tucked ? 0 : 0.1 }}
         style={{
-          position: 'fixed', top: 0, left: 0, width: '100%', height: '70px',
+          position: 'fixed', top: 0, left: 0, width: '100%', height: scrolled ? '62px' : '70px',
           display: 'flex', alignItems: 'center', justifyContent: 'space-between',
           padding: isMobile ? '0 20px' : isTablet ? '0 32px' : '0 52px',
           zIndex: 100,
           background: menuOpen ? 'var(--bg-dark)' : navBg,
-          backdropFilter: (scrolled && !menuOpen) ? 'blur(24px) saturate(180%)' : 'none',
+          backdropFilter: (scrolled && isSmall && !menuOpen) ? 'blur(24px) saturate(180%)' : 'none',
           borderBottom: `1px solid ${menuOpen ? 'var(--border)' : borderColor}`,
-          transition: 'background 0.5s ease, border-color 0.5s ease',
+          transition: 'background 0.5s ease, border-color 0.5s ease, height 0.35s ease',
         }}
       >
         {/* Logo */}
-        <a href="#" style={{ display: 'flex', alignItems: 'center', gap: '10px', zIndex: 101 }}>
+        <a href="#" className="nav-logo" style={{ display: 'flex', alignItems: 'center', gap: '10px', zIndex: 101 }}>
           <div style={{
             width: '36px', height: '36px', background: 'var(--accent)',
             borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -103,18 +117,11 @@ export default function Navigation() {
 
         {/* Desktop: Right nav */}
         {!isSmall && (
-          <div style={{ display: 'flex', alignItems: 'center', gap: '22px' }}>
-            {links.map(({ label, href, download }) => (
-              <Magnetic key={label} scale={1.1}>
-                <a href={href} download={download}
-                  style={{ display: 'block', padding: '10px', fontFamily: 'var(--font-display)', fontSize: '13px', fontWeight: 600, color: textColor, opacity: 0.72, transition: 'color 0.3s ease, opacity 0.3s ease' }}
-                  onMouseEnter={e => { e.target.style.opacity = 1; e.target.style.color = 'var(--accent)'; }}
-                  onMouseLeave={e => { e.target.style.opacity = 0.72; e.target.style.color = textColor; }}
-                >{label}</a>
-              </Magnetic>
-            ))}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+            <NavPill links={links} active={active} />
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginLeft: '12px' }}>
+            <div className="nav-tools">
+              <button type="button" className="nav-kbd" onClick={askSearch} aria-label="Search (Ctrl K)" title="Search (Ctrl K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg></button>
               <Magnetic scale={1.15}>
                 <motion.button onClick={handleMuteToggle}
                   aria-label={isMuted ? 'Unmute' : 'Mute'}
@@ -219,87 +226,14 @@ export default function Navigation() {
         )}
       </motion.nav>
 
-      {/* ── Mobile menu overlay ── */}
+      {/* Scroll progress + section orientation */}
+      <motion.i className="nav-progress" style={{ scaleX: scrollYProgress }} aria-hidden="true" />
+      {!isSmall && <SectionDots links={links} active={active} />}
+
       <AnimatePresence>
         {menuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            style={{
-              position: 'fixed', inset: 0, zIndex: 99,
-              background: 'var(--bg-dark)',
-              display: 'flex', flexDirection: 'column',
-              paddingTop: '90px', paddingBottom: '40px',
-              paddingLeft: '32px', paddingRight: '32px',
-              overflowY: 'auto',
-            }}
-          >
-            {/* Nav links */}
-            <nav style={{ flex: 1 }}>
-              {links.map(({ label, href, download }, i) => (
-                <motion.a
-                  key={label}
-                  href={href}
-                  download={download}
-                  initial={{ opacity: 0, x: -24 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.05 + i * 0.07, duration: 0.4 }}
-                  onClick={() => setMenuOpen(false)}
-                  style={{
-                    display: 'block',
-                    fontFamily: 'var(--font-display)', fontWeight: 900,
-                    fontSize: 'clamp(36px, 10vw, 52px)',
-                    lineHeight: 1.15, letterSpacing: '-0.03em',
-                    color: 'var(--text-light)',
-                    borderBottom: '1px solid var(--border)',
-                    padding: '20px 0',
-                    textDecoration: 'none',
-                    transition: 'color 0.2s',
-                  }}
-                  onMouseEnter={e => e.target.style.color = 'var(--accent)'}
-                  onMouseLeave={e => e.target.style.color = 'var(--text-light)'}
-                >
-                  <span style={{ color: 'var(--accent)', fontSize: '14px', fontWeight: 600, letterSpacing: '0.1em', marginRight: '16px', verticalAlign: 'middle', fontFamily: 'var(--font-body)' }}>0{i + 1}</span>
-                  {label}
-                </motion.a>
-              ))}
-            </nav>
-
-            {/* Bottom CTA */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.35, duration: 0.45 }}
-              style={{ marginTop: '40px', display: 'flex', flexDirection: 'column', gap: '16px' }}
-            >
-
-              <div style={{ display: 'flex', gap: '12px', justifyContent: 'center' }}>
-                <AccountLinks onNavigate={() => setMenuOpen(false)} />
-              </div>
-
-              <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                <button
-                  onClick={handleMuteToggle}
-                  aria-label={isMuted ? 'Unmute' : 'Mute'}
-                  style={{ flex: 1, background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: '10px', padding: '14px', minHeight: '44px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--accent)', cursor: 'pointer' }}
-                >
-                  {isMuted ? <VolumeX size={18} /> : <Volume2 size={18} />}
-                </button>
-                <a
-                  href="https://www.behance.net/asaif" target="_blank" rel="noopener noreferrer"
-                  style={{
-                    flex: 2, background: 'var(--bg-card)', border: '1px solid var(--border)',
-                    borderRadius: '10px', padding: '14px',
-                    fontFamily: 'var(--font-display)', fontSize: '13px', fontWeight: 700,
-                    color: 'var(--accent)', textAlign: 'center', textDecoration: 'none',
-                    display: 'block',
-                  }}
-                >Behance ↗</a>
-              </div>
-            </motion.div>
-          </motion.div>
+          <MobileMenu links={links} active={active} contact={content.contact} lang={lang}
+            isMuted={isMuted} onMute={handleMuteToggle} onClose={() => setMenuOpen(false)} />
         )}
       </AnimatePresence>
     </>

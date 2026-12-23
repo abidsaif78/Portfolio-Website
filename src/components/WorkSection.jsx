@@ -2,6 +2,7 @@ import { motion, useInView } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 import { useLocale } from '../hooks/useLocale';
 import { useAdmin } from '../hooks/useAdmin';
+import { useLanguage } from '../hooks/useLanguage';
 import ProjectModal from './ProjectModal';
 import Rich from './Rich';
 import { PROJECT_GROUPS, projectGroups, visibleProjects } from '../data/siteModel';
@@ -23,6 +24,14 @@ const VISIBLE_ROWS = 6;
 const ROW_PX = 106;         // keep in step with --row in Work.css
 const SNAP_DELAY = 140;     // ms of wheel silence before the list settles onto a row
 const DESKTOP = '(min-width: 901px)';
+
+const COPY = {
+  en: { search: 'Search projects, industries, tags…', clear: 'Clear search', list: 'List view', grid: 'Grid view', sort: 'Sort', featured: 'Featured first', az: 'A to Z',
+    surprise: 'Surprise me', showing: (a, b) => `Showing ${a} of ${b} projects`, none: 'No projects match that search.', reset: 'Clear filters', prev: 'Previous project', next: 'Next project', hint: '↑ ↓ to browse · Enter to open' },
+  ar: { search: 'ابحث في المشاريع والمجالات والوسوم…', clear: 'مسح البحث', list: 'عرض قائمة', grid: 'عرض شبكة', sort: 'الترتيب', featured: 'المميز أولاً', az: 'أبجدي',
+    surprise: 'فاجئني', showing: (a, b) => `عرض ${a} من ${b} مشروعاً`, none: 'لا توجد مشاريع مطابقة لبحثك.', reset: 'مسح التصفية', prev: 'المشروع السابق', next: 'المشروع التالي', hint: '↑ ↓ للتصفح · Enter للفتح' },
+};
+const haystack = project => [project.title, project.industry, project.category, project.company, project.year, ...(project.tags || [])].join(' ').toLowerCase();
 
 function useDesktop() {
   const [desktop, setDesktop] = useState(() => window.matchMedia(DESKTOP).matches);
@@ -49,7 +58,7 @@ function Row({ project, number, active, onActivate, onFocus, onOpen }) {
   );
 }
 
-function Preview({ project, viewLabel, onOpen }) {
+function Preview({ project, viewLabel, onOpen, position, total, onStep, labels }) {
   const { cover, pages } = small(project);
   return (
     <aside className="work-preview" style={tint(project)}>
@@ -59,7 +68,13 @@ function Preview({ project, viewLabel, onOpen }) {
           {pages.map(src => <img key={src} src={src} alt="" decoding="async" />)}
         </button>
       )}
+      <div className="work-step">
+        <button type="button" onClick={() => onStep(-1)} aria-label={labels.prev}>←</button>
+        <span aria-hidden="true"><b>{String(position).padStart(2, '0')}</b> / {String(total).padStart(2, '0')}</span>
+        <button type="button" onClick={() => onStep(1)} aria-label={labels.next}>→</button>
+      </div>
       <h3>{project.title}</h3>
+      {(project.tags || []).length > 0 && <ul className="work-tags">{project.tags.slice(0, 4).map(tag => <li key={tag}>{tag}</li>)}</ul>}
       <p>{project.desc}</p>
       <button type="button" className="work-view" onClick={() => onOpen(project)}>{viewLabel}</button>
       <PdfDownloads project={project} />
@@ -77,6 +92,11 @@ export default function WorkSection() {
   const [expanded, setExpanded] = useState(false);
   const [activeId, setActiveId] = useState(null);
   const [modalProject, setModalProject] = useState(null);
+  const { lang } = useLanguage();
+  const c = COPY[lang] || COPY.en;
+  const [query, setQuery] = useState('');
+  const [view, setView] = useState('list');
+  const [sort, setSort] = useState('featured');
 
   const projects = visibleProjects(content.projects);
   // Groups come from the English wording, so they match in both languages.
@@ -92,7 +112,18 @@ export default function WorkSection() {
   const dragging = useRef(false);
   const snapTimer = useRef(0);
 
-  const list = projects.filter(p => filter === 'all' || inGroup(p, filter));
+  // The nav's Work menu picks a category from outside this component.
+  useEffect(() => {
+    const onPick = e => { setFilter(e.detail); setSettling(true); setOffset(0); setActiveId(null); };
+    window.addEventListener('work-filter', onPick);
+    return () => window.removeEventListener('work-filter', onPick);
+  }, []);
+
+  const needle = query.trim().toLowerCase();
+  const matched = projects.filter(p => (filter === 'all' || inGroup(p, filter)) && (!needle || haystack(p).includes(needle)));
+  const list = sort === 'az' ? [...matched].sort((a, b) => shortName(a.title).localeCompare(shortName(b.title))) : matched;
+  const countIn = group => projects.filter(p => group === 'all' || inGroup(p, group)).length;
+  const restart = () => { setSettling(true); setOffset(0); setActiveId(null); };
   const canExpand = !desktop && list.length > FIRST_COUNT;
   // On desktop every project sits in the scrolling window; phones keep the "show all" list.
   const shown = desktop || expanded ? list : list.slice(0, FIRST_COUNT);
@@ -153,6 +184,20 @@ export default function WorkSection() {
     else if (index >= windowTop + VISIBLE_ROWS - 1) setOffset(index - VISIBLE_ROWS + 1);
   };
 
+  const step = dir => {
+    const at = shown.findIndex(p => p.id === active?.id);
+    const next = (at + dir + shown.length) % shown.length;
+    reveal(shown[next], next);
+  };
+  const surprise = () => { if (shown.length) setModalProject(shown[Math.floor(Math.random() * shown.length)]); };
+  // Arrow keys walk the list rows; Enter and Space keep opening the focused project.
+  const onListKey = e => {
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    const rows = [...e.currentTarget.querySelectorAll('button')];
+    const next = rows[rows.indexOf(document.activeElement) + (e.key === 'ArrowDown' ? 1 : -1)];
+    if (next) { e.preventDefault(); next.focus(); }
+  };
+
   // Fetch the small previews before the first hover, so the frame is never empty.
   const wanted = inView ? shown.flatMap(p => { const s = small(p); return [s.cover, ...s.pages]; }).join('\n') : '';
   useEffect(() => {
@@ -175,16 +220,59 @@ export default function WorkSection() {
 
       <div className="work-filters" role="group" aria-label={t.workAll}>
         {['all', ...groups].map(group => (
-          <button key={group} type="button" aria-pressed={filter === group} onClick={() => { setFilter(group); setSettling(true); setOffset(0); setActiveId(null); }}>
-            {group === 'all' ? t.filterAll : t[GROUP_LABEL[group]]}
+          <button key={group} type="button" aria-pressed={filter === group} onClick={() => { setFilter(group); restart(); }}>
+            {group === 'all' ? t.filterAll : t[GROUP_LABEL[group]]}<sup>{countIn(group)}</sup>
           </button>
         ))}
       </div>
 
-      {active && (
+      <div className="work-tools">
+        <label className="work-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>
+          <input type="search" value={query} placeholder={c.search} aria-label={c.search}
+            onChange={e => { setQuery(e.target.value.slice(0, 60)); restart(); }} />
+          {query && <button type="button" onClick={() => { setQuery(''); restart(); }} aria-label={c.clear}>×</button>}
+        </label>
+        <select value={sort} onChange={e => { setSort(e.target.value); restart(); }} aria-label={c.sort}>
+          <option value="featured">{c.featured}</option>
+          <option value="az">{c.az}</option>
+        </select>
+        <button type="button" className="work-surprise" onClick={surprise}>🎲 {c.surprise}</button>
+        <div className="work-views" role="group">
+          <button type="button" aria-pressed={view === 'list'} aria-label={c.list} onClick={() => setView('list')}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+          </button>
+          <button type="button" aria-pressed={view === 'grid'} aria-label={c.grid} onClick={() => setView('grid')}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5" /><rect x="13" y="4" width="7" height="7" rx="1.5" /><rect x="4" y="13" width="7" height="7" rx="1.5" /><rect x="13" y="13" width="7" height="7" rx="1.5" /></svg>
+          </button>
+        </div>
+      </div>
+      <p className="work-meta" aria-live="polite">{c.showing(list.length, projects.length)}{view === 'list' && desktop && list.length > 1 && <span> · {c.hint}</span>}</p>
+
+      {!active && (
+        <div className="work-empty">
+          <p>{c.none}</p>
+          <button type="button" onClick={() => { setQuery(''); setFilter('all'); restart(); }}>{c.reset}</button>
+        </div>
+      )}
+
+      {active && view === 'grid' && (
+        <ul className="work-grid">
+          {shown.map(project => (
+            <li key={project.id} style={tint(project)}>
+              <button type="button" onClick={() => setModalProject(project)}>
+                <img src={small(project).cover} alt="" loading="lazy" decoding="async" />
+                <span><strong>{shortName(project.title)}</strong><small>{project.industry || project.category}</small></span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {active && view === 'list' && (
         <div className="work-index">
           <div className="work-window" ref={windowRef} data-more-above={windowTop > 0.01} data-more-below={windowTop < maxTop - 0.01}>
-            <ol className={settling ? 'work-list settling' : 'work-list'} id="work-list"
+            <ol className={settling ? 'work-list settling' : 'work-list'} id="work-list" onKeyDown={onListKey}
               style={desktop ? { transform: `translateY(calc(var(--row) * -${windowTop}))` } : undefined}>
               {shown.map((project, i) => (
                 <Row key={project.id} project={project} number={i + 1} active={project.id === active.id}
@@ -198,7 +286,8 @@ export default function WorkSection() {
               </div>
             )}
           </div>
-          <Preview project={active} viewLabel={t.viewProject} onOpen={setModalProject} />
+          <Preview project={active} viewLabel={t.viewProject} onOpen={setModalProject}
+            position={shown.findIndex(p => p.id === active.id) + 1} total={shown.length} onStep={step} labels={c} />
         </div>
       )}
 
