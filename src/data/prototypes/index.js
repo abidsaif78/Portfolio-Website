@@ -1,15 +1,14 @@
-import bfare from './bfare.json';
-import revivee from './revivee.json';
-
 // Interactive app prototypes. Screens live in public/prototypes/<name>/ (see scripts/build_prototype.py).
-// Each prototype is attached to the project ids it should appear on.
-const ATTACH = [
-  [['03'], bfare],
-  [['02', '20'], revivee],
-];
+// Each prototype's data is a separate chunk that loads only when a visitor opens it.
+const LOADERS = {
+  '03': () => import('./bfare.json'),
+  '02': () => import('./revivee.json'),
+  '20': () => import('./revivee.json'),
+};
 
-const PROTOTYPES = Object.fromEntries(ATTACH.flatMap(([ids, proto]) => ids.map(id => [id, proto])));
+export const hasPrototype = (projectId) => Object.hasOwn(LOADERS, projectId);
 
-export function prototypeFor(projectId) {
-  return PROTOTYPES[projectId] || null;
+export async function loadPrototype(projectId) {
+  const module = await LOADERS[projectId]();
+  return module.default;
 }

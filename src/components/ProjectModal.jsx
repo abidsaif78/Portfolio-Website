@@ -9,7 +9,7 @@ import { linkedScreen } from '../data/projectLink';
 import { createPortal } from 'react-dom';
 import { ZoomIn, ZoomOut, Maximize2, Play } from 'lucide-react';
 import PrototypePlayer from './PrototypePlayer';
-import { prototypeFor } from '../data/prototypes';
+import { hasPrototype, loadPrototype } from '../data/prototypes';
 
 const MIN_ZOOM = 1;
 const MAX_ZOOM = 4;
@@ -31,7 +31,13 @@ export default function ProjectModal({ project, onClose, onStepProject }) {
   const [overview, setOverview] = useState(false);
   const [cinema, setCinema] = useState(false);
   const [proto, setProto] = useState(false);
-  const prototype = prototypeFor(project?.id);
+  const [protoData, setProtoData] = useState(null);
+  const [protoLoading, setProtoLoading] = useState(false);
+  const canTry = hasPrototype(project?.id);
+  const openPrototype = async () => {
+    setProtoLoading(true);
+    try { setProtoData(await loadPrototype(project.id)); setProto(true); } finally { setProtoLoading(false); }
+  };
   const cardRef = useRef(null);
   const [zoom, setZoom] = useState(1);
   const timerRef = useRef(null);
@@ -264,8 +270,8 @@ export default function ProjectModal({ project, onClose, onStepProject }) {
               </div>
             )}
 
-            {prototype && (
-              <button type="button" onClick={() => setProto(true)} style={{
+            {canTry && (
+              <button type="button" onClick={openPrototype} disabled={protoLoading} style={{
                 display: 'inline-flex', alignItems: 'center', gap: '10px', marginBottom: '20px',
                 padding: '14px 22px', borderRadius: '100px', border: 'none', cursor: 'pointer',
                 background: project.accent, color: '#06130f', fontWeight: 800, fontSize: '14px',
@@ -378,8 +384,8 @@ export default function ProjectModal({ project, onClose, onStepProject }) {
                 onPick={i => { resetZoom(); setActiveScreen(i); setOverview(false); }} onClose={() => setOverview(false)} />
             )}
 
-            {proto && prototype && createPortal(
-              <PrototypePlayer prototype={prototype} accent={project.accent} onClose={() => setProto(false)} />,
+            {proto && protoData && createPortal(
+              <PrototypePlayer prototype={protoData} accent={project.accent} onClose={() => setProto(false)} />,
               document.body
             )}
 
