@@ -93,3 +93,22 @@ nav a[href="#admin"] { border-color: transparent !important; color: var(--accent
   background: linear-gradient(180deg, color-mix(in srgb, var(--text-light) 10%, transparent), color-mix(in srgb, var(--text-light) 2%, transparent)), rgba(var(--bg-dark-rgb), 0.5) !important;
   box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-light) 14%, transparent), 0 22px 44px -24px rgba(0,0,0,.8); transition: background .25s; }
 nav a[href="#admin"]:hover { background: color-mix(in srgb, var(--accent) 20%, transparent) !important; }
+
+/* One button that unfolds the quick tools (search, sound, theme, language, login) to its left. */
+.nav-more { display: flex; align-items: center; gap: 10px; }
+.nav-more-items { display: grid; grid-template-columns: 0fr; opacity: 0; transition: grid-template-columns .5s cubic-bezier(.16,1,.3,1), opacity .3s; }
+.nav-more.open .nav-more-items { grid-template-columns: 1fr; opacity: 1; }
+.nav-more-inner { display: flex; align-items: center; gap: 10px; min-width: 0; overflow: hidden; padding: 4px 0; margin: -4px 0; }
+.nav-more-inner > * { flex-shrink: 0; transform: translateX(18px); transition: transform .5s cubic-bezier(.16,1,.3,1); }
+.nav-more.open .nav-more-inner > * { transform: none; }
+.nav-more-btn { position: relative; display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 46px; height: 46px; border: 0; border-radius: 50%; cursor: pointer; color: var(--accent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--text-light) 10%, transparent), color-mix(in srgb, var(--text-light) 2%, transparent)), rgba(var(--bg-dark-rgb), 0.5);
+  backdrop-filter: blur(22px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-light) 14%, transparent), 0 22px 44px -24px rgba(0,0,0,.8);
+  transition: background .25s, transform .25s; }
+.nav-more-btn:hover { background: color-mix(in srgb, var(--accent) 22%, transparent); transform: scale(1.06); }
+.nav-more-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.nav-more-btn svg { position: absolute; transition: transform .45s cubic-bezier(.16,1,.3,1), opacity .25s; }
+.nav-more-btn .ic-close { opacity: 0; transform: rotate(-90deg) scale(.6); }
+.nav-more.open .nav-more-btn .ic-open { opacity: 0; transform: rotate(90deg) scale(.6); }
+.nav-more.open .nav-more-btn .ic-close { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .nav-more-items, .nav-more-inner > *, .nav-more-btn svg { transition: none; } }

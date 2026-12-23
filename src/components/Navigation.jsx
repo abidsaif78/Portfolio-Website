@@ -1,6 +1,6 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion, useScroll, AnimatePresence } from 'framer-motion';
-import { Sun, Moon, Volume2, VolumeX } from 'lucide-react';
+import { Sun, Moon, Volume2, VolumeX, SlidersHorizontal, X } from 'lucide-react';
 import { useLocale } from '../hooks/useLocale';
 import { useAdmin } from '../hooks/useAdmin';
 import AccountLinks from './AccountLinks';
@@ -18,6 +18,8 @@ export default function Navigation() {
   const { scrollY, scrollYProgress } = useScroll();
   const [scrolled, setScrolled] = useState(false);
   const [tucked, setTucked] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
+  const moreRef = useRef(null);
   const [menuOpenState, setMenuOpen] = useState(false);
   // Older visits stored 'dark' automatically, so only a stored 'light' counts as a choice.
   const [choice, setChoice] = useState(() => localStorage.getItem('theme_choice') || (localStorage.getItem('theme') === 'light' ? 'light' : null));
@@ -35,10 +37,21 @@ export default function Navigation() {
   };
 
   useEffect(() => {
+    if (!moreOpen) return undefined;
+    const away = (e) => { if (!moreRef.current?.contains(e.target)) setMoreOpen(false); };
+    const esc = (e) => { if (e.key === 'Escape') setMoreOpen(false); };
+    document.addEventListener('pointerdown', away);
+    document.addEventListener('keydown', esc);
+    return () => { document.removeEventListener('pointerdown', away); document.removeEventListener('keydown', esc); };
+  }, [moreOpen]);
+
+  useEffect(() => {
     const unsub = scrollY.on('change', (v) => {
       setScrolled(v > 60);
       // Slide away when scrolling down past the hero, return on the way back up.
-      setTucked(v > 600 && v > (scrollY.getPrevious() ?? 0));
+      const hide = v > 600 && v > (scrollY.getPrevious() ?? 0);
+      setTucked(hide);
+      if (hide) setMoreOpen(false);
     });
     return unsub;
   }, [scrollY]);
@@ -120,8 +133,10 @@ export default function Navigation() {
           <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
             <NavPill links={links} active={active} />
 
+            <div className={`nav-more${moreOpen ? ' open' : ''}`} ref={moreRef}>
+            <div className="nav-more-items" inert={!moreOpen}><div className="nav-more-inner">
             <div className="nav-tools">
-              <button type="button" className="nav-kbd" onClick={askSearch} aria-label="Search (Ctrl K)" title="Search (Ctrl K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg></button>
+              <button type="button" className="nav-kbd" onClick={() => { askSearch(); setMoreOpen(false); }} aria-label="Search (Ctrl K)" title="Search (Ctrl K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg></button>
               <Magnetic scale={1.15}>
                 <motion.button onClick={handleMuteToggle}
                   aria-label={isMuted ? 'Unmute' : 'Mute'}
@@ -160,6 +175,12 @@ export default function Navigation() {
             </div>
 
             <AccountLinks compact={window.innerWidth < 1366} />
+            </div></div>
+            <button type="button" className="nav-more-btn" aria-expanded={moreOpen} aria-label={moreOpen ? 'Close quick tools' : 'Open quick tools: search, sound, theme, language, login'}
+              title="Search · Sound · Theme · Language · Login" onClick={() => setMoreOpen((v) => !v)}>
+              <SlidersHorizontal size={18} className="ic-open" /><X size={18} className="ic-close" />
+            </button>
+            </div>
 
           </div>
         )}
