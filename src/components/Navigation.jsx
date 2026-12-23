@@ -101,15 +101,6 @@ export default function Navigation() {
           )}
         </a>
 
-        {/* Desktop: Available pill (center) */}
-        {!isSmall && content.nav.available && (
-          <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6, duration: 0.7 }}
-            style={{ display: 'flex', alignItems: 'center', gap: '10px', background: 'color-mix(in srgb, var(--accent) 12%, transparent)', border: '1px solid color-mix(in srgb, var(--accent) 32%, transparent)', padding: '8px 18px 8px 8px', borderRadius: '100px', whiteSpace: 'nowrap' }}>
-            <div style={{ width: '26px', height: '26px', borderRadius: '50%', background: 'var(--accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-display)', fontSize: '12px', fontWeight: 900, color: 'var(--on-accent)' }}>A</div>
-            <span style={{ fontFamily: 'var(--font-body)', fontSize: '11px', fontWeight: 600, letterSpacing: '0.1em', color: 'var(--accent)', textTransform: 'uppercase' }}>{content.nav.availableText}</span>
-          </motion.div>
-        )}
-
         {/* Desktop: Right nav */}
         {!isSmall && (
           <div style={{ display: 'flex', alignItems: 'center', gap: '22px' }}>
@@ -163,12 +154,6 @@ export default function Navigation() {
 
             <AccountLinks compact={window.innerWidth < 1366} />
 
-            <Magnetic scale={1.05}>
-              <motion.a href={`mailto:${content.contact?.email || 'abidsayf67@gmail.com'}`}
-                whileHover={{ scale: 1.05, background: 'var(--accent)' }} whileTap={{ scale: 0.97 }}
-                style={{ background: 'var(--accent)', color: 'var(--on-accent)', padding: '12px 28px', fontFamily: 'var(--font-display)', fontSize: '13px', fontWeight: 800, cursor: 'pointer', borderRadius: '100px', transition: 'all 0.3s ease', display: 'inline-block', marginLeft: '8px', whiteSpace: 'nowrap', textDecoration: 'none' }}
-              >{t.hireMe}</motion.a>
-            </Magnetic>
           </div>
         )}
 
@@ -289,19 +274,6 @@ export default function Navigation() {
               transition={{ delay: 0.35, duration: 0.45 }}
               style={{ marginTop: '40px', display: 'flex', flexDirection: 'column', gap: '16px' }}
             >
-              <a
-                href={`mailto:${content.contact?.email || 'abidsayf67@gmail.com'}`}
-                style={{
-                  background: 'var(--accent)', color: 'var(--on-accent)',
-                  padding: '18px', borderRadius: '12px',
-                  fontFamily: 'var(--font-display)', fontSize: '16px', fontWeight: 800,
-                  textAlign: 'center', textDecoration: 'none',
-                  display: 'block',
-                }}
-                onClick={() => setMenuOpen(false)}
-              >
-                {t.hireMe} ✦
-              </a>
 
               <div style={{ display: 'flex', gap: '12px', justifyContent: 'center' }}>
                 <AccountLinks onNavigate={() => setMenuOpen(false)} />
