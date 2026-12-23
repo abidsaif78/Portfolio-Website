@@ -252,7 +252,7 @@ test('share tags are written safely into the page', () => {
   assert.ok(!html.includes('<title>old') && html.includes('noindex'));
   assert.equal(html.match(/<\/script>/g).length, 1);
   assert.ok(html.includes('content="A &quot;B&quot;'));
-  assert.ok(html.includes('og:image" content="https://abidsaif697-sketch.github.io/Portfolio-Website/hero.jpg'));
+  assert.ok(html.includes('og:image" content="https://abidsaif78.github.io/Portfolio-Website/hero.jpg'));
   assert.equal(absoluteUrl('data:image/png;base64,x', 'https://x.test/'), '');
 });
 
