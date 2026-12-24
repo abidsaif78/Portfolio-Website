@@ -8,16 +8,16 @@
     },
     "hero": {
       "media": {
-        "scale": 1.2,
-        "posX": 0,
-        "posY": 54,
-        "brightness": 150,
-        "contrast": 105,
+        "scale": 1,
+        "posX": 50,
+        "posY": 25,
+        "brightness": 145,
+        "contrast": 100,
         "blur": 0,
-        "overlayStrength": 12,
+        "overlayStrength": 28,
         "type": "image",
-        "src": "asset:hero.jpg",
-        "lightSrc": "asset:uploads/e5408a4689ae8e17e57d.webp"
+        "src": "asset:uploads/2a49073a4fa6a96b23ee.webp",
+        "lightSrc": "asset:uploads/ced2f4ab83be16a6ca66.webp"
       },
       "bio": "Senior product and brand designer with 8+ years leading app and brand work for teams in Qatar, the USA and the Gulf. Relocating to Switzerland, Australia or New Zealand.",
       "roles": [
@@ -2192,6 +2192,7 @@
       "navExperience": "Experience",
       "navAbout": "About",
       "navContact": "Contact",
+      "navResume": "Resume",
       "hireMe": "Hire Me",
       "footerBlurb": "UI/UX designer and creative director based in",
       "workLabel": "— Selected Work",
@@ -2251,8 +2252,7 @@
       "formSentText": "Thank you. Abid will get back to you within 24 hours.",
       "formOpenedTitle": "Almost done",
       "formOpenedText": "Your email app should now be open. Press send there to deliver the message.",
-      "formFailed": "The message could not be sent. Please email directly:",
-      "navResume": "Resume"
+      "formFailed": "The message could not be sent. Please email directly:"
     }
   },
   "ar": {
@@ -2264,16 +2264,16 @@
     },
     "hero": {
       "media": {
-        "scale": 1.2,
-        "posX": 0,
-        "posY": 54,
-        "brightness": 150,
-        "contrast": 105,
+        "scale": 1,
+        "posX": 50,
+        "posY": 25,
+        "brightness": 145,
+        "contrast": 100,
         "blur": 0,
-        "overlayStrength": 12,
+        "overlayStrength": 28,
         "type": "image",
-        "src": "asset:hero.jpg",
-        "lightSrc": "asset:uploads/e5408a4689ae8e17e57d.webp"
+        "src": "asset:uploads/2a49073a4fa6a96b23ee.webp",
+        "lightSrc": "asset:uploads/ced2f4ab83be16a6ca66.webp"
       },
       "bio": "مصمم منتجات وهويات أول بخبرة تتجاوز 8 سنوات في قيادة تصميم التطبيقات والهويات لفرق في قطر والولايات المتحدة والخليج. أستعد للانتقال إلى سويسرا أو أستراليا أو نيوزيلندا.",
       "roles": [
@@ -4447,6 +4447,7 @@
       "navExperience": "خبراتي",
       "navAbout": "عني",
       "navContact": "تواصل",
+      "navResume": "السيرة الذاتية",
       "hireMe": "وظفني",
       "footerBlurb": "مصمم UI/UX ومدير إبداعي، مقيم في",
       "workLabel": "— أعمال مختارة",
@@ -4506,8 +4507,7 @@
       "formSentText": "شكراً لك. سيتواصل معك عابد خلال 24 ساعة.",
       "formOpenedTitle": "خطوة أخيرة",
       "formOpenedText": "يُفترض أن تطبيق البريد قد فُتح. اضغط إرسال هناك لتصل رسالتك.",
-      "formFailed": "تعذر إرسال الرسالة. راسلني مباشرة:",
-      "navResume": "السيرة الذاتية"
+      "formFailed": "تعذر إرسال الرسالة. راسلني مباشرة:"
     }
   },
   "savedStyles": [],
