@@ -569,7 +569,7 @@ export default function ProjectModal({ project, onClose, onStepProject }) {
                       transform: i === activeScreen ? 'scale(1.05)' : 'scale(1)',
                     }}
                   >
-                    <img src={src} alt={`thumb ${i + 1}`}
+                    <img src={src} alt={`thumb ${i + 1}`} loading="lazy" decoding="async"
                       style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
                   </button>
                 ))}

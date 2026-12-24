@@ -132,6 +132,7 @@ export default function Navigation() {
         {!isSmall && (
           <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
             <NavPill links={links} active={active} />
+            {content.contact.linkedin && <a href={content.contact.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" style={{ color: textColor, fontFamily: 'var(--font-body)', fontSize: '13px', fontWeight: 600, textDecoration: 'none' }}>LinkedIn</a>}
 
             <div className={`nav-more${moreOpen ? ' open' : ''}`} ref={moreRef}>
             <div className="nav-more-items" inert={!moreOpen}><div className="nav-more-inner">
