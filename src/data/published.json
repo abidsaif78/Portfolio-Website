@@ -311,7 +311,14 @@
           "Case Study"
         ],
         "industry": "Ride hailing & delivery",
-        "kind": "concept"
+        "kind": "concept",
+        "role": "Lead UI/UX designer · Halfur Tech (concept, not launched)",
+        "problem": "Ride-sharing apps often feel unfair to drivers, who carry the cost of the service.",
+        "solution": "I led the UI/UX for Bfare, a ride-sharing concept built around fairer fares for drivers, with its own brand and guidelines.",
+        "process": "Led the UI/UX team workflow for driver and rider journeys.\nBuilt a tap-through prototype covering 180 screens in 12 journeys.\nTested the prototype with 5 to 10 people.",
+        "result": "A complete driver and rider app design with a tested prototype. Bfare was a concept and was never launched, and I did not measure a result.",
+        "metrics": "180 | Prototype screens\n12 | User journeys\n5-10 | People who tested the prototype",
+        "evidence": "Testing | The prototype was tested with 5 to 10 people.\nPrototype | Tap-through, covering driver and rider journeys."
       },
       {
         "id": "07",
@@ -2546,7 +2553,14 @@
           "دراسة حالة"
         ],
         "industry": "النقل والتوصيل",
-        "kind": "concept"
+        "kind": "concept",
+        "role": "قائد تصميم UI/UX · هالفر تك (مفهوم، لم يُطلق)",
+        "problem": "كثيراً ما تبدو تطبيقات مشاركة الرحلات غير عادلة للسائقين الذين يتحملون تكلفة الخدمة.",
+        "solution": "قدت تصميم UI/UX لتطبيق بي فير، مفهوم لمشاركة الرحلات قائم على أجور أكثر عدلاً للسائقين، مع هوية ودليل خاصين به.",
+        "process": "قدت سير عمل فريق UI/UX لرحلات السائق والراكب.\nبنيت نموذجاً أولياً قابلاً للنقر يغطي 180 شاشة في 12 رحلة.\nاختبرت النموذج مع 5 إلى 10 أشخاص.",
+        "result": "تصميم كامل لتطبيق السائق والراكب مع نموذج أولي مُختبر. كان بي فير مفهوماً ولم يُطلق، ولم أقس نتيجة.",
+        "metrics": "180 | شاشة في النموذج\n12 | رحلة مستخدم\n5-10 | أشخاص اختبروا النموذج",
+        "evidence": "الاختبار | اختُبر النموذج الأولي مع 5 إلى 10 أشخاص.\nالنموذج الأولي | قابل للنقر ويغطي رحلات السائق والراكب."
       },
       {
         "id": "07",
