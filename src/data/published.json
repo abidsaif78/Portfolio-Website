@@ -184,7 +184,7 @@
         "solution": "I kept the real store structure and promises, and designed the app around the three things people come to a pharmacy for: finding a product, getting it quickly, and handling a prescription.",
         "process": "Reviewed the public store: categories, offers, delivery promise, payment options, language and location.\nMapped three journeys: shop and checkout, offers and prescriptions, and account.\nDesigned the screens in Kulud's maroon and green, with loading, empty, error and success states.\nBuilt a tap-through prototype so the flows can be tried.",
         "result": "A concept of 26 screens in three journeys with a tap-through prototype. It is not the shipped Kulud app.",
-        "metrics": "26 | Screens\n3 | User journeys\n108 | Frames including states",
+        "metrics": "4 | Case-study slides\n26 | Prototype screens in 3 journeys\n108 | Frames including states",
         "evidence": "Prototype | Tap-through, with loading, empty, error and success states.\nDesign system | Kulud brand colours and logo rules applied to every screen."
       },
       {
@@ -2223,7 +2223,7 @@
       "formProject": "Role or project type",
       "formProjectHint": "e.g. Senior Product Designer role, brand identity, app design…",
       "formMessage": "Message",
-      "formMessageHint": "Tell me about your project, timeline and budget…",
+      "formMessageHint": "Tell me about the role or project, your team and timeline…",
       "formSend": "Send Message →",
       "formSending": "Sending…",
       "formSentTitle": "Message sent!",
@@ -2419,7 +2419,7 @@
         "solution": "حافظت على بنية المتجر ووعوده الحقيقية، وصممت التطبيق حول ما يأتي الناس لأجله: إيجاد المنتج، والحصول عليه بسرعة، والتعامل مع الوصفة الطبية.",
         "process": "راجعت المتجر العام: الأقسام والعروض ووعد التوصيل وخيارات الدفع واللغة والموقع.\nرسمت ثلاث رحلات: التسوق والدفع، والعروض والوصفات، والحساب.\nصممت الشاشات بالأحمر العنابي والأخضر من هوية خلود، مع حالات التحميل والفراغ والخطأ والنجاح.\nبنيت نموذجاً أولياً قابلاً للنقر لتجربة المسارات.",
         "result": "مفهوم من 26 شاشة في ثلاث رحلات مع نموذج أولي قابل للنقر. وهو ليس تطبيق خلود المُطلق.",
-        "metrics": "26 | شاشة\n3 | رحلات مستخدم\n108 | إطاراً بما فيها الحالات",
+        "metrics": "4 | شرائح دراسة حالة\n26 | شاشة في النموذج الأولي ضمن 3 رحلات\n108 | إطاراً بما فيها الحالات",
         "evidence": "النموذج الأولي | قابل للنقر مع حالات التحميل والفراغ والخطأ والنجاح.\nنظام التصميم | ألوان هوية خلود وقواعد الشعار على كل شاشة."
       },
       {
@@ -4457,7 +4457,7 @@
       "formProject": "نوع المشروع",
       "formProjectHint": "مثال: تصميم UI/UX، هوية بصرية، حملة تسويقية…",
       "formMessage": "رسالتك",
-      "formMessageHint": "حدثني عن مشروعك والجدول الزمني والميزانية…",
+      "formMessageHint": "حدثني عن الدور أو المشروع وفريقكم والجدول الزمني…",
       "formSend": "إرسال الرسالة ←",
       "formSending": "جارٍ الإرسال…",
       "formSentTitle": "تم إرسال الرسالة!",

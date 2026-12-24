@@ -39,16 +39,16 @@
 .hero-proof span { font-size: 12px; color: rgba(var(--text-rgb), 0.72); }
 
 @media (max-width: 900px) {
-  .hero { align-items: flex-end; }
-  .hero-shift, :root[dir="rtl"] .hero-shift { transform: none; bottom: auto; height: 62vh; }
+  .hero { align-items: flex-end; min-height: 0; }
+  .hero-shift, :root[dir="rtl"] .hero-shift { transform: none; bottom: auto; height: 40vh; }
   .hero-shade {
     background: linear-gradient(0deg,
       rgb(var(--bg-dark-rgb)) 0%,
-      rgb(var(--bg-dark-rgb)) 40%,
-      rgba(var(--bg-dark-rgb), 0) 68%);
+      rgb(var(--bg-dark-rgb)) 52%,
+      rgba(var(--bg-dark-rgb), 0) 80%);
   }
   .hero-shift > img, .hero-shift > video { object-position: 45% 10% !important; transform: none !important; }
-  .hero-body { padding-top: 46vh; padding-bottom: 40px; }
+  .hero-body { padding-top: 30vh; padding-bottom: 32px; }
   .hero-copy { max-width: 100%; }
   .hero-actions { margin: 24px 0 28px; }
   .hero-proof li { padding-inline: 14px; }

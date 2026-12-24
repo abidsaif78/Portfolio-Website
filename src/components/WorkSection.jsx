@@ -239,6 +239,12 @@ export default function WorkSection() {
     setLinkedId(null);
     if (window.location.hash.includes('project=')) window.history.replaceState(null, '', window.location.pathname + window.location.search);
   };
+  // The address bar follows the open case study so the link can be copied straight from it.
+  const openId = openProject?.id;
+  useEffect(() => {
+    if (!openId || window.location.hash.includes('project=')) return;
+    window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#project=${openId}`);
+  }, [openId]);
   const closeProject = () => {
     setModalProject(null);
     setLinkedId(null);
