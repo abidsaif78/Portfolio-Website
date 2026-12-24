@@ -129,29 +129,18 @@ function ReviewCard({ review, cardWidth = 360 }) {
 }
 
 /* ── Marquee Track ───────────────────────────────────────────── */
-function MarqueeTrack({ reviews, direction = 1, speed = 35, cardWidth = 360 }) {
+function MarqueeTrack({ reviews, cardWidth = 360 }) {
   // Duplicate for seamless loop
-  const doubled = [...reviews, ...reviews];
-  const totalCards = reviews.length;
-  const cardW = cardWidth;
+  const doubled = reviews;
   const gap = 24;
-  const totalWidth = totalCards * (cardW + gap);
-  const dur = totalWidth / speed;
 
   return (
-    <div style={{ overflow: 'hidden', width: '100%' }}>
+    <div style={{ overflowX: 'auto', width: '100%', scrollbarWidth: 'thin', paddingBottom: 8 }}>
       <motion.div
         style={{
           display: 'flex',
           gap: `${gap}px`,
           width: 'max-content',
-        }}
-        animate={{ x: direction > 0 ? [0, -totalWidth] : [-totalWidth, 0] }}
-        transition={{
-          duration: dur,
-          ease: 'linear',
-          repeat: Infinity,
-          repeatType: 'loop',
         }}
       >
         {doubled.map((review, i) => (

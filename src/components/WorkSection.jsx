@@ -157,7 +157,7 @@ export default function WorkSection() {
   }, []);
 
   const needle = query.trim().toLowerCase();
-  const matched = projects.filter(p => (filter === 'all' || inGroup(p, filter)) && (!needle || haystack(p).includes(needle)));
+  const matched = projects.filter(p => (filter === 'all' || inGroup(p, filter)) && (!needle || needle.split(/\s+/).every(w => haystack(p).includes(w))));
   const list = sort === 'az' ? [...matched].sort((a, b) => shortName(a.title).localeCompare(shortName(b.title))) : matched;
   const countIn = group => projects.filter(p => group === 'all' || inGroup(p, group)).length;
   const restart = () => { setSettling(true); setOffset(0); setActiveId(null); };

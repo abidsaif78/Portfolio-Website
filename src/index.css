@@ -9,7 +9,7 @@
   --bg-mid:     #101010;
   --bg-card:    #141414;
   --text-light: #f2ede8;
-  --text-muted: rgba(var(--text-rgb),0.42);
+  --text-muted: rgba(var(--text-rgb),0.68);
   --accent:     #c9a96e;        /* warm gold */
   --on-accent:  #080808;        /* label on filled accent buttons */
   --accent-2:   #6e9e8f;        /* sage */
@@ -39,7 +39,7 @@ html.light {
   --bg-mid:     #ffffff;
   --bg-card:    #f2eee8;
   --text-light: #080808;
-  --text-muted: rgba(var(--text-rgb),0.6);
+  --text-muted: rgba(var(--text-rgb),0.74);
   --border:     rgba(var(--text-rgb),0.14);
   --border-h:   rgba(var(--text-rgb),0.28);
   --accent:     #9c7a3f;        /* deepened gold -- #b8975a only hit ~2.9:1 against white, this is ~4:1 */
