@@ -43,7 +43,7 @@ export const DEFAULT_CONTENT = {
     { number: '05', title: 'Social Media & Marketing Design', accent: '#6e9e8f', desc: 'Designing high-performing visual content for digital marketing — social media posts, animated banners, web ads, and campaign assets.', tags: ['Social Media', 'Digital Marketing', 'Motion Graphics', 'After Effects', 'Firefly'] },
   ],
   contact: {
-    email: 'abidsayf67@gmail.com', phone: '+974 77697169', behance: 'https://www.behance.net/asaif',
+    email: 'abidsaif697@gmail.com', phone: '+974 77697169', behance: 'https://www.behance.net/asaif',
     linkedin: 'https://linkedin.com/in/abid-saif-2137b5156', facebook: 'https://facebook.com/themercurytech', youtube: 'https://youtube.com/@channel/UCAABDtm19JTD-wW1QIvYMsA',
     location: 'Doha, Qatar', availability: 'Available worldwide',
     heading: 'Have a project in mind?',
@@ -94,7 +94,7 @@ export const DEFAULT_CONTENT_AR = {
     { number: '05', title: 'تصميم وسائل التواصل والتسويق', accent: '#6e9e8f', desc: 'تصميم محتوى بصري عالي الأداء للتسويق الرقمي — منشورات وسائل التواصل والبانرات المتحركة وأصول الحملات.', tags: ['وسائل التواصل', 'التسويق الرقمي', 'موشن جرافيك', 'After Effects', 'Firefly'] },
   ],
   contact: {
-    email: 'abidsayf67@gmail.com', phone: '+974 77697169', behance: 'https://www.behance.net/asaif',
+    email: 'abidsaif697@gmail.com', phone: '+974 77697169', behance: 'https://www.behance.net/asaif',
     linkedin: 'https://linkedin.com/in/abid-saif-2137b5156', facebook: 'https://facebook.com/themercurytech', youtube: 'https://youtube.com/@channel/UCAABDtm19JTD-wW1QIvYMsA',
     location: 'الدوحة، قطر', availability: 'متاح عالمياً',
     heading: 'هل لديك مشروع؟',
