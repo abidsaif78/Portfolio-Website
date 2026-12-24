@@ -100,7 +100,14 @@
           "asset:uploads/ec0fbeac8743eece19d5.jpg"
         ],
         "featured": true,
-        "industry": "Resume builder"
+        "industry": "Resume builder",
+        "role": "UI/UX and brand designer",
+        "problem": "People building a resume are usually anxious, short on time and unsure what recruiters scan for. Resumee needed to turn a long form into something that feels quick and guided, with an identity that looks credible next to a CV.",
+        "solution": "I designed the whole product, from the first sketches to the brand: structure first, then the visual language, then the rules that keep both consistent.",
+        "process": "Mapped the main journeys: sign up, build a resume, pick a template, improve it, export and share.\nDrew wireframes for every screen so the flow could be judged before any styling.\nBuilt a UI kit (colour, type, components, states) so screens stayed consistent.\nDesigned the screen flows and the identity together: logo rules, colour, typography and applications.\nPackaged it as a case study with brand guidelines for hand-off.",
+        "result": "A complete resume-builder concept: wireframes, UI kit, screen flows and brand guidelines in one document, plus a tap-through prototype that covers onboarding, building, templates, AI help, export and account screens.",
+        "metrics": "47 | Pages in the case study\n75 | Screens in the prototype\n7 | User journeys",
+        "evidence": "Design system | UI kit, colour, typography and logo rules are documented in the case study.\nPrototype | Interactive, with loading, empty, error and success states on each screen."
       },
       {
         "id": "41",
@@ -190,7 +197,14 @@
         ],
         "featured": true,
         "hidden": false,
-        "industry": "EV charging"
+        "industry": "EV charging",
+        "role": "Brand identity and UI designer",
+        "problem": "EV charger sharing only works if hosts and drivers trust each other and the app. Revivee needed an identity that feels clean and energetic, plus rules the app could follow without drifting.",
+        "solution": "I defined the brand first, then showed how it carries into the interface.",
+        "process": "Designed the logo and its usage rules.\nChose colour and typography for both brand and interface use.\nShowed the system applied to app screens and everyday applications.\nWrote it up as a 32-page guideline.",
+        "result": "A 32-page brand guideline for an EV charger-sharing app, and a tap-through prototype covering the driver, provider and live-operations sides of the product.",
+        "metrics": "32 | Pages in the guideline\n135 | Screens in the prototype\n14 | User journeys",
+        "evidence": "Design system | Logo, colour, typography and interface rules in one guideline.\nPrototype | Interactive, with driver, provider and operations views."
       },
       {
         "id": "03",
@@ -281,7 +295,14 @@
           "Dashboard",
           "Case Study"
         ],
-        "industry": "Ride hailing & delivery"
+        "industry": "Ride hailing & delivery",
+        "role": "UI/UX and brand designer",
+        "problem": "A ride-hailing and delivery platform has three audiences (riders, drivers and delivery couriers) plus the team running it. Bfare had to feel like one product while serving very different jobs.",
+        "solution": "I designed one system and three apps on top of it, with a dashboard and website that share the same rules.",
+        "process": "Set the brand: logo, colour, typography and flow.\nWireframed rider, driver and delivery journeys before styling.\nDesigned the three mobile apps, the admin dashboard and the website from one shared kit.\nBuilt a prototype to test the flows end to end.\nPrepared the design hand-off.",
+        "result": "A full case study and brand guideline covering rider, driver and delivery apps, an admin dashboard, a website and the hand-off, with a tap-through prototype that includes error, empty and loading states.",
+        "metrics": "69 | Pages in the case study\n180 | Screens in the prototype\n12 | User journeys",
+        "evidence": "Design system | Shared colour, type, logo and component rules across all three apps and the dashboard.\nPrototype | Rider, driver and delivery journeys, each with its state variants.\nHand-off | A design hand-off section is part of the case study."
       },
       {
         "id": "04",
@@ -339,7 +360,14 @@
           "asset:uploads/a268bd7c29774e4e2649.jpg"
         ],
         "featured": true,
-        "industry": "Pharmacy"
+        "industry": "Pharmacy",
+        "role": "Brand identity and social media designer",
+        "problem": "Kulud Pharmacy runs 100+ branches in Qatar. Its identity had to stay recognisable on a shopfront, a social post and in both Arabic and English.",
+        "solution": "I wrote guidelines that make the brand easy to apply by anyone, then used them in the social media work.",
+        "process": "Defined the logo and how it is used.\nSet colour and typography for English and Arabic.\nShowed the system on social media and other applications.\nContinued applying it in the ongoing social design.",
+        "result": "A brand guideline for a Qatar pharmacy brand with bilingual rules, applied in an ongoing social media programme.",
+        "metrics": "37 | Pages in the guideline\n100+ | Branches in Qatar",
+        "evidence": "Design system | Logo, colour and bilingual typography rules.\nApplication | The same system is used in the ongoing social media designs."
       },
       {
         "id": "05",
@@ -413,7 +441,14 @@
           "asset:uploads/f773ea7f5d0edba943a9.jpg",
           "asset:uploads/dd168a5afb633c3f3759.jpg"
         ],
-        "industry": "Social app"
+        "industry": "Social app",
+        "role": "UI/UX and brand designer",
+        "problem": "Video calling apps are crowded. GlowJoin needed a friendly, low-friction experience that gets someone from install to their first call quickly, and a brand with its own character.",
+        "solution": "I designed the full journey from onboarding to calls, chats and scheduling, together with the brand.",
+        "process": "Mapped the app journey from sign-up to first call.\nWireframed onboarding, account, home, contacts, calls, chats and scheduling.\nDesigned the logo, colour and typography.\nApplied the identity to screens and lifestyle mockups.",
+        "result": "A case study with brand guidelines for a video-calling app, and a tap-through prototype covering onboarding, calls, group meetings, chats and settings.",
+        "metrics": "53 | Pages in the case study\n78 | Screens in the prototype\n5 | User journeys",
+        "evidence": "Design system | Logo, colour and typography rules with the app components.\nPrototype | Interactive, with loading, empty, error and success states."
       },
       {
         "id": "06",
@@ -466,7 +501,14 @@
           "asset:uploads/36d09feaf9d7a01ecc62.jpg",
           "asset:uploads/26d7973c3f80956bf7c4.jpg"
         ],
-        "industry": "Women's ride hailing"
+        "industry": "Women's ride hailing",
+        "role": "Brand identity designer",
+        "problem": "Riding Pink (women's ride hailing) needed an identity that looks the same everywhere it appears, and a document that lets other people apply it correctly.",
+        "solution": "I designed the identity and wrote the rules for using it in one guideline document.",
+        "process": "Defined the logo and the space and rules around it.\nChose colour and typography.\nShowed the system in real applications.\nPackaged everything as a guideline for hand-off.",
+        "result": "A 32-page brand guideline covering logo, colour, typography, interface and imagery.",
+        "metrics": "32 | Pages in the guideline",
+        "evidence": "Design system | Logo, colour, typography, interface and imagery. Documented in one guideline."
       },
       {
         "id": "07",
@@ -517,7 +559,14 @@
           "asset:uploads/5c7755d212a9ddcc2dc5.jpg",
           "asset:uploads/6b923cb274da8b5e2a0b.jpg"
         ],
-        "industry": "Relationship AI"
+        "industry": "Relationship AI",
+        "role": "Brand identity designer",
+        "problem": "RAI (relationship ai) needed an identity that looks the same everywhere it appears, and a document that lets other people apply it correctly.",
+        "solution": "I designed the identity and wrote the rules for using it in one guideline document.",
+        "process": "Defined the logo and the space and rules around it.\nChose colour and typography.\nShowed the system in real applications.\nPackaged everything as a guideline for hand-off.",
+        "result": "A 30-page brand guideline covering logo, colour, typography, website components, app screens and mockups.",
+        "metrics": "30 | Pages in the guideline",
+        "evidence": "Design system | Logo, colour, typography, website components, app screens and mockups. Documented in one guideline."
       },
       {
         "id": "08",
@@ -590,7 +639,14 @@
           "asset:uploads/83bb5010ac2af9a04145.jpg",
           "asset:uploads/d730e7d2eb7fcd824e73.jpg"
         ],
-        "industry": "E-commerce"
+        "industry": "E-commerce",
+        "role": "UI/UX and brand designer",
+        "problem": "E-commerce apps lose people between finding a product and paying. Pacha needed a simple path through search, product, cart and payment, on both Android and iOS.",
+        "solution": "I set the design goals first, then designed each step of the shopping journey in one consistent system.",
+        "process": "Defined the design goals and the app journey.\nDesigned the wordmark, app icon, colour and typography.\nDesigned home, search, product, cart, payment, orders, wishlist and profile.\nShowed the app in lifestyle mockups.",
+        "result": "A case study with brand guidelines for an e-commerce app, and a tap-through prototype covering browsing, checkout, orders and returns, rewards and account.",
+        "metrics": "52 | Pages in the case study\n64 | Screens in the prototype\n5 | User journeys",
+        "evidence": "Design system | Wordmark, app icon, colour and typography rules.\nPrototype | Interactive checkout, including payment failure and bank confirmation."
       },
       {
         "id": "09",
@@ -644,7 +700,14 @@
           "asset:uploads/6611cbaa2021cb81f758.jpg",
           "asset:uploads/49127f7c582b976d86c3.jpg"
         ],
-        "industry": "Real estate"
+        "industry": "Real estate",
+        "role": "Brand identity designer",
+        "problem": "Khuld Builders & Developers (real estate) needed an identity that looks the same everywhere it appears, and a document that lets other people apply it correctly.",
+        "solution": "I designed the identity and wrote the rules for using it in one guideline document.",
+        "process": "Defined the logo and the space and rules around it.\nChose colour and typography.\nShowed the system in real applications.\nPackaged everything as a guideline for hand-off.",
+        "result": "A 33-page brand guideline covering logo, colour, typography, website components and applications.",
+        "metrics": "33 | Pages in the guideline",
+        "evidence": "Design system | Logo, colour, typography, website components and applications. Documented in one guideline."
       },
       {
         "id": "10",
@@ -697,7 +760,14 @@
           "asset:uploads/675ef07978d5b82e9a25.jpg",
           "asset:uploads/7e0c08328dbfaaaf555e.jpg"
         ],
-        "industry": "Recruitment"
+        "industry": "Recruitment",
+        "role": "Brand identity designer",
+        "problem": "Atlantis Tech (recruitment) needed an identity that looks the same everywhere it appears, and a document that lets other people apply it correctly.",
+        "solution": "I designed the identity and wrote the rules for using it in one guideline document.",
+        "process": "Defined the logo and the space and rules around it.\nChose colour and typography.\nShowed the system in real applications.\nPackaged everything as a guideline for hand-off.",
+        "result": "A 32-page brand guideline covering logo, colour, typography, website components and applications.",
+        "metrics": "32 | Pages in the guideline",
+        "evidence": "Design system | Logo, colour, typography, website components and applications. Documented in one guideline."
       },
       {
         "id": "11",
@@ -736,7 +806,14 @@
           "asset:uploads/29af985d8abebafca26b.jpg",
           "asset:uploads/bb36b0a449b4a525f293.jpg"
         ],
-        "industry": "Digital marketing"
+        "industry": "Digital marketing",
+        "role": "Brand identity designer",
+        "problem": "Seven Oceans Digital Marketing (digital marketing) needed an identity that looks the same everywhere it appears, and a document that lets other people apply it correctly.",
+        "solution": "I designed the identity and wrote the rules for using it in one guideline document.",
+        "process": "Defined the logo and the space and rules around it.\nChose colour and typography.\nShowed the system in real applications.\nPackaged everything as a guideline for hand-off.",
+        "result": "A 18-page brand guideline covering the wave-striped 7 logo, ocean palette, typography and a social media post system. Presentation layout inspired by the Tandem project on Behance.",
+        "metrics": "18 | Pages in the guideline",
+        "evidence": "Design system | The wave-striped 7 logo, ocean palette, typography and a social media post system. Presentation layout inspired by the Tandem project on Behance. Documented in one guideline."
       },
       {
         "id": "12",
@@ -768,7 +845,14 @@
           "asset:uploads/d761a2738981d8104ff7.jpg",
           "asset:uploads/f9dd0244405d5832e62e.jpg"
         ],
-        "industry": "Natural products"
+        "industry": "Natural products",
+        "role": "Brand identity designer",
+        "problem": "Khaalis (natural products) needed an identity that looks the same everywhere it appears, and a document that lets other people apply it correctly.",
+        "solution": "I designed the identity and wrote the rules for using it in one guideline document.",
+        "process": "Defined the logo and the space and rules around it.\nChose colour and typography.\nShowed the system in real applications.\nPackaged everything as a guideline for hand-off.",
+        "result": "A 11-page brand guideline covering the leaf logo, clear space, colour palette and typography.",
+        "metrics": "11 | Pages in the guideline",
+        "evidence": "Design system | The leaf logo, clear space, colour palette and typography. Documented in one guideline."
       },
       {
         "id": "13",
@@ -806,7 +890,14 @@
           "asset:uploads/c7af6d30a2f649111d8e.jpg",
           "asset:uploads/d4d8ff72eb588b7b68fd.jpg"
         ],
-        "industry": "Technology"
+        "industry": "Technology",
+        "role": "Brand identity designer",
+        "problem": "Halfur Tech (technology) needed an identity that looks the same everywhere it appears, and a document that lets other people apply it correctly.",
+        "solution": "I designed the identity and wrote the rules for using it in one guideline document.",
+        "process": "Defined the logo and the space and rules around it.\nChose colour and typography and tested how they work together.\nShowed the system in real applications.\nPackaged everything as a guideline for hand-off.",
+        "result": "A 17-page brand guideline covering the logo and its construction, colour and contrast, typography, slide grid and graphic devices.",
+        "metrics": "17 | Pages in the guideline",
+        "evidence": "Design system | The logo and its construction, colour and contrast, typography, slide grid and graphic devices. Documented in one guideline.\nAccessibility | Colour palette documented with contrast guidance."
       },
       {
         "id": "14",
@@ -846,7 +937,14 @@
           "asset:uploads/326a878ca34a213852ef.jpg",
           "asset:uploads/0e4528ee921a23ad5e65.jpg"
         ],
-        "industry": "Internet provider"
+        "industry": "Internet provider",
+        "role": "Brand identity designer",
+        "problem": "TriLink Internet (internet provider) needed an identity that looks the same everywhere it appears, and a document that lets other people apply it correctly.",
+        "solution": "I designed the identity and wrote the rules for using it in one guideline document.",
+        "process": "Defined the logo and the space and rules around it.\nChose colour and typography and tested how they work together.\nShowed the system in real applications.\nPackaged everything as a guideline for hand-off.",
+        "result": "A 19-page brand guideline covering the logo, colour palette and contrast, typography, signal-arc graphic language, icons, components and applications.",
+        "metrics": "19 | Pages in the guideline",
+        "evidence": "Design system | The logo, colour palette and contrast, typography, signal-arc graphic language, icons, components and applications. Documented in one guideline.\nAccessibility | Colour palette documented with contrast guidance."
       },
       {
         "id": "15",
@@ -886,7 +984,14 @@
           "asset:uploads/4137474c92ee9c2465c0.jpg",
           "asset:uploads/fc1f4539fe01445e3dab.jpg"
         ],
-        "industry": "Events"
+        "industry": "Events",
+        "role": "Brand identity designer",
+        "problem": "RAMC Events Arabia (events) needed an identity that looks the same everywhere it appears, and a document that lets other people apply it correctly.",
+        "solution": "I designed the identity and wrote the rules for using it in one guideline document.",
+        "process": "Defined the logo and the space and rules around it.\nChose colour and typography.\nShowed the system in real applications.\nPackaged everything as a guideline for hand-off.",
+        "result": "A 19-page brand guideline covering the logo, colour, typography, graphic devices, service icons and applications.",
+        "metrics": "19 | Pages in the guideline",
+        "evidence": "Design system | The logo, colour, typography, graphic devices, service icons and applications. Documented in one guideline."
       },
       {
         "id": "16",
@@ -933,7 +1038,14 @@
           "asset:uploads/a6df3fd01e2cfe866d21.jpg",
           "asset:uploads/c1cd139bbabf2b5a95f2.jpg"
         ],
-        "industry": "Healthcare billing"
+        "industry": "Healthcare billing",
+        "role": "Brand identity designer",
+        "problem": "Atlantis RCM (healthcare billing) needed an identity that looks the same everywhere it appears, and a document that lets other people apply it correctly.",
+        "solution": "I designed the identity and wrote the rules for using it in one guideline document.",
+        "process": "Defined the logo and the space and rules around it.\nChose colour and typography.\nShowed the system in real applications.\nPackaged everything as a guideline for hand-off.",
+        "result": "A 26-page brand guideline covering the logo and lockups, blue and teal palette, Poppins typography, graphic language, interface elements and applications.",
+        "metrics": "26 | Pages in the guideline",
+        "evidence": "Design system | The logo and lockups, blue and teal palette, Poppins typography, graphic language, interface elements and applications. Documented in one guideline."
       },
       {
         "id": "17",
@@ -972,7 +1084,14 @@
           "asset:uploads/474de1431bc1b627f71d.jpg",
           "asset:uploads/1a7b883e547588cdf42a.jpg"
         ],
-        "industry": "Internet & TV"
+        "industry": "Internet & TV",
+        "role": "Brand identity designer",
+        "problem": "Cable Internet USA (internet & tv) needed an identity that looks the same everywhere it appears, and a document that lets other people apply it correctly.",
+        "solution": "I designed the identity and wrote the rules for using it in one guideline document.",
+        "process": "Defined the logo and the space and rules around it.\nChose colour and typography.\nShowed the system in real applications.\nPackaged everything as a guideline for hand-off.",
+        "result": "A 18-page brand guideline covering the logo, navy and red palette, typography, graphic language, icons, social templates and stationery.",
+        "metrics": "18 | Pages in the guideline",
+        "evidence": "Design system | The logo, navy and red palette, typography, graphic language, icons, social templates and stationery. Documented in one guideline."
       },
       {
         "id": "18",
@@ -1004,7 +1123,14 @@
           "asset:uploads/44e32d5e0f389f43c160.jpg",
           "asset:uploads/cb59305a5ec744a74f6d.jpg"
         ],
-        "industry": "Swap marketplace"
+        "industry": "Swap marketplace",
+        "role": "Brand identity designer",
+        "problem": "Marcha Marlo (swap marketplace) needed an identity that looks the same everywhere it appears, and a document that lets other people apply it correctly.",
+        "solution": "I designed the identity and wrote the rules for using it in one guideline document.",
+        "process": "Defined the logo and the space and rules around it.\nChose colour and typography.\nShowed the system in real applications.\nPackaged everything as a guideline for hand-off.",
+        "result": "A 11-page brand guideline covering the logo and swap icon, colour, Poppins typography, voice, social post system and applications.",
+        "metrics": "11 | Pages in the guideline",
+        "evidence": "Design system | The logo and swap icon, colour, Poppins typography, voice, social post system and applications. Documented in one guideline."
       },
       {
         "id": "42",
@@ -1051,7 +1177,14 @@
           "asset:uploads/8dd2630ca81383f39647.jpg",
           "asset:uploads/65fbde7ff64e0149d583.jpg"
         ],
-        "industry": "Aviation"
+        "industry": "Aviation",
+        "role": "Brand identity designer",
+        "problem": "An unofficial, self-initiated concept for PIA. It was not commissioned or approved by the brand: it is a design exercise in building a complete identity system.",
+        "solution": "I designed the identity and wrote the rules for using it in one guideline document.",
+        "process": "Defined the logo and the space and rules around it.\nChose colour and typography.\nShowed the system in real applications.\nPackaged everything as a guideline for hand-off.",
+        "result": "A 26-page brand guideline covering the logo, colour, typography, graphics, voice and applications.",
+        "metrics": "26 | Pages in the guideline",
+        "evidence": "Design system | The logo, colour, typography, graphics, voice and applications. Documented in one guideline."
       },
       {
         "id": "43",
@@ -1107,7 +1240,14 @@
           "asset:uploads/fe06e3ebfed3378bd757.jpg",
           "asset:uploads/f754f9fc44172d99828f.jpg"
         ],
-        "industry": "Real estate"
+        "industry": "Real estate",
+        "role": "Brand identity designer",
+        "problem": "Century 21 (real estate) needed an identity that looks the same everywhere it appears, and a document that lets other people apply it correctly.",
+        "solution": "I designed the identity and wrote the rules for using it in one guideline document.",
+        "process": "Defined the logo and the space and rules around it.\nChose colour and typography.\nShowed the system in real applications.\nPackaged everything as a guideline for hand-off.",
+        "result": "A 35-page brand guideline covering story, audience and voice, the logo and its rules, a green and copper system built on a 30 degree slope, typography, grid, photography, icons, and applications from signage and print to digital.",
+        "metrics": "35 | Pages in the guideline",
+        "evidence": "Design system | Story, audience and voice, the logo and its rules, a green and copper system built on a 30 degree slope, typography, grid, photography, icons, and applications from signage and print to digital. Documented in one guideline."
       },
       {
         "id": "44",
@@ -1151,7 +1291,14 @@
           "asset:uploads/e9f81a6214bec460df09.jpg",
           "asset:uploads/3b0de21fb35688c4c49f.jpg"
         ],
-        "industry": "Real estate"
+        "industry": "Real estate",
+        "role": "Brand identity designer",
+        "problem": "The Grid (real estate) needed an identity that looks the same everywhere it appears, and a document that lets other people apply it correctly.",
+        "solution": "I designed the identity and wrote the rules for using it in one guideline document.",
+        "process": "Defined the logo and the space and rules around it.\nChose colour and typography.\nShowed the system in real applications.\nPackaged everything as a guideline for hand-off.",
+        "result": "A 23-page brand guideline covering a tall modular G symbol drawn from the tower, a blue palette, Futura style typography, and applications across banners, vehicle, workwear, social media, billboard, hoarding, stationery and site signs.",
+        "metrics": "23 | Pages in the guideline",
+        "evidence": "Design system | A tall modular G symbol drawn from the tower, a blue palette, Futura style typography, and applications across banners, vehicle, workwear, social media, billboard, hoarding, stationery and site signs. Documented in one guideline."
       },
       {
         "id": "19",
@@ -1211,7 +1358,14 @@
           "asset:uploads/8a7ad4fe80f99e936836.jpg",
           "asset:uploads/03b2d4010624f26d06c7.jpg"
         ],
-        "industry": "Drinks concept"
+        "industry": "Drinks concept",
+        "role": "Brand identity designer",
+        "problem": "An unofficial, self-initiated concept for PRIME. It was not commissioned or approved by the brand: it is a design exercise in building a complete identity system.",
+        "solution": "I designed the identity and wrote the rules for using it in one guideline document.",
+        "process": "Defined the logo and the space and rules around it.\nChose colour and typography.\nShowed the system in real applications.\nPackaged everything as a guideline for hand-off.",
+        "result": "A 39-page brand guideline covering oversized typography, every hydration flavour, multipacks, sticks, energy and shakes, posters, story and outdoor.",
+        "metrics": "39 | Pages in the guideline",
+        "evidence": "Design system | Oversized typography, every hydration flavour, multipacks, sticks, energy and shakes, posters, story and outdoor. Documented in one guideline."
       },
       {
         "id": "36",
@@ -1258,7 +1412,14 @@
         ],
         "featured": false,
         "hidden": false,
-        "industry": "Education"
+        "industry": "Education",
+        "role": "Brand identity designer",
+        "problem": "Benchmark School System (education) needed an identity that looks the same everywhere it appears, and a document that lets other people apply it correctly.",
+        "solution": "I designed the identity and wrote the rules for using it in one guideline document.",
+        "process": "Defined the logo and the space and rules around it.\nChose colour and typography.\nShowed the system in real applications.\nPackaged everything as a guideline for hand-off.",
+        "result": "A 25-page brand guideline covering the window logo, plum and iris palette, typography, arch and wave layout devices, icons and the school brochure.",
+        "metrics": "25 | Pages in the guideline",
+        "evidence": "Design system | The window logo, plum and iris palette, typography, arch and wave layout devices, icons and the school brochure. Documented in one guideline."
       },
       {
         "id": "37",
@@ -1300,7 +1461,14 @@
         ],
         "featured": false,
         "hidden": false,
-        "industry": "Bookkeeping"
+        "industry": "Bookkeeping",
+        "role": "Brand identity designer",
+        "problem": "FPB Fixed Price Bookkeeping (bookkeeping) needed an identity that looks the same everywhere it appears, and a document that lets other people apply it correctly.",
+        "solution": "I designed the identity and wrote the rules for using it in one guideline document.",
+        "process": "Defined the logo and the space and rules around it.\nChose colour and typography.\nShowed the system in real applications.\nPackaged everything as a guideline for hand-off.",
+        "result": "A 20-page brand guideline covering the logo, colour, typography, the red tab post system, the social campaign and stationery.",
+        "metrics": "20 | Pages in the guideline",
+        "evidence": "Design system | The logo, colour, typography, the red tab post system, the social campaign and stationery. Documented in one guideline."
       },
       {
         "id": "38",
@@ -1345,7 +1513,14 @@
         ],
         "featured": false,
         "hidden": false,
-        "industry": "Non-profit"
+        "industry": "Non-profit",
+        "role": "Brand identity designer",
+        "problem": "Best Buddies Canada (non-profit) needed an identity that looks the same everywhere it appears, and a document that lets other people apply it correctly.",
+        "solution": "I designed the identity and wrote the rules for using it in one guideline document.",
+        "process": "Defined the logo and the space and rules around it.\nChose colour and typography.\nShowed the system in real applications.\nPackaged everything as a guideline for hand-off.",
+        "result": "A 24-page brand guideline covering logo use, colour, typography, doodle illustration, scrapbook photography, interface components and the home page section by section.",
+        "metrics": "24 | Pages in the guideline",
+        "evidence": "Design system | Logo use, colour, typography, doodle illustration, scrapbook photography, interface components and the home page section by section. Documented in one guideline."
       },
       {
         "id": "39",
@@ -1382,7 +1557,14 @@
         ],
         "featured": false,
         "hidden": false,
-        "industry": "Cafe & patisserie"
+        "industry": "Cafe & patisserie",
+        "role": "Brand identity designer",
+        "problem": "Third Wave (cafe & patisserie) needed an identity that looks the same everywhere it appears, and a document that lets other people apply it correctly.",
+        "solution": "I designed the identity and wrote the rules for using it in one guideline document.",
+        "process": "Defined the logo and the space and rules around it.\nChose colour and typography.\nShowed the system in real applications.\nPackaged everything as a guideline for hand-off.",
+        "result": "A 16-page brand guideline covering a burgundy, cream and crumb palette, a circle-and-wave device, and applications across the shopfront, street sign, takeaway cups and carrier, packaging, menu, uniform and posters.",
+        "metrics": "16 | Pages in the guideline",
+        "evidence": "Design system | A burgundy, cream and crumb palette, a circle-and-wave device, and applications across the shopfront, street sign, takeaway cups and carrier, packaging, menu, uniform and posters. Documented in one guideline."
       },
       {
         "id": "40",
@@ -1439,7 +1621,14 @@
         ],
         "featured": false,
         "hidden": false,
-        "industry": "Building materials"
+        "industry": "Building materials",
+        "role": "Brand identity designer",
+        "problem": "An unofficial, self-initiated concept for Wariman. It was not commissioned or approved by the brand: it is a design exercise in building a complete identity system.",
+        "solution": "I designed the identity and wrote the rules for using it in one guideline document.",
+        "process": "Defined the logo and the space and rules around it.\nChose colour and typography.\nShowed the system in real applications.\nPackaged everything as a guideline for hand-off.",
+        "result": "A 36-page brand guideline covering logo, colour, English and Urdu typography, packaging labels, concept campaigns, outdoor, fleet and workwear mockups.",
+        "metrics": "36 | Pages in the guideline",
+        "evidence": "Design system | Logo, colour, English and Urdu typography, packaging labels, concept campaigns, outdoor, fleet and workwear mockups. Documented in one guideline."
       },
       {
         "id": "20",
@@ -1609,7 +1798,13 @@
           "asset:portfolio/social-media-campaigns-2024/e604ff204568759.66ab27acf3637.jpg",
           "asset:portfolio/social-media-campaigns-2024/f50d99204568759.66ab27acef66c.jpg"
         ],
-        "featured": false
+        "featured": false,
+        "role": "Social media and visual designer",
+        "problem": "Campaign concepts and post series designed for a range of clients and product launches during 2024.",
+        "solution": "I designed a consistent set of visuals that work as a series, not as one-off posts.",
+        "process": "Set the look: colour, type and layout for the series.\nDesigned each post in the set for its platform.\nChecked the series together so it reads as one.",
+        "result": "A set of 14 finished designs ready to publish.",
+        "metrics": "14 | Designs in the set"
       },
       {
         "id": "25",
@@ -1640,7 +1835,13 @@
           "asset:portfolio/arabic-social-media-ads-2024/cdf2b5191566181.65cdcbfd36963.jpg",
           "asset:portfolio/arabic-social-media-ads-2024/d992be191566181.65cdcbfd38dae.jpg"
         ],
-        "featured": false
+        "featured": false,
+        "role": "Social media and visual designer",
+        "problem": "Arabic-first social media advertising that balances bilingual typography with right-to-left layout.",
+        "solution": "I designed a consistent set of visuals that work as a series, not as one-off posts.",
+        "process": "Set the look: colour, type and layout for the series.\nDesigned each post in the set for its platform.\nChecked the series together so it reads as one.",
+        "result": "A set of 13 finished designs ready to publish.",
+        "metrics": "13 | Designs in the set"
       },
       {
         "id": "26",
@@ -1670,7 +1871,13 @@
           "asset:portfolio/social-media-design-kulud-pharmacy-qatar-2023/b2f709187440171.658911b7d87f9.jpg",
           "asset:portfolio/social-media-design-kulud-pharmacy-qatar-2023/d4faa3187440171.658911b7d77f6.jpg"
         ],
-        "featured": false
+        "featured": false,
+        "role": "Social media and visual designer",
+        "problem": "Ongoing social media design for Kulud Pharmacy, a healthcare brand with 100+ branches in Qatar: promotions, health-awareness posts and seasonal campaigns.",
+        "solution": "I designed a consistent set of visuals that work as a series, not as one-off posts.",
+        "process": "Set the look: colour, type and layout for the series.\nDesigned each post in the set for its platform.\nChecked the series together so it reads as one.",
+        "result": "A set of 12 finished designs ready to publish.",
+        "metrics": "12 | Designs in the set"
       },
       {
         "id": "27",
@@ -1695,7 +1902,13 @@
           "asset:portfolio/atlantis-bpo-social-media-2023/ceaf08161951527.63ce250100109.jpg",
           "asset:portfolio/atlantis-bpo-social-media-2023/dca76d161951527.6400501bee4fb.jpg"
         ],
-        "featured": false
+        "featured": false,
+        "role": "Social media and visual designer",
+        "problem": "Clean corporate social media visuals presenting Atlantis BPO’s outsourcing services.",
+        "solution": "I designed a consistent set of visuals that work as a series, not as one-off posts.",
+        "process": "Set the look: colour, type and layout for the series.\nDesigned each post in the set for its platform.\nChecked the series together so it reads as one.",
+        "result": "A set of 8 finished designs ready to publish.",
+        "metrics": "8 | Designs in the set"
       },
       {
         "id": "28",
@@ -1714,7 +1927,13 @@
           "asset:portfolio/social-media-marcha-app-2023/137afa172317131.647da0a61a402.jpg",
           "asset:portfolio/social-media-marcha-app-2023/a81b00172317131.647da9b5632f8.png"
         ],
-        "featured": false
+        "featured": false,
+        "role": "Social media and visual designer",
+        "problem": "Launch creative for the Marcha app that introduces the product and its core booking features to new users.",
+        "solution": "I designed a consistent set of visuals that work as a series, not as one-off posts.",
+        "process": "Set the look: colour, type and layout for the series.\nDesigned each post in the set for its platform.\nChecked the series together so it reads as one.",
+        "result": "A set of 2 finished designs ready to publish.",
+        "metrics": "2 | Designs in the set"
       },
       {
         "id": "29",
@@ -1736,7 +1955,13 @@
           "asset:portfolio/unofficial-design-challenge-for-famous-brands-2023/a539d2180448753.6510122c099eb.jpg",
           "asset:portfolio/unofficial-design-challenge-for-famous-brands-2023/b8763b180448753.650aeea1eacef.jpg"
         ],
-        "featured": false
+        "featured": false,
+        "role": "Social media and visual designer",
+        "problem": "An unofficial design exercise rethinking the social media presence of well-known brands to test new layout and identity ideas.",
+        "solution": "I designed a consistent set of visuals that work as a series, not as one-off posts.",
+        "process": "Set the look: colour, type and layout for the series.\nDesigned each post in the set for its platform.\nChecked the series together so it reads as one.",
+        "result": "A set of 5 finished designs ready to publish.",
+        "metrics": "5 | Designs in the set"
       },
       {
         "id": "30",
@@ -1760,7 +1985,13 @@
           "asset:portfolio/nokia-unofficial-promotional-designs-2023/ca2e95165588115.6409e9349da2b.jpg",
           "asset:portfolio/nokia-unofficial-promotional-designs-2023/fb4f7c165588115.6409e9349c44c.jpg"
         ],
-        "featured": false
+        "featured": false,
+        "role": "Social media and visual designer",
+        "problem": "A self-initiated, unofficial concept exploring promotional design for Nokia through product-led compositions and bold typography.",
+        "solution": "I designed a consistent set of visuals that work as a series, not as one-off posts.",
+        "process": "Set the look: colour, type and layout for the series.\nDesigned each post in the set for its platform.\nChecked the series together so it reads as one.",
+        "result": "A set of 7 finished designs ready to publish.",
+        "metrics": "7 | Designs in the set"
       },
       {
         "id": "31",
@@ -1782,7 +2013,13 @@
           "asset:portfolio/webber-naturals-social-media-design/48d05f187441319.65891b215727d.jpg",
           "asset:portfolio/webber-naturals-social-media-design/ba5148187441319.65891b2156906.jpg"
         ],
-        "featured": false
+        "featured": false,
+        "role": "Social media and visual designer",
+        "problem": "Product-led social media posts for Webber Naturals, a wellness and supplements brand.",
+        "solution": "I designed a consistent set of visuals that work as a series, not as one-off posts.",
+        "process": "Set the look: colour, type and layout for the series.\nDesigned each post in the set for its platform.\nChecked the series together so it reads as one.",
+        "result": "A set of 5 finished designs ready to publish.",
+        "metrics": "5 | Designs in the set"
       },
       {
         "id": "32",
@@ -1800,7 +2037,13 @@
         "screens": [
           "asset:portfolio/social-media-designs-rk-organics/fd701d172142247.6479f40d2dc68.png"
         ],
-        "featured": false
+        "featured": false,
+        "role": "Social media and visual designer",
+        "problem": "Social media visual design for RK Organics, created in collaboration with a fellow designer.",
+        "solution": "I designed a consistent set of visuals that work as a series, not as one-off posts.",
+        "process": "Set the look: colour, type and layout for the series.\nDesigned each post in the set for its platform.\nChecked the series together so it reads as one.",
+        "result": "A set of 1 finished designs ready to publish.",
+        "metrics": "1 | Designs in the set"
       },
       {
         "id": "33",

@@ -10,6 +10,7 @@ import { createPortal } from 'react-dom';
 import { ZoomIn, ZoomOut, Maximize2, Play } from 'lucide-react';
 import PrototypePlayer from './PrototypePlayer';
 import { hasPrototype, loadPrototype } from '../data/prototypes';
+import { KIND_LABEL, projectKind } from '../data/siteModel';
 
 const MIN_ZOOM = 1;
 const MAX_ZOOM = 4;
@@ -19,10 +20,56 @@ const STEP_COPY = { en: { prev: 'Previous project', next: 'Next project', all: '
 const clampZoom = z => Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, +z.toFixed(2)));
 
 const STUDY_COPY = {
-  en: { role: 'My role', problem: 'The challenge', solution: 'My approach', result: 'The outcome' },
-  ar: { role: 'دوري', problem: 'التحدي', solution: 'أسلوبي', result: 'النتيجة' },
+  en: { role: 'My role', problem: 'The challenge', solution: 'My approach', process: 'The process', result: 'The outcome', metrics: 'By the numbers', evidence: 'Evidence' },
+  ar: { role: 'دوري', problem: 'التحدي', solution: 'أسلوبي', process: 'العملية', result: 'النتيجة', metrics: 'بالأرقام', evidence: 'الأدلة' },
 };
-const STUDY_KEYS = ['role', 'problem', 'solution', 'result'];
+const STUDY_KEYS = ['role', 'problem', 'solution', 'process', 'result', 'metrics', 'evidence'];
+const lines = text => String(text || '').split('\n').map(s => s.trim()).filter(Boolean);
+const parseMetrics = text => lines(text).map(l => { const [value, ...rest] = l.split('|'); return { value: value.trim(), label: rest.join('|').trim() }; }).filter(m => m.value);
+
+function StudyBody({ k, text, accent }) {
+  const bodyStyle = { fontFamily: 'var(--font-body)', fontSize: '15px', lineHeight: 1.8, color: 'rgba(242,237,232,0.72)', margin: 0 };
+  if (k === 'process') {
+    return (
+      <ol style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: '10px' }}>
+        {lines(text).map((step, i) => (
+          <li key={i} style={{ display: 'grid', gridTemplateColumns: '28px 1fr', gap: '12px', alignItems: 'start' }}>
+            <span style={{ width: 28, height: 28, borderRadius: '50%', background: `${accent}22`, color: accent, fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '12px', display: 'grid', placeItems: 'center' }}>{i + 1}</span>
+            <span dir="auto" style={bodyStyle}>{step}</span>
+          </li>
+        ))}
+      </ol>
+    );
+  }
+  if (k === 'evidence') {
+    return (
+      <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: '10px' }}>
+        {lines(text).map((l, i) => {
+          const [label, ...rest] = l.split('|');
+          return (
+            <li key={i} style={{ display: 'grid', gridTemplateColumns: 'minmax(96px, 130px) 1fr', gap: '12px', alignItems: 'baseline' }}>
+              <span style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '11px', letterSpacing: '0.08em', textTransform: 'uppercase', color: accent }}>{label.trim()}</span>
+              <span dir="auto" style={bodyStyle}>{rest.join('|').trim()}</span>
+            </li>
+          );
+        })}
+      </ul>
+    );
+  }
+  if (k === 'metrics') {
+    return (
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))', gap: '10px' }}>
+        {parseMetrics(text).map((m, i) => (
+          <div key={i} style={{ border: `1px solid ${accent}40`, borderRadius: '14px', padding: '14px 16px', background: `${accent}0f` }}>
+            <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '26px', color: accent, lineHeight: 1.1 }}>{m.value}</div>
+            <div style={{ fontFamily: 'var(--font-body)', fontSize: '12px', color: 'rgba(242,237,232,0.6)', marginTop: 4 }}>{m.label}</div>
+          </div>
+        ))}
+      </div>
+    );
+  }
+  return <p dir="auto" style={bodyStyle}>{text}</p>;
+}
 
 export default function ProjectModal({ project, onClose, onStepProject }) {
   const [activeScreen, setActiveScreen] = useState(() => linkedScreen(project, project?.screens?.length || 1));
@@ -235,6 +282,11 @@ export default function ProjectModal({ project, onClose, onStepProject }) {
               color: project.accent, fontWeight: 700, marginBottom: '28px',
               letterSpacing: '0.02em',
             }}>{project.company}</p>
+            <p style={{ margin: '-14px 0 24px' }}>
+              <span style={{ display: 'inline-block', fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '10px', letterSpacing: '0.12em', textTransform: 'uppercase', padding: '5px 12px', borderRadius: '999px', border: `1px solid ${projectKind(project) === 'client' ? project.accent + '66' : 'rgba(230,180,80,.5)'}`, color: projectKind(project) === 'client' ? project.accent : '#e6b450' }}>
+                {(KIND_LABEL[lang] || KIND_LABEL.en)[projectKind(project)]}
+              </span>
+            </p>
 
             {/* Year & Details */}
             <div style={{ display: 'flex', gap: '12px', marginBottom: '32px' }}>
@@ -262,9 +314,7 @@ export default function ProjectModal({ project, onClose, onStepProject }) {
                       fontFamily: 'var(--font-display)', fontSize: '10px', fontWeight: 800, letterSpacing: '0.15em',
                       color: project.accent, textTransform: 'uppercase', margin: '0 0 8px',
                     }}>{studyCopy[k]}</p>
-                    <p dir="auto" style={{
-                      fontFamily: 'var(--font-body)', fontSize: '15px', lineHeight: 1.8, color: 'rgba(242,237,232,0.72)', margin: 0,
-                    }}>{project[k]}</p>
+                    <StudyBody k={k} text={project[k]} accent={project.accent} />
                   </div>
                 ))}
               </div>

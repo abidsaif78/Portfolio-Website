@@ -149,10 +149,27 @@ export const visibleProjects = projects => projects.filter(p => !p.hidden).sort(
 export const PROJECT_GROUPS = ['uiux', 'social', 'branding', 'concepts'];
 const GROUP_WORDS = { uiux: /ui\/ux|app design|app redesign/i, social: /social|\bads?\b/i, branding: /brand|identity/i, concepts: /concept/i };
 
+const CONCEPT_WORDS = /unofficial|\(concept\)|concept project|personal concept|not affiliated|not commissioned/i;
+
+/** 'concept' (unofficial or self-initiated), 'personal' (own product), or 'client'. An explicit `kind` on the project wins. */
+export function projectKind(project) {
+  if (['concept', 'personal', 'client'].includes(project.kind)) return project.kind;
+  const text = [project.title, project.category, project.company, project.desc].join(' | ');
+  if (CONCEPT_WORDS.test(text)) return 'concept';
+  if (/personal project/i.test(project.company || '')) return 'personal';
+  return 'client';
+}
+
+export const KIND_LABEL = {
+  en: { concept: 'Concept', personal: 'Personal project', client: 'Client work' },
+  ar: { concept: 'مفهوم', personal: 'مشروع شخصي', client: 'عمل لعميل' },
+};
+
 /** Which filter tabs a project belongs to, judged from its English category and tags. */
 export function projectGroups(project) {
   const words = [project.category, ...(project.tags || [])].join(' | ');
-  return PROJECT_GROUPS.filter(group => GROUP_WORDS[group].test(words));
+  const groups = PROJECT_GROUPS.filter(group => GROUP_WORDS[group].test(words));
+  return projectKind(project) === 'concept' && !groups.includes('concepts') ? [...groups, 'concepts'] : groups;
 }
 
 /** Up to three large cards: the ones marked featured, or the first three if none are. */

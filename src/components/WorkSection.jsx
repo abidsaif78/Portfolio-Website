@@ -5,7 +5,7 @@ import { useAdmin } from '../hooks/useAdmin';
 import { useLanguage } from '../hooks/useLanguage';
 import ProjectModal from './ProjectModal';
 import Rich from './Rich';
-import { PROJECT_GROUPS, projectGroups, visibleProjects } from '../data/siteModel';
+import { KIND_LABEL, PROJECT_GROUPS, projectGroups, projectKind, visibleProjects } from '../data/siteModel';
 import { previewFor } from '../data/previews';
 import { projectLink, linkedProjectId } from '../data/projectLink';
 import PdfDownloads from './PdfDownloads';
@@ -46,6 +46,7 @@ function useDesktop() {
 }
 
 function Row({ project, number, active, onActivate, onFocus, onOpen }) {
+  const { lang } = useLanguage();
   return (
     <li className={active ? 'work-row active' : 'work-row'} style={tint(project)}>
       <button type="button" onPointerEnter={onActivate} onFocus={onFocus} onClick={() => onOpen(project)}>
@@ -54,12 +55,13 @@ function Row({ project, number, active, onActivate, onFocus, onOpen }) {
         <img className="work-thumb" src={small(project).cover} alt="" loading="lazy" decoding="async" />
         <span className="work-name">{shortName(project.title)}</span>
         <small>{project.industry || project.category}</small>
+        {projectKind(project) !== 'client' && <em className={`work-kind work-kind-${projectKind(project)}`}>{(KIND_LABEL[lang] || KIND_LABEL.en)[projectKind(project)]}</em>}
       </button>
     </li>
   );
 }
 
-const hasStudy = project => ['problem', 'solution', 'result'].some(k => project[k]?.trim());
+const hasStudy = project => ['problem', 'solution', 'process', 'result', 'metrics', 'evidence'].some(k => project[k]?.trim());
 
 function ShareButton({ project, labels }) {
   const [copied, setCopied] = useState(false);
