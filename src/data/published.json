@@ -35,6 +35,74 @@
     },
     "projects": [
       {
+        "hidden": false,
+        "featured": true,
+        "company": "Concept project",
+        "year": "2026",
+        "accent": "#8E1F2E",
+        "kind": "concept",
+        "id": "45",
+        "category": "App Redesign (Concept)",
+        "title": "Kulud Pharmacy: Online Pharmacy App (Concept)",
+        "industry": "Pharmacy app",
+        "desc": "A self-initiated concept that turns the structure of Kulud Pharmacy's public online store (categories, offers, 1-hour delivery, Apple Pay and Google Pay, English and Arabic) into a focused mobile app. It is a concept, not the shipped Kulud app.",
+        "tags": [
+          "UI/UX",
+          "Mobile App",
+          "Concept",
+          "Healthcare",
+          "E-commerce"
+        ],
+        "image": "asset:uploads/1fe97375270b1ff1c133.jpg",
+        "screens": [
+          "asset:uploads/1fe97375270b1ff1c133.jpg",
+          "asset:uploads/f7c552f317eefe1c3fcb.jpg",
+          "asset:uploads/6e133993e6d25b070b3c.jpg",
+          "asset:uploads/35af00a3b4354dd0ba07.jpg"
+        ],
+        "role": "UI/UX designer (self-initiated concept)",
+        "problem": "Kulud's online store sells medicines, vitamins and skin care with delivery in about an hour across Qatar. This concept asks how that same store would work as a calm, fast mobile app for a pharmacy customer.",
+        "solution": "I kept the real store structure and promises, and designed the app around the three things people come to a pharmacy for: finding a product, getting it quickly, and handling a prescription.",
+        "process": "Reviewed the public store: categories, offers, delivery promise, payment options, language and location.\nMapped three journeys: shop and checkout, offers and prescriptions, and account.\nDesigned the screens in Kulud's maroon and green, with loading, empty, error and success states.\nBuilt a tap-through prototype so the flows can be tried.",
+        "result": "A concept of 26 screens in three journeys with a tap-through prototype. It is not the shipped Kulud app.",
+        "metrics": "26 | Screens\n3 | User journeys\n108 | Frames including states",
+        "evidence": "Prototype | Tap-through, with loading, empty, error and success states.\nDesign system | Kulud brand colours and logo rules applied to every screen."
+      },
+      {
+        "hidden": false,
+        "featured": true,
+        "company": "Concept project",
+        "year": "2026",
+        "accent": "#226EDC",
+        "kind": "concept",
+        "id": "46",
+        "category": "Dashboard Design (Concept)",
+        "title": "Atlantis RCM: Billing Dashboard (Concept)",
+        "industry": "Healthcare billing",
+        "desc": "A self-initiated concept of a revenue-cycle-management dashboard: claims health, claim list, claim detail and denials. The data shown is illustrative. It is a concept, not the shipped Atlantis platform.",
+        "tags": [
+          "UI/UX",
+          "Dashboard",
+          "Concept",
+          "Healthcare",
+          "SaaS"
+        ],
+        "image": "asset:uploads/f0cefe526a3d5aaa08ad.jpg",
+        "screens": [
+          "asset:uploads/f0cefe526a3d5aaa08ad.jpg",
+          "asset:uploads/beae0420d75a9ca37c9c.jpg",
+          "asset:uploads/16eb25ff253c992214c3.jpg",
+          "asset:uploads/ad243f39bab6c2179e14.jpg"
+        ],
+        "role": "UI/UX designer (self-initiated concept)",
+        "problem": "Billing teams need to see claim health, find denied claims and know the next action without digging through tables.",
+        "solution": "I designed a data-dense but calm dashboard: key numbers first, status you can scan, and the next best action next to the problem.",
+        "process": "Chose four views that billing teams use daily: overview, claims, claim detail and denials.\nSet a clear hierarchy: key numbers, then tables, then actions.\nUsed status colours sparingly so denials stand out.\nBuilt the screens on the Atlantis RCM blue.",
+        "result": "Four concept screens that show how a billing dashboard could be organised. All data is illustrative and it is not the shipped platform.",
+        "metrics": "4 | Concept screens",
+        "evidence": "Design system | Atlantis RCM blue and logo, with one consistent set of tables, chips and cards."
+      },
+      {
         "id": "01",
         "category": "Brand Identity",
         "title": "Resumee: App Case Study & Brand Guidelines",
@@ -361,13 +429,13 @@
         ],
         "featured": true,
         "industry": "Pharmacy",
-        "role": "Brand identity and social media designer",
-        "problem": "Kulud Pharmacy runs 100+ branches in Qatar. Its identity had to stay recognisable on a shopfront, a social post and in both Arabic and English.",
-        "solution": "I wrote guidelines that make the brand easy to apply by anyone, then used them in the social media work.",
-        "process": "Defined the logo and how it is used.\nSet colour and typography for English and Arabic.\nShowed the system on social media and other applications.\nContinued applying it in the ongoing social design.",
-        "result": "A brand guideline for a Qatar pharmacy brand with bilingual rules, applied in an ongoing social media programme.",
-        "metrics": "37 | Pages in the guideline\n100+ | Branches in Qatar",
-        "evidence": "Design system | Logo, colour and bilingual typography rules.\nApplication | The same system is used in the ongoing social media designs."
+        "role": "Lead designer · Team of 10 to 15",
+        "problem": "Kulud's app had a UI/UX and design system that were failing customers: inconsistent, hard to use and disconnected from the in-store brand.",
+        "solution": "I led a full redesign of the app and rebuilt it on one design system, grounded in research with the people who use it.",
+        "process": "Interviewed customers and pharmacists about how they use the app.\nReviewed the app analytics to see where people struggled.\nRedesigned the app experience and rebuilt it on a single design system.\nTested a prototype with users before launch and refined it.\nWrote brand guidelines (logo, colour, bilingual typography) and applied them to social media.",
+        "result": "Online orders through the app grew 60% in the six months after launch.",
+        "metrics": "+60% | Online app orders, first 6 months\n100+ | Branches in Qatar\n20+ | People interviewed or tested with\n10-15 | Team led (direct reports and cross-functional)",
+        "evidence": "Research | Interviews with customers and pharmacists, plus a review of app analytics.\nTesting | A prototype was tested with users before launch.\nDesign system | One system for the app, with brand guidelines for logo, colour and bilingual typography."
       },
       {
         "id": "05",
@@ -1039,13 +1107,11 @@
           "asset:uploads/c1cd139bbabf2b5a95f2.jpg"
         ],
         "industry": "Healthcare billing",
-        "role": "Brand identity designer",
-        "problem": "Atlantis RCM (healthcare billing) needed an identity that looks the same everywhere it appears, and a document that lets other people apply it correctly.",
-        "solution": "I designed the identity and wrote the rules for using it in one guideline document.",
-        "process": "Defined the logo and the space and rules around it.\nChose colour and typography.\nShowed the system in real applications.\nPackaged everything as a guideline for hand-off.",
-        "result": "A 26-page brand guideline covering the logo and lockups, blue and teal palette, Poppins typography, graphic language, interface elements and applications.",
-        "metrics": "26 | Pages in the guideline",
-        "evidence": "Design system | The logo and lockups, blue and teal palette, Poppins typography, graphic language, interface elements and applications. Documented in one guideline."
+        "role": "Lead UI/UX designer · Atlantis Tech, USA (remote)",
+        "problem": "A US medical-billing company (main office in the US, back office in Pakistan) needed a revenue-cycle-management platform that its billing team could use every day.",
+        "solution": "I led the UI/UX for the platform and wrote its brand guidelines.",
+        "result": "The platform shipped and is used by the billing team, who find it very useful in daily operations.",
+        "evidence": "Design system | A 26-page brand guideline for Atlantis RCM: logo and lockups, blue palette and typography."
       },
       {
         "id": "17",
