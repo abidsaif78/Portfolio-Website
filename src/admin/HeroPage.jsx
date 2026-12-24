@@ -89,6 +89,7 @@ export default function HeroPage({ state, edit, library }) {
             <Slider key={key} label={label} min={min} max={max} step={step} unit={unit} value={media[key]} onChange={v => set({ [key]: v }, `media.${key}`)} />
           ))}
         </>)}
+        <Slider label="Arabic picture: move up (+) / down (−)" min={0} max={100} step={1} unit="%" value={media.arPosY ?? Math.min(100, (media.posY ?? 25) + 8)} onChange={v => set({ arPosY: v }, 'media.arPosY')} />
         <div className="pair-head"><span>English picture</span><span>العربية — Arabic picture</span></div>
         <div className="pair">
           <div>

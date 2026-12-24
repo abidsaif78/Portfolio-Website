@@ -12,7 +12,7 @@
       rgba(var(--bg-dark-rgb), calc(var(--strength) + 0.66)) 0%,
       rgba(var(--bg-dark-rgb), calc(var(--strength) + 0.57)) 30%,
       rgba(var(--bg-dark-rgb), 0) 54%),
-    linear-gradient(0deg, rgba(var(--bg-dark-rgb), 0.65), transparent 30%);
+    linear-gradient(0deg, rgb(var(--bg-dark-rgb)) 0%, rgba(var(--bg-dark-rgb), 0.88) 9%, rgba(var(--bg-dark-rgb), 0.45) 22%, rgba(var(--bg-dark-rgb), 0.14) 34%, transparent 44%);
 }
 :root[dir="rtl"] .hero-shade { transform: scaleX(-1); }
 

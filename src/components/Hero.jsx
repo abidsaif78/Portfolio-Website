@@ -54,7 +54,7 @@ export default function Hero() {
   const { lang } = useLanguage();
   const baseMedia = { ...MEDIA_DEFAULTS, ...(content.hero.media || {}) };
   // A separate picture for the Arabic version replaces both the dark and light images.
-  const media = lang === 'ar' && baseMedia.arSrc ? { ...baseMedia, type: 'image', src: baseMedia.arSrc, lightSrc: baseMedia.arLightSrc || '' } : baseMedia;
+  const media = lang === 'ar' && baseMedia.arSrc ? { ...baseMedia, type: 'image', src: baseMedia.arSrc, lightSrc: baseMedia.arLightSrc || '', posY: baseMedia.arPosY ?? Math.min(100, baseMedia.posY + 8) } : baseMedia;
   const look = {
     objectPosition: `${media.posX}% ${media.posY}%`,
     transform: `scale(${media.scale})`,
