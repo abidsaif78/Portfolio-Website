@@ -80,6 +80,12 @@ export default function ProjectModal({ project, number, onClose, onStepProject }
   const [proto, setProto] = useState(false);
   const [protoData, setProtoData] = useState(null);
   const [protoLoading, setProtoLoading] = useState(false);
+  useEffect(() => {
+    if (!project?.title) return undefined;
+    const previous = document.title;
+    document.title = `${project.title} | Abid Saif`;
+    return () => { document.title = previous; };
+  }, [project?.title]);
   const canTry = hasPrototype(project?.id);
   const openPrototype = async () => {
     setProtoLoading(true);

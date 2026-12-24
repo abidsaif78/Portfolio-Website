@@ -9,7 +9,7 @@
   --bg-mid:     #101010;
   --bg-card:    #141414;
   --text-light: #f2ede8;
-  --text-muted: rgba(var(--text-rgb),0.68);
+  --text-muted: rgba(var(--text-rgb),0.76);
   --accent:     #c9a96e;        /* warm gold */
   --on-accent:  #080808;        /* label on filled accent buttons */
   --accent-2:   #6e9e8f;        /* sage */
