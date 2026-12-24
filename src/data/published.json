@@ -493,7 +493,14 @@
         ],
         "featured": false,
         "hidden": false,
-        "industry": "EV charging"
+        "industry": "EV charging",
+        "role": "Lead designer",
+        "problem": "EV drivers struggle to find a charger that is actually working, which makes every trip feel uncertain.",
+        "solution": "I led the design of Revivee, an EV charging app that helps drivers find a working charger, with its own brand and guidelines.",
+        "process": "Led the design of the app flows for drivers and charger providers.\nBuilt a tap-through prototype covering 135 screens in 14 journeys.\nTested the prototype with fewer than 5 people.",
+        "result": "Testers found a charger faster in the prototype. The test was small and I did not record exact timings.",
+        "metrics": "135 | Prototype screens\n14 | User journeys\n<5 | People who tested the prototype",
+        "evidence": "Testing | A small test of the prototype with fewer than 5 people.\nPrototype | Tap-through, with loading, empty, error and success states."
       },
       {
         "id": "05",
@@ -2775,7 +2782,14 @@
         ],
         "featured": false,
         "hidden": false,
-        "industry": "شحن السيارات الكهربائية"
+        "industry": "شحن السيارات الكهربائية",
+        "role": "قائد التصميم",
+        "problem": "يواجه سائقو السيارات الكهربائية صعوبة في إيجاد شاحن يعمل فعلاً، مما يجعل كل رحلة غير مضمونة.",
+        "solution": "قدت تصميم ريفيفي، تطبيق شحن للسيارات الكهربائية يساعد السائقين على إيجاد شاحن يعمل، مع هوية ودليل خاصين به.",
+        "process": "قدت تصميم مسارات التطبيق للسائقين ومزودي الشواحن.\nبنيت نموذجاً أولياً قابلاً للنقر يغطي 135 شاشة في 14 رحلة.\nاختبرت النموذج مع أقل من 5 أشخاص.",
+        "result": "وجد المختبرون الشاحن أسرع في النموذج الأولي. كان الاختبار صغيراً ولم أسجل أزمنة دقيقة.",
+        "metrics": "135 | شاشة في النموذج\n14 | رحلة مستخدم\n<5 | أشخاص اختبروا النموذج",
+        "evidence": "الاختبار | اختبار صغير للنموذج الأولي مع أقل من 5 أشخاص.\nالنموذج الأولي | قابل للنقر مع حالات التحميل والفراغ والخطأ والنجاح."
       },
       {
         "id": "05",
