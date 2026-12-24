@@ -18,7 +18,7 @@ function variants(reduced) {
   return {
     enter: ({ fx, back }) => (fade(fx) ? { opacity: 0 } : { x: back ? '-30%' : '100%', opacity: 1 }),
     center: { x: 0, opacity: 1 },
-    exit: ({ fx, back }) => (fade(fx) ? { opacity: 0 } : { x: back ? '100%' : '-30%', opacity: 1 }),
+    exit: ({ fx, back }) => (fade(fx) ? { opacity: 0, pointerEvents: 'none' } : { x: back ? '100%' : '-30%', opacity: 1, pointerEvents: 'none' }),
   };
 }
 
@@ -68,8 +68,11 @@ export default function PrototypePlayer({ prototype, accent, onClose }) {
       setMotionInfo({ fx, back: true });
       setTrail(tr => {
         if (tr.length <= 1) return tr;
-        followFlow(tr[tr.length - 2]);
-        return tr.slice(0, -1);
+        // Skip transient screens (calling, loading) that would just auto-advance again.
+        let end = tr.length - 1;
+        while (end > 1 && byId[tr[end - 1]]?.auto) end -= 1;
+        followFlow(tr[end - 1]);
+        return tr.slice(0, end);
       });
     } else if (byId[to]) {
       setMotionInfo({ fx, back: false });
