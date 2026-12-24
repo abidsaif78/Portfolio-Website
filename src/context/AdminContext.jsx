@@ -6,7 +6,13 @@ import { FONT_NAME, themeCss } from '../data/siteModel';
 import { fontsUrl } from '../data/styleGuides';
 import { useLanguage } from '../hooks/useLanguage';
 
-const isPreview = () => window.parent !== window && new URLSearchParams(window.location.search).has('preview');
+/** The admin window this page reports to: its parent inside the preview frame, its opener in a preview tab. */
+const previewHost = () => {
+  const params = new URLSearchParams(window.location.search);
+  if (params.has('preview') && window.parent !== window) return window.parent;
+  if (params.has('preview-tab') && window.opener) return window.opener;
+  return null;
+};
 
 /** Provides the published site; inside the admin preview frame it follows the draft instead. */
 export function AdminProvider({ children }) {
@@ -16,9 +22,10 @@ export function AdminProvider({ children }) {
   const [forcedMode, setForcedMode] = useState(null);
 
   useEffect(() => {
-    if (!isPreview()) return undefined;
+    const host = previewHost();
+    if (!host) return undefined;
     const onMessage = e => {
-      if (e.origin !== window.location.origin || e.source !== window.parent) return;
+      if (e.origin !== window.location.origin || e.source !== host) return;
       if (e.data?.type === 'preview-scroll') {
         const target = e.data.section === 'top' ? document.body : document.getElementById(e.data.section);
         if (!target) return;
@@ -34,7 +41,7 @@ export function AdminProvider({ children }) {
       setForcedMode(e.data.light === null ? null : e.data.light ? 'light' : 'dark');
     };
     window.addEventListener('message', onMessage);
-    window.parent.postMessage({ type: 'preview-ready' }, window.location.origin);
+    host.postMessage({ type: 'preview-ready' }, window.location.origin);
     return () => window.removeEventListener('message', onMessage);
   }, [setLang]);
 

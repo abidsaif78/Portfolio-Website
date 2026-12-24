@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Monitor, Moon, Pencil, RotateCw, Smartphone, Sun, Tablet } from 'lucide-react';
+import { ExternalLink, Monitor, Moon, Pencil, RotateCw, Smartphone, Sun, Tablet } from 'lucide-react';
 import { BASE } from '../data/siteState';
 
 const DEVICES = { desktop: [1440, Monitor, 900], tablet: [820, Tablet, 1180], mobile: [390, Smartphone, 844] };
@@ -28,6 +28,21 @@ export default function Preview({ state, section, onPick }) {
     window.addEventListener('message', onMessage);
     return () => window.removeEventListener('message', onMessage);
   }, [onPick, lang]);
+
+  // A full-size copy of the draft in its own tab, kept in step with every edit.
+  const tab = useRef(null);
+  const sendToTab = useCallback(() => {
+    if (tab.current && !tab.current.closed) tab.current.postMessage({ type: 'preview-state', state, lang, light }, window.location.origin);
+  }, [state, lang, light]);
+  useEffect(() => { sendToTab(); }, [sendToTab]);
+  useEffect(() => {
+    const onTabReady = e => {
+      if (tab.current && e.source === tab.current && e.origin === window.location.origin && e.data?.type === 'preview-ready') sendToTab();
+    };
+    window.addEventListener('message', onTabReady);
+    return () => window.removeEventListener('message', onTabReady);
+  }, [sendToTab]);
+  const openTab = () => { tab.current = window.open(`${BASE}?preview-tab=1`, '_blank'); };
 
   const send = useCallback(() => {
     frame.current?.contentWindow?.postMessage({ type: 'preview-state', state, lang, light }, window.location.origin);
@@ -69,6 +84,7 @@ export default function Preview({ state, section, onPick }) {
         ))}
         <button className="btn ghost" aria-label="Switch preview language" onClick={() => setLang(lang === 'en' ? 'ar' : 'en')}>{lang === 'en' ? 'EN' : 'AR'}</button>
         <button className="icon" aria-label="Switch preview theme" onClick={() => setLight(!isLight)}>{isLight ? <Sun size={16} /> : <Moon size={16} />}</button>
+        <button className="btn ghost" aria-label="Open preview in a new tab" title="Open the draft in a new tab, before publishing" onClick={openTab}><ExternalLink size={13} /> New tab</button>
         <button className="icon" aria-label="Reload preview" onClick={() => setVersion(v => v + 1)}><RotateCw size={15} /></button>
         <span className="hint">{width} × {height}</span>
       </div>
