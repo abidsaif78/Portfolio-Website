@@ -582,7 +582,14 @@
           "asset:uploads/dd168a5afb633c3f3759.jpg"
         ],
         "industry": "Social app",
-        "hidden": false
+        "hidden": false,
+        "role": "Sole designer (client project)",
+        "problem": "People find it hard to connect with each other quickly and simply.",
+        "solution": "I designed GlowJoin, an app that helps people connect, with its own brand and guidelines.",
+        "process": "Designed the app flows end to end as the only designer.\nBuilt a tap-through prototype covering 78 screens in 5 journeys.\nTested the prototype with fewer than 5 people.",
+        "result": "Testers connected with other people faster in the prototype. The test was small and I did not record exact timings.",
+        "metrics": "78 | Prototype screens\n5 | User journeys\n<5 | People who tested the prototype",
+        "evidence": "Testing | A small test of the prototype with fewer than 5 people.\nPrototype | Tap-through, with loading, empty, error and success states."
       },
       {
         "id": "08",
@@ -2824,7 +2831,14 @@
           "asset:uploads/dd168a5afb633c3f3759.jpg"
         ],
         "industry": "تطبيق تواصل",
-        "hidden": false
+        "hidden": false,
+        "role": "مصمم وحيد (مشروع عميل)",
+        "problem": "يجد الناس صعوبة في التواصل مع بعضهم بسرعة وبساطة.",
+        "solution": "صممت جلو جوين، تطبيقاً يساعد الناس على التواصل، مع هوية ودليل خاصين به.",
+        "process": "صممت مسارات التطبيق كاملة بصفتي المصمم الوحيد.\nبنيت نموذجاً أولياً قابلاً للنقر يغطي 78 شاشة في 5 رحلات.\nاختبرت النموذج مع أقل من 5 أشخاص.",
+        "result": "تواصل المختبرون مع الآخرين أسرع في النموذج الأولي. كان الاختبار صغيراً ولم أسجل أزمنة دقيقة.",
+        "metrics": "78 | شاشة في النموذج\n5 | رحلات مستخدم\n<5 | أشخاص اختبروا النموذج",
+        "evidence": "الاختبار | اختبار صغير للنموذج الأولي مع أقل من 5 أشخاص.\nالنموذج الأولي | قابل للنقر مع حالات التحميل والفراغ والخطأ والنجاح."
       },
       {
         "id": "08",
