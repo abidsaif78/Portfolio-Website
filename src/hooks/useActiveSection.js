@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { DECK_ON } from './deck';
 
 /** The id of the section crossing the middle of the viewport, or null while the hero is on screen. */
 export function useActiveSection(ids) {
@@ -7,11 +6,6 @@ export function useActiveSection(ids) {
   const key = ids.join('|');
 
   useEffect(() => {
-    if (DECK_ON) {
-      const onDeck = (e) => setActive(e.detail.id === 'hero' ? null : e.detail.id);
-      window.addEventListener('deck-change', onDeck);
-      return () => window.removeEventListener('deck-change', onDeck);
-    }
     const list = key ? key.split('|') : [];
     const io = new IntersectionObserver((entries) => {
       const hit = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];

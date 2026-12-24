@@ -12,7 +12,6 @@ import NavPill from './NavPill';
 import SectionDots from './SectionDots';
 import MobileMenu from './MobileMenu';
 import { useActiveSection } from '../hooks/useActiveSection';
-import { DECK_ON } from '../hooks/deck';
 import { toggleMute, getIsMuted } from '../utils/audio';
 
 export default function Navigation() {
@@ -45,13 +44,6 @@ export default function Navigation() {
     document.addEventListener('keydown', esc);
     return () => { document.removeEventListener('pointerdown', away); document.removeEventListener('keydown', esc); };
   }, [moreOpen]);
-
-  useEffect(() => {
-    if (!DECK_ON) return undefined;
-    const onDeck = (e) => { setScrolled(e.detail.id !== 'hero'); setMoreOpen(false); };
-    window.addEventListener('deck-change', onDeck);
-    return () => window.removeEventListener('deck-change', onDeck);
-  }, []);
 
   useEffect(() => {
     const unsub = scrollY.on('change', (v) => {

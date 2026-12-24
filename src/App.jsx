@@ -18,8 +18,6 @@ import ServicesSection from './components/ServicesSection';
 import TestimonialsSection from './components/TestimonialsSection';
 import ContactSection from './components/ContactSection';
 import UxExtras from './components/UxExtras';
-import PageDeck from './components/PageDeck';
-import { DECK_ON } from './hooks/deck';
 
 const AdminApp = lazy(() => import('./admin/Login'));
 const SECTIONS = {
@@ -84,7 +82,6 @@ function PortfolioApp() {
   const site = useAdmin();
   const { sections } = site;
   const { title, description } = resolveSeo(site, lang);
-  const visible = sections.filter(x => x.visible);
 
   return (
     <>
@@ -97,26 +94,14 @@ function PortfolioApp() {
       <SmoothScroll>
         <UxExtras />
         <Navigation />
-        {DECK_ON ? (
-          <main>
-            <PageDeck pages={[
-              { id: 'hero', node: <Hero /> },
-              ...visible.map(({ id }, i) => {
-                const Section = SECTIONS[id];
-                return { id, node: <>{<Section />}{i === visible.length - 1 && <Footer />}</> };
-              }),
-            ]} />
-          </main>
-        ) : (
-          <main style={{ position: 'relative', zIndex: 1 }}>
-            <Hero />
-            {visible.map(({ id }) => {
-              const Section = SECTIONS[id];
-              return <Section key={id} />;
-            })}
-            <Footer />
-          </main>
-        )}
+        <main style={{ position: 'relative', zIndex: 1 }}>
+          <Hero />
+          {sections.filter(x => x.visible).map(({ id }) => {
+            const Section = SECTIONS[id];
+            return <Section key={id} />;
+          })}
+          <Footer />
+        </main>
       </SmoothScroll>
     </>
   );

@@ -1,10 +1,8 @@
 import { useEffect } from 'react';
 import Lenis from '@studio-freight/lenis';
-import { DECK_ON } from '../hooks/deck';
 
 export default function SmoothScroll({ children }) {
   useEffect(() => {
-    if (DECK_ON) return undefined;
     const lenis = new Lenis({
       duration: 1.4,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
