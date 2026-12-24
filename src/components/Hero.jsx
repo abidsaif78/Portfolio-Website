@@ -1,10 +1,17 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useEffect, useRef, lazy, Suspense } from 'react';
 import { useLocale } from '../hooks/useLocale';
+import { useLanguage } from '../hooks/useLanguage';
 import { parseRows } from '../data/siteModel';
 import Rich from './Rich';
-const HeroRipple = lazy(() => import('./HeroRipple'));
 const HeroDepth = lazy(() => import('./HeroDepth'));
+import depthMaps from '../data/depthMaps.json';
+
+// Depth maps are made by scripts/make_depth.py, one per picture, named after the picture's file.
+const depthFor = (src) => {
+  const stem = (src || '').split('/').pop().replace(/\.[a-z0-9]+$/i, '');
+  return depthMaps.includes(stem) ? `${import.meta.env.BASE_URL}depth/${stem}.png` : '';
+};
 import './Hero.css';
 
 const MEDIA_DEFAULTS = { type: 'image', src: `${import.meta.env.BASE_URL}hero.jpg`, scale: 1, posX: 50, posY: 25, brightness: 145, contrast: 100, blur: 0, overlayStrength: 28 };
@@ -44,7 +51,10 @@ export default function Hero() {
     return () => { cancelAnimationFrame(raf); el.removeEventListener('pointermove', move); el.removeEventListener('pointerleave', leave); };
   }, []);
 
-  const media = { ...MEDIA_DEFAULTS, ...(content.hero.media || {}) };
+  const { lang } = useLanguage();
+  const baseMedia = { ...MEDIA_DEFAULTS, ...(content.hero.media || {}) };
+  // A separate picture for the Arabic version replaces both the dark and light images.
+  const media = lang === 'ar' && baseMedia.arSrc ? { ...baseMedia, type: 'image', src: baseMedia.arSrc, lightSrc: baseMedia.arLightSrc || '' } : baseMedia;
   const look = {
     objectPosition: `${media.posX}% ${media.posY}%`,
     transform: `scale(${media.scale})`,
@@ -61,11 +71,8 @@ export default function Hero() {
             ? <video className={darkOnly} key={media.src} src={media.src} autoPlay muted loop playsInline preload="metadata" style={look} />
             : media.src && <img className={darkOnly} src={media.src} alt={content.nav.name} fetchPriority="high" style={look} />}
           <Suspense fallback={null}>
-          {media.type !== 'video' && media.src && /\/hero\.jpg$/.test(media.src) && <HeroDepth className={darkOnly} src={media.src} depthSrc={`${import.meta.env.BASE_URL}hero-depth.png`} posX={media.posX} posY={media.posY} look={look} hostRef={ref} />}
-          {media.type !== 'video' && media.src && !/\/hero\.jpg$/.test(media.src) && <HeroRipple className={darkOnly} src={media.src} posX={media.posX} posY={media.posY} look={look} hostRef={ref} />}
-          {media.lightSrc && <img className="light-only" src={media.lightSrc} alt={content.nav.name} style={look} />}
-          {media.type !== 'video' && media.lightSrc && /e5408a4689ae8e17e57d\.webp$/.test(media.lightSrc) && <HeroDepth className="light-only" src={media.lightSrc} depthSrc={`${import.meta.env.BASE_URL}hero-depth.png`} posX={media.posX} posY={media.posY} look={look} hostRef={ref} />}
-          {media.type !== 'video' && media.lightSrc && !/e5408a4689ae8e17e57d\.webp$/.test(media.lightSrc) && <HeroRipple className="light-only" src={media.lightSrc} posX={media.posX} posY={media.posY} look={look} hostRef={ref} />}
+          {media.type !== 'video' && depthFor(media.src) && <HeroDepth className={darkOnly} src={media.src} depthSrc={depthFor(media.src)} posX={media.posX} posY={media.posY} look={look} hostRef={ref} />}
+          {media.type !== 'video' && media.lightSrc && depthFor(media.lightSrc) && <HeroDepth className="light-only" src={media.lightSrc} depthSrc={depthFor(media.lightSrc)} posX={media.posX} posY={media.posY} look={look} hostRef={ref} />}
           </Suspense>
         </div>
       </motion.div>

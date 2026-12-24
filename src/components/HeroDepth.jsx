@@ -22,12 +22,12 @@ void main(){
   uv = c + (uv - c) / (1.0 + 0.05 * uAmp);
   // Soft depth (5 taps) so object edges don't tear, and a capped range so foreground
   // objects can't fly far enough to smear the picture.
-  vec2 o = vec2(0.006, 0.006 * uRes.x / uRes.y);
+  vec2 o = vec2(0.012, 0.012 * uRes.x / uRes.y);
   float depth = (texture2D(uDepth, uv).r * 2.0
     + texture2D(uDepth, uv + vec2(o.x, 0.0)).r + texture2D(uDepth, uv - vec2(o.x, 0.0)).r
     + texture2D(uDepth, uv + vec2(0.0, o.y)).r + texture2D(uDepth, uv - vec2(0.0, o.y)).r) / 6.0;
   depth = clamp(depth, 0.05, 0.6);
-  vec2 shift = uTilt * (depth - 0.3) * 0.04;
+  vec2 shift = uTilt * (depth - 0.26) * 0.032;
   vec2 p = clamp(uv - shift, 0.002, 0.998);
   gl_FragColor = vec4(texture2D(uTex, p).rgb, 1.0);
 }`;

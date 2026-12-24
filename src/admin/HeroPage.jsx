@@ -67,7 +67,7 @@ export default function HeroPage({ state, edit, library }) {
   ));
 
   return (
-    <section className="card">
+    <section className="card" style={{ paddingBottom: 48 }}>
       <div className="tabs" role="tablist">
         {TABS.map(([key, label]) => <button key={key} role="tab" aria-selected={tab === key} className={tab === key ? 'on' : ''} onClick={() => setTab(key)}>{label}</button>)}
       </div>
@@ -89,14 +89,19 @@ export default function HeroPage({ state, edit, library }) {
             <Slider key={key} label={label} min={min} max={max} step={step} unit={unit} value={media[key]} onChange={v => set({ [key]: v }, `media.${key}`)} />
           ))}
         </>)}
+        <div className="pair-head"><span>English picture</span><span>العربية — Arabic picture</span></div>
         <div className="pair">
           <div>
-            <p className="hint">Replace image or video</p>
-            <ImageInput value="" library={library} label="Upload media" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm" onChange={upload} />
+            <p className="hint">ENGLISH · Main image or video</p>
+            <ImageInput value={media.src || ''} library={library} label="Upload media" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm" onChange={upload} />
+            <p className="hint">ENGLISH · Light theme (optional)</p>
+            <ImageInput value={media.lightSrc || ''} library={library} onChange={lightSrc => set({ lightSrc })} />
           </div>
           <div>
-            <p className="hint">Different image for light theme (optional)</p>
-            <ImageInput value={media.lightSrc || ''} library={library} onChange={lightSrc => set({ lightSrc })} />
+            <p className="hint">ARABIC · Main image (empty = uses the English one)</p>
+            <ImageInput value={media.arSrc || ''} library={library} onChange={arSrc => set({ arSrc })} />
+            <p className="hint">ARABIC · Light theme (optional)</p>
+            <ImageInput value={media.arLightSrc || ''} library={library} onChange={arLightSrc => set({ arLightSrc })} />
           </div>
         </div>
       </>)}
