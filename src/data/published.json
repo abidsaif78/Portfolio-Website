@@ -663,7 +663,14 @@
           "asset:uploads/d730e7d2eb7fcd824e73.jpg"
         ],
         "industry": "E-commerce",
-        "hidden": false
+        "hidden": false,
+        "role": "Lead designer (client project)",
+        "problem": "An e-commerce app needed a shopping and checkout experience that is quick and easy to use.",
+        "solution": "I led the design of Pacha, an e-commerce app, with its own brand and guidelines.",
+        "process": "Led the design of the app flows, from browsing to checkout.\nBuilt a tap-through prototype covering 64 screens in 5 journeys.\nTested the prototype with fewer than 5 people.",
+        "result": "Testers checked out faster in the prototype. The test was small and I did not record exact timings.",
+        "metrics": "64 | Prototype screens\n5 | User journeys\n<5 | People who tested the prototype",
+        "evidence": "Testing | A small test of the prototype with fewer than 5 people.\nPrototype | Tap-through, with loading, empty, error and success states."
       },
       {
         "id": "09",
@@ -2912,7 +2919,14 @@
           "asset:uploads/d730e7d2eb7fcd824e73.jpg"
         ],
         "industry": "التجارة الإلكترونية",
-        "hidden": false
+        "hidden": false,
+        "role": "قائد التصميم (مشروع عميل)",
+        "problem": "احتاج تطبيق تجارة إلكترونية إلى تجربة تسوق ودفع سريعة وسهلة الاستخدام.",
+        "solution": "قدت تصميم باتشا، تطبيق تجارة إلكترونية، مع هوية ودليل خاصين به.",
+        "process": "قدت تصميم مسارات التطبيق، من التصفح إلى الدفع.\nبنيت نموذجاً أولياً قابلاً للنقر يغطي 64 شاشة في 5 رحلات.\nاختبرت النموذج مع أقل من 5 أشخاص.",
+        "result": "أنهى المختبرون الدفع أسرع في النموذج الأولي. كان الاختبار صغيراً ولم أسجل أزمنة دقيقة.",
+        "metrics": "64 | شاشة في النموذج\n5 | رحلات مستخدم\n<5 | أشخاص اختبروا النموذج",
+        "evidence": "الاختبار | اختبار صغير للنموذج الأولي مع أقل من 5 أشخاص.\nالنموذج الأولي | قابل للنقر مع حالات التحميل والفراغ والخطأ والنجاح."
       },
       {
         "id": "09",
