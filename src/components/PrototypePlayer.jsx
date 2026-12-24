@@ -53,15 +53,30 @@ export default function PrototypePlayer({ prototype, accent, onClose }) {
   const variantIdx = variantSel.id === current.id ? variantSel.idx : 0;
   const shownSrc = current.variants ? current.variants[variantIdx].src : current.src;
 
+  // Keep the journey picker in step with wherever a tap lands: a screen can belong to another journey.
+  const followFlow = useCallback((id) => {
+    setFlowId(cur => {
+      const here = prototype.flows.find(f => f.id === cur);
+      if (here && here.screens.includes(id)) return cur;
+      const owner = prototype.flows.find(f => f.screens.includes(id) && (f.group || '') === (here?.group || '')) || prototype.flows.find(f => f.screens.includes(id));
+      return owner ? owner.id : cur;
+    });
+  }, [prototype]);
+
   const go = useCallback((to, fx = 'push') => {
     if (to === 'back') {
       setMotionInfo({ fx, back: true });
-      setTrail(tr => (tr.length > 1 ? tr.slice(0, -1) : tr));
+      setTrail(tr => {
+        if (tr.length <= 1) return tr;
+        followFlow(tr[tr.length - 2]);
+        return tr.slice(0, -1);
+      });
     } else if (byId[to]) {
       setMotionInfo({ fx, back: false });
+      followFlow(to);
       setTrail(tr => [...tr, to]);
     }
-  }, [byId]);
+  }, [byId, followFlow]);
 
   const jump = (id) => { setMotionInfo({ fx: 'dissolve', back: false }); setTrail([id]); };
   const restart = () => jump(flow.start);

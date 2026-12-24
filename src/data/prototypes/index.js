@@ -4,6 +4,10 @@ const LOADERS = {
   '03': () => import('./bfare.json'),
   '02': () => import('./revivee.json'),
   '20': () => import('./revivee.json'),
+  '21': () => import('./metrash.json'),
+  '01': () => import('./resumee.json'),
+  '05': () => import('./glowjoin.json'),
+  '08': () => import('./pacha.json'),
 };
 
 export const hasPrototype = (projectId) => Object.hasOwn(LOADERS, projectId);

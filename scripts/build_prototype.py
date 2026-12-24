@@ -178,6 +178,43 @@ def main(spec_path):
             if cta is not None and not any(h['label'] == 'Next' for h in sc['hot']): add_hot(sc, cta, nxt, 'Next')
             if back is not None: add_hot(sc, back, 'back', 'Back')
 
+    # named links: a layer called "Link: Screen" (or "Link: Journey > Screen") taps through to that screen
+    by_name, by_pair = {}, {}
+    for jr in journeys:
+        for f in jr['steps']:
+            nm = extra[f]['name']
+            by_name.setdefault((jr['name'], nm), sid[f]); by_name.setdefault(nm, sid[f]); by_pair[(jr['name'], nm)] = sid[f]
+    jr_of = {f: jr['name'] for jr in journeys for f in jr['steps']}
+    missing = set()
+    for f in list(screens):
+        if f not in jr_of: continue
+        sc = screens[f]
+        for n in descendants(f):
+            nm = n.get('name') or ''
+            am = re.match(r'^Auto: (.+?) @(\d+)$', nm)
+            if am:
+                to = by_name.get((jr_of[f], am.group(1))) or by_name.get(am.group(1))
+                if to: sc['auto'] = {'to': to, 'ms': int(am.group(2)), 'fx': 'dissolve'}
+                else: missing.add(am.group(1))
+                continue
+            if not nm.startswith('Link: '): continue
+            target = nm[6:].strip()
+            if target == '<back>':
+                bw, bh = dims(n)
+                if bw and bh: add_hot(sc, n, 'back', 'Close')
+                continue
+            if ' > ' in target:
+                jn, sn = [x.strip() for x in target.split(' > ', 1)]; to = by_pair.get((jn, sn))
+            else:
+                to = by_name.get((jr_of[f], target)) or by_name.get(target)
+            if not to: missing.add(target); continue
+            bw, bh = dims(n)
+            if not (bw and bh): continue
+            label = target.split(' > ')[-1]
+            if not any(h['to'] == to and abs(h['x'] - round(pos(n['id'])[0] / sc['w'], 4)) < 0.01 and abs(h['y'] - round(pos(n['id'])[1] / sc['h'], 4)) < 0.01 for h in sc['hot']):
+                add_hot(sc, n, to, label)
+    if missing: print('WARN missing link targets:', sorted(missing))
+
     first = screens[used[0]]
     all_flows = []
     for fl in flows:
