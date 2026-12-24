@@ -11,7 +11,6 @@ import { resolveSeo } from './data/seo';
 import SmoothScroll from './components/SmoothScroll';
 import Navigation from './components/Navigation';
 import Hero from './components/Hero';
-import BrandStrip from './components/BrandStrip';
 import WorkSection from './components/WorkSection';
 import ExperienceSection from './components/ExperienceSection';
 import AboutSection from './components/AboutSection';
@@ -97,7 +96,6 @@ function PortfolioApp() {
         <Navigation />
         <main style={{ position: 'relative', zIndex: 1 }}>
           <Hero />
-          <BrandStrip />
           {sections.filter(x => x.visible).map(({ id }) => {
             const Section = SECTIONS[id];
             return <Section key={id} />;

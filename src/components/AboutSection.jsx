@@ -1,6 +1,6 @@
 import { motion, useInView, useScroll, useTransform } from 'framer-motion';
 import { useRef } from 'react';
-import { GraduationCap, Wrench, Award, Sparkles, Layers, ChevronDown } from 'lucide-react';
+import { GraduationCap, Wrench, Award, Layers, ChevronDown } from 'lucide-react';
 import { useBreakpoint } from '../hooks/useBreakpoint';
 import Rich from './Rich';
 import './Skills.css';
@@ -88,7 +88,7 @@ export default function AboutSection() {
         </div>
 
         {/* Stats */}
-        <motion.div variants={fadeUp} style={{
+        {stats.length > 0 && <motion.div variants={fadeUp} style={{
           display: 'grid',
           gridTemplateColumns: isMobile ? 'repeat(2, 1fr)' : 'repeat(4, 1fr)',
           borderTop: '1px solid var(--border)', borderBottom: '1px solid var(--border)',
@@ -106,7 +106,7 @@ export default function AboutSection() {
               <div style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 500, color: 'var(--text-muted)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>{label}</div>
             </div>
           ))}
-        </motion.div>
+        </motion.div>}
 
         {/* Skills */}
         {skillGroups.length > 0 && (
@@ -140,17 +140,7 @@ export default function AboutSection() {
         {/* AI workflow */}
         {aiTools.length > 0 && (
         <motion.div variants={fadeUp}>
-          <p style={{ display: 'flex', alignItems: 'center', gap: '8px', fontFamily: 'var(--font-display)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.2em', color: 'var(--accent)', textTransform: 'uppercase', marginBottom: '28px' }}><Sparkles size={14} /> {t.aiTitle}</p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginBottom: '16px' }}>
-            {aiTools.map(({ name, icon }) => (
-              <motion.div key={name} className="tool-chip" whileHover={{ y: -4, borderColor: 'var(--accent)' }}
-                style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '12px 22px', borderRadius: '10px', border: '1px solid var(--border)', background: 'var(--bg-card)', cursor: 'default', transition: 'border-color 0.3s ease' }}>
-                <SoftwareIcon name={name} fallback={icon} />
-                <span style={{ fontFamily: 'var(--font-display)', fontSize: '13px', fontWeight: 700, color: 'var(--text-light)', letterSpacing: '-0.01em' }}>{name}</span>
-              </motion.div>
-            ))}
-          </div>
-          <p style={{ fontFamily: 'var(--font-body)', fontSize: '14px', lineHeight: 1.7, color: 'var(--text-muted)', maxWidth: '60ch', marginBottom: '48px' }}>{t.aiNote}</p>
+          <p style={{ fontFamily: 'var(--font-body)', fontSize: '14px', lineHeight: 1.7, color: 'var(--text-muted)', maxWidth: '60ch', marginBottom: '48px' }}>{t.aiNote} <span style={{ color: 'var(--text-light)' }}>{aiTools.slice(0, 3).map(x => x.name).join(', ')}.</span></p>
         </motion.div>
         )}
 

@@ -35,7 +35,7 @@
 .work-row { border-top: 1px solid var(--border); }
 .work-row button { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 18px; width: 100%; min-height: 84px; padding: 14px 0; border: 0; background: none; color: inherit; text-align: start; cursor: pointer; }
 .work-num { font: 500 12px var(--font-body); color: var(--text-muted); }
-.work-name { font: 300 clamp(22px, 2.8vw, 44px)/1.15 var(--font-display); letter-spacing: -0.02em; color: var(--text-light); opacity: 0.42; transition: opacity 0.25s, transform 0.35s var(--ease-expo); }
+.work-name { font: 300 clamp(22px, 2.8vw, 44px)/1.15 var(--font-display); letter-spacing: -0.02em; color: var(--text-light); opacity: 0.7; transition: opacity 0.25s, transform 0.35s var(--ease-expo); }
 :root[lang="ar"] .work-name { letter-spacing: 0; line-height: 1.5; }
 .work-row small { font: 400 12px var(--font-body); color: var(--text-muted); text-align: end; max-width: 170px; }
 .work-row.active .work-name { opacity: 1; font-weight: 800; transform: translateX(10px); }
@@ -151,3 +151,6 @@
 .work-kind { font: 700 10px var(--font-display); letter-spacing: .08em; text-transform: uppercase; font-style: normal; padding: 3px 8px; border-radius: 999px; margin-inline-start: 10px; white-space: nowrap; }
 .work-kind-concept { color: #e6b450; background: rgba(230,180,80,.12); border: 1px solid rgba(230,180,80,.35); }
 .work-kind-personal { color: #8fb7ff; background: rgba(143,183,255,.12); border: 1px solid rgba(143,183,255,.35); }
+
+/* Wide dashboard covers keep their full frame instead of being cropped to 4:3 */
+.work-stage img[src*="f0cefe526a3d5aaa08ad"], .work-grid img[src*="f0cefe526a3d5aaa08ad"], .work-thumb[src*="f0cefe526a3d5aaa08ad"] { object-fit: contain; background: var(--bg-card); }

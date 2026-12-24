@@ -199,7 +199,6 @@ export default function ContactSection() {
                   {[
                     { key: 'name',    label: t.formName,    type: 'text',  placeholder: t.formNameHint },
                     { key: 'email',   label: t.emailLabel, type: 'email', placeholder: 'your@email.com' },
-                    { key: 'project', label: t.formProject, type: 'text', placeholder: t.formProjectHint },
                   ].map(({ key, label, type, placeholder }) => (
                     <div key={key} style={{ marginBottom: '8px' }}>
                       <label style={{ fontFamily: 'var(--font-display)', fontSize: '10px', fontWeight: 700, letterSpacing: '0.18em', color: 'var(--accent)', textTransform: 'uppercase', display: 'block', marginBottom: '4px' }}>{label}</label>

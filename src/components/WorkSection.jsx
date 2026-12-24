@@ -282,7 +282,7 @@ export default function WorkSection() {
         <div>
           <p className="section-label">{t.workLabel}</p>
           <h2>
-            <Rich text={t.workHeading} mark={{ WebkitTextStroke: '1.5px var(--text-light)', color: 'transparent' }} />
+            <Rich text={t.workHeading} mark={{ color: 'var(--accent)' }} />
           </h2>
         </div>
         <p className="work-intro">{t.workIntro}</p>

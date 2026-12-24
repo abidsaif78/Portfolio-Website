@@ -30,7 +30,7 @@
       "ctaPrimary": "View My Work",
       "ctaSecondary": "Behance Portfolio →",
       "behanceUrl": "https://www.behance.net/asaif",
-      "location": "Doha, Qatar · Available Worldwide",
+      "location": "Based in Doha, Qatar · Relocating to Switzerland, Australia or New Zealand",
       "yearsExp": "8+"
     },
     "projects": [
@@ -1998,10 +1998,8 @@
         "company": "Ministry of Interior (MOI)",
         "sub": "Government · Qatar",
         "period": "2024 – Present",
-        "desc": "Design role at a government ministry in Qatar. Details are confidential.",
-        "highlights": [
-          "Design work for internal and public communications"
-        ],
+        "desc": "Design role at a government ministry in Qatar (details confidential).",
+        "highlights": [],
         "tools": [
           "Figma",
           "Photoshop",
@@ -2021,13 +2019,8 @@
         "period": "2023 – 2024",
         "accent": "#c9a96e",
         "current": false,
-        "desc": "Leading UI/UX improvements and brand strategy for Kulud Pharmacy, one of Qatar’s largest pharmacy chains with 100+ branches.",
-        "highlights": [
-          "Redesigned the Kulud app UI/UX from research to delivery",
-          "Refreshed the brand strategy across print and digital touchpoints",
-          "Designed web and app banners for 100+ branches",
-          "Grew online app orders by 60% in the first six months after launch, through a research-led redesign"
-        ],
+        "desc": "Led UI/UX and brand for Kulud Pharmacy; grew online app orders 60% in six months after launch.",
+        "highlights": [],
         "tools": [
           "Figma",
           "Photoshop 2024",
@@ -2044,13 +2037,8 @@
         "period": "2022 – 2023",
         "accent": "#6e9e8f",
         "current": false,
-        "desc": "Led UI/UX design for several software products at once, from a revenue cycle management system to an AI chat app, with cross-functional teams across time zones.",
-        "highlights": [
-          "Atlantis RCM: web-based revenue cycle management system",
-          "Tri Link Wireless internet services platform",
-          "RAI AI Relation chat app for iOS and Android",
-          "Marcha booking app for iOS and Android"
-        ],
+        "desc": "Led UI/UX for several software products, including the Atlantis RCM billing platform.",
+        "highlights": [],
         "tools": [
           "Figma",
           "Adobe XD",
@@ -2066,13 +2054,8 @@
         "period": "2021 – 2022",
         "accent": "#d4826a",
         "current": false,
-        "desc": "Led creative direction for a real estate developer, producing outdoor campaigns, digital marketing materials and websites that supported sales.",
-        "highlights": [
-          "Led outdoor and digital campaign design end to end",
-          "Designed websites and complete marketing material suites",
-          "Worked directly with sales teams on creative briefs",
-          "Managed and mentored junior designers"
-        ],
+        "desc": "Led creative direction for a real estate developer.",
+        "highlights": [],
         "tools": [
           "Illustrator",
           "Photoshop",
@@ -2088,13 +2071,8 @@
         "period": "2019 – 2021",
         "accent": "#c9a96e",
         "current": false,
-        "desc": "Led large-scale design campaigns for Capital Smart City, one of Pakistan’s most high-profile real estate projects.",
-        "highlights": [
-          "Led creative campaigns for Capital Smart City in Islamabad and Lahore",
-          "Designed marketing and branding materials for events",
-          "Coordinated the design workflow with key stakeholders",
-          "Managed team output and quality standards"
-        ],
+        "desc": "Led design campaigns for Capital Smart City, Pakistan.",
+        "highlights": [],
         "tools": [
           "Illustrator",
           "Photoshop",
@@ -2109,13 +2087,8 @@
         "period": "2018 – 2019",
         "accent": "#6e9e8f",
         "current": false,
-        "desc": "Started my career designing mobile and web apps, including Bfare, a ride-sharing app built to compete with Careem, Uber and DiDi in Australia.",
-        "highlights": [
-          "Designed the Bfare ride-sharing app for the Australian market",
-          "Planned features to match leading ride-sharing services",
-          "Created clear driver and rider journeys",
-          "Led the UI/UX team workflow"
-        ],
+        "desc": "Designed mobile and web apps, including the Bfare ride-sharing concept (concept).",
+        "highlights": [],
         "tools": [
           "Adobe XD",
           "Photoshop",
@@ -2126,65 +2099,38 @@
     "services": [
       {
         "number": "01",
-        "title": "UI/UX Design",
-        "accent": "#c9a96e",
-        "desc": "User-centred interface design for mobile apps and websites, from wireframes and user flows to interactive prototypes and design systems.",
-        "tags": [
-          "Wireframing",
-          "Prototyping",
-          "User Research",
-          "Design Systems",
-          "Figma"
-        ]
-      },
-      {
-        "number": "02",
-        "title": "Product Design",
+        "title": "Product Design (UX/UI)",
         "accent": "#6e9e8f",
-        "desc": "End-to-end digital product design: defining the problem, mapping user journeys, testing ideas and delivering interfaces that scale.",
+        "desc": "End-to-end product design: research, user journeys, prototypes, design systems and interfaces that scale.",
         "tags": [
-          "Product Strategy",
-          "UX Research",
-          "Interaction Design",
+          "User Research",
+          "Prototyping",
+          "Design Systems",
+          "Figma",
           "User Testing"
         ]
       },
       {
-        "number": "03",
-        "title": "Branding & Visual Identity",
+        "number": "02",
+        "title": "Brand Systems",
         "accent": "#d4826a",
-        "desc": "Cohesive brand identity design: logos, typography, colour systems and brand guidelines that keep your business consistent everywhere.",
+        "desc": "Brand identity and guidelines: logo, colour, typography and the rules that keep a brand consistent across products and campaigns.",
         "tags": [
-          "Logo Design",
-          "Brand Guidelines",
-          "Visual Identity",
-          "Print",
-          "Illustration"
+          "Brand Identity",
+          "Guidelines",
+          "Typography",
+          "Visual Identity"
         ]
       },
       {
-        "number": "04",
-        "title": "Creative Direction",
-        "accent": "#c9a96e",
-        "desc": "Creative leadership for campaigns, shoots and editorial work, guiding each concept from the first idea to the final output.",
-        "tags": [
-          "Campaign Design",
-          "Art Direction",
-          "Stakeholder Management",
-          "Team Leadership"
-        ]
-      },
-      {
-        "number": "05",
-        "title": "Social Media & Marketing Design",
+        "number": "03",
+        "title": "Motion & Video",
         "accent": "#6e9e8f",
-        "desc": "Social media design and digital marketing visuals, including posts, animated banners, web ads and campaign assets.",
+        "desc": "Motion graphics and video for products and brands, from launch teasers to social and campaign cuts.",
         "tags": [
-          "Social Media",
-          "Digital Marketing",
-          "Motion Graphics",
           "After Effects",
-          "Firefly"
+          "Premiere Pro",
+          "Motion Graphics"
         ]
       }
     ],
@@ -2197,7 +2143,7 @@
       "youtube": "https://youtube.com/@channel/UCAABDtm19JTD-wW1QIvYMsA",
       "location": "Doha, Qatar",
       "availability": "Available worldwide",
-      "heading": "Let’s talk about your next role or project",
+      "heading": "Open to senior product design roles",
       "subtext": "Open to senior product and brand design roles, and to selected projects. Email, LinkedIn or WhatsApp all work.",
       "formMode": "mailto",
       "formKey": "",
@@ -2256,7 +2202,7 @@
         "AI-Assisted Design",
         "Vibe Coding"
       ],
-      "stats": "8+ | Years of Experience\n5 | Companies Led\n100+ | Projects Delivered\n4 | Certifications",
+      "stats": "",
       "softwareTitle": "Tools & Software",
       "software": "🎨 | Figma\n🖌️ | Adobe XD\n🖼️ | Photoshop\n✏️ | Illustrator\n📰 | InDesign\n🎬 | After Effects\n🎞️ | Premiere Pro\n🔥 | Firefly\n📊 | PowerPoint",
       "certsTitle": "Certifications",
@@ -2267,7 +2213,7 @@
       "reviewsHeading": "Trust built\nthrough *results.*",
       "reviewsSummary": "Based on 58 Google reviews",
       "contactLabel": "— Get In Touch",
-      "contactHeading": "Let’s talk about\n*your next*\nrole or project.",
+      "contactHeading": "Open to senior\n*product design*\nroles.",
       "emailLabel": "Email",
       "phoneLabel": "Phone",
       "portfolioLabel": "Portfolio",
@@ -2319,7 +2265,7 @@
       "ctaPrimary": "استعرض أعمالي",
       "ctaSecondary": "← أعمالي على بيهانس",
       "behanceUrl": "https://www.behance.net/asaif",
-      "location": "الدوحة، قطر · متاح للعمل عالمياً",
+      "location": "مقيم في الدوحة، قطر · أستعد للانتقال إلى سويسرا أو أستراليا أو نيوزيلندا",
       "yearsExp": "8+"
     },
     "projects": [
@@ -4288,9 +4234,7 @@
         "sub": "جهة حكومية · قطر",
         "period": "2024 – الحاضر",
         "desc": "وظيفة تصميم في وزارة حكومية في قطر. التفاصيل سرية.",
-        "highlights": [
-          "أعمال تصميم للتواصل الداخلي والعام"
-        ],
+        "highlights": [],
         "tools": [
           "Figma",
           "Photoshop",
@@ -4310,13 +4254,8 @@
         "period": "2023 – 2024",
         "accent": "#c9a96e",
         "current": false,
-        "desc": "قيادة تحسينات UI/UX واستراتيجية العلامة لصيدليات كلود، إحدى أكبر سلاسل الصيدليات في قطر بأكثر من 100 فرع.",
-        "highlights": [
-          "إعادة تصميم واجهة وتجربة تطبيق كلود من البحث حتى التسليم",
-          "تجديد استراتيجية العلامة في المواد المطبوعة والرقمية",
-          "تصميم بانرات الويب والتطبيق لأكثر من 100 فرع",
-          "رفعت الطلبات الإلكترونية عبر التطبيق بنسبة 60% في الأشهر الستة الأولى بعد الإطلاق عبر إعادة تصميم قائمة على البحث"
-        ],
+        "desc": "قدت UI/UX والهوية لصيدلية خلود؛ نمت طلبات التطبيق الإلكترونية 60% في ستة أشهر بعد الإطلاق.",
+        "highlights": [],
         "tools": [
           "Figma",
           "Photoshop 2024",
@@ -4334,12 +4273,7 @@
         "accent": "#6e9e8f",
         "current": false,
         "desc": "قيادة تصميم UI/UX لعدة منتجات برمجية في وقت واحد، من نظام لإدارة دورة الإيرادات إلى تطبيق محادثة بالذكاء الاصطناعي، مع فرق متعددة التخصصات في مناطق زمنية مختلفة.",
-        "highlights": [
-          "Atlantis RCM: نظام ويب لإدارة دورة الإيرادات",
-          "منصة Tri Link لخدمات الإنترنت اللاسلكي",
-          "تطبيق المحادثة RAI AI Relation لنظامي iOS وAndroid",
-          "تطبيق الحجز Marcha لنظامي iOS وAndroid"
-        ],
+        "highlights": [],
         "tools": [
           "Figma",
           "Adobe XD",
@@ -4356,12 +4290,7 @@
         "accent": "#d4826a",
         "current": false,
         "desc": "قيادة التوجيه الإبداعي لمطور عقاري، وإنتاج حملات خارجية ومواد تسويق رقمي ومواقع إلكترونية تدعم المبيعات.",
-        "highlights": [
-          "قيادة تصميم الحملات الخارجية والرقمية من البداية إلى النهاية",
-          "تصميم المواقع ومجموعات المواد التسويقية الكاملة",
-          "العمل المباشر مع فرق المبيعات على المتطلبات الإبداعية",
-          "إدارة المصممين المبتدئين وتوجيههم"
-        ],
+        "highlights": [],
         "tools": [
           "Illustrator",
           "Photoshop",
@@ -4378,12 +4307,7 @@
         "accent": "#c9a96e",
         "current": false,
         "desc": "قيادة حملات تصميم واسعة لمشروع Capital Smart City، أحد أبرز المشاريع العقارية في باكستان.",
-        "highlights": [
-          "قيادة الحملات الإبداعية للمشروع في إسلام آباد ولاهور",
-          "تصميم المواد التسويقية ومواد الهوية للفعاليات",
-          "تنسيق سير عمل التصميم مع أصحاب المصلحة",
-          "إدارة إنتاج الفريق ومعايير الجودة"
-        ],
+        "highlights": [],
         "tools": [
           "Illustrator",
           "Photoshop",
@@ -4398,13 +4322,8 @@
         "period": "2018 – 2019",
         "accent": "#6e9e8f",
         "current": false,
-        "desc": "بدأت مسيرتي بتصميم تطبيقات الجوال والويب، ومنها Bfare لمشاركة الرحلات، المصمم لمنافسة كريم وأوبر وديدي في أستراليا.",
-        "highlights": [
-          "تصميم تطبيق Bfare لمشاركة الرحلات للسوق الأسترالي",
-          "تخطيط ميزات تضاهي خدمات مشاركة الرحلات الرائدة",
-          "تصميم رحلات واضحة للسائق والراكب",
-          "قيادة سير عمل فريق UI/UX"
-        ],
+        "desc": "صممت تطبيقات جوال وويب، منها مفهوم تطبيق بي فير لمشاركة الرحلات (مفهوم).",
+        "highlights": [],
         "tools": [
           "Adobe XD",
           "Photoshop",
@@ -4415,65 +4334,37 @@
     "services": [
       {
         "number": "01",
-        "title": "تصميم واجهات وتجربة المستخدم UI/UX",
-        "accent": "#c9a96e",
-        "desc": "تصميم واجهات تتمحور حول المستخدم لتطبيقات الجوال والمواقع، من الإطارات السلكية ورحلات المستخدم إلى النماذج التفاعلية وأنظمة التصميم.",
-        "tags": [
-          "إطارات سلكية",
-          "نماذج أولية",
-          "بحث UX",
-          "أنظمة تصميم",
-          "Figma"
-        ]
-      },
-      {
-        "number": "02",
-        "title": "تصميم المنتجات الرقمية",
+        "title": "تصميم المنتجات (UX/UI)",
         "accent": "#6e9e8f",
-        "desc": "تصميم متكامل للمنتج الرقمي: تحديد المشكلة، ورسم رحلات المستخدم، واختبار الأفكار، وتسليم واجهات قابلة للتوسع.",
+        "desc": "تصميم منتجات متكامل: بحث ورحلات مستخدم ونماذج أولية وأنظمة تصميم وواجهات قابلة للتوسع.",
         "tags": [
-          "استراتيجية المنتج",
-          "بحث UX",
-          "تصميم التفاعل",
+          "بحث المستخدم",
+          "النماذج الأولية",
+          "أنظمة التصميم",
+          "Figma",
           "اختبار المستخدم"
         ]
       },
       {
-        "number": "03",
-        "title": "تصميم الهوية البصرية والعلامة التجارية",
+        "number": "02",
+        "title": "أنظمة الهوية",
         "accent": "#d4826a",
-        "desc": "هويات متماسكة تشمل الشعارات والخطوط وأنظمة الألوان ودليل العلامة، لتظهر علامتك باتساق في كل مكان.",
+        "desc": "هوية بصرية ودلائل استخدام: الشعار والألوان والخطوط والقواعد التي تحافظ على اتساق العلامة عبر المنتجات والحملات.",
         "tags": [
-          "تصميم الشعار",
-          "إرشادات العلامة",
-          "هوية بصرية",
-          "طباعة",
-          "رسوم توضيحية"
+          "الهوية البصرية",
+          "دلائل الهوية",
+          "الخطوط"
         ]
       },
       {
-        "number": "04",
-        "title": "الإدارة الإبداعية",
-        "accent": "#c9a96e",
-        "desc": "قيادة إبداعية للحملات وجلسات التصوير والأعمال التحريرية، من الفكرة الأولى حتى المخرج النهائي.",
-        "tags": [
-          "تصميم الحملات",
-          "توجيه فني",
-          "إدارة أصحاب المصلحة",
-          "قيادة الفريق"
-        ]
-      },
-      {
-        "number": "05",
-        "title": "تصميم وسائل التواصل والتسويق الرقمي",
+        "number": "03",
+        "title": "الموشن والفيديو",
         "accent": "#6e9e8f",
-        "desc": "تصميم محتوى التسويق الرقمي، من منشورات التواصل والبانرات المتحركة إلى إعلانات الويب ومواد الحملات.",
+        "desc": "رسوم متحركة وفيديو للمنتجات والعلامات، من إعلانات الإطلاق إلى مقاطع الحملات والتواصل الاجتماعي.",
         "tags": [
-          "وسائل التواصل",
-          "التسويق الرقمي",
-          "موشن جرافيك",
           "After Effects",
-          "Firefly"
+          "Premiere Pro",
+          "موشن غرافيك"
         ]
       }
     ],
@@ -4486,7 +4377,7 @@
       "youtube": "https://youtube.com/@channel/UCAABDtm19JTD-wW1QIvYMsA",
       "location": "الدوحة، قطر",
       "availability": "متاح للعمل عالمياً",
-      "heading": "لنتحدث عن دورك أو مشروعك القادم",
+      "heading": "منفتح على وظائف تصميم المنتجات العليا",
       "subtext": "منفتح على وظائف تصميم المنتجات والهوية العليا وعلى مشاريع مختارة. البريد الإلكتروني أو لينكدإن أو واتساب كلها مناسبة.",
       "formMode": "mailto",
       "formKey": "",
@@ -4545,7 +4436,7 @@
         "التصميم بمساعدة الذكاء الاصطناعي",
         "البرمجة بالحدس (Vibe Coding)"
       ],
-      "stats": "8+ | سنوات الخبرة\n5 | شركات قادها\n100+ | مشروع مُنجز\n4 | شهادات مهنية",
+      "stats": "",
       "softwareTitle": "الأدوات والبرامج",
       "software": "🎨 | Figma\n🖌️ | Adobe XD\n🖼️ | Photoshop\n✏️ | Illustrator\n📰 | InDesign\n🎬 | After Effects\n🎞️ | Premiere Pro\n🔥 | Firefly\n📊 | PowerPoint",
       "certsTitle": "الشهادات المهنية",
@@ -4556,7 +4447,7 @@
       "reviewsHeading": "ثقة تُبنى\nبـ*النتائج.*",
       "reviewsSummary": "مبني على 58 تقييمات Google",
       "contactLabel": "— تواصل معي",
-      "contactHeading": "لنتحدث عن\n*دورك أو مشروعك*\nالقادم.",
+      "contactHeading": "منفتح على\n*وظائف تصميم*\nالمنتجات العليا.",
       "emailLabel": "بريد إلكتروني",
       "phoneLabel": "هاتف",
       "portfolioLabel": "معرض الأعمال",

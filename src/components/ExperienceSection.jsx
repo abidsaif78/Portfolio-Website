@@ -93,7 +93,7 @@ function TimelineCard({ job, index, jobsCount }) {
         >
           <div style={{ paddingTop: '24px', paddingBottom: isMobile ? '24px' : '32px', paddingLeft: isMobile ? '20px' : '32px', paddingRight: isMobile ? '20px' : '32px', borderTop: '1px solid var(--border)' }}>
             <p style={{ fontFamily: 'var(--font-body)', fontSize: '15px', lineHeight: 1.8, color: 'var(--text-muted)', marginBottom: '24px' }}>{job.desc}</p>
-            <div style={{ marginBottom: '24px' }}>
+            {job.highlights?.length > 0 && <div style={{ marginBottom: '24px' }}>
               <p style={{ fontFamily: 'var(--font-display)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.15em', color: accentText(job.accent), textTransform: 'uppercase', marginBottom: '14px' }}>{labels.highlightsTitle}</p>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 {job.highlights.map((h, i) => (
@@ -103,7 +103,7 @@ function TimelineCard({ job, index, jobsCount }) {
                   </div>
                 ))}
               </div>
-            </div>
+            </div>}
             <div>
               <p style={{ fontFamily: 'var(--font-display)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.15em', color: accentText(job.accent), textTransform: 'uppercase', marginBottom: '12px' }}>{labels.toolsTitle}</p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
