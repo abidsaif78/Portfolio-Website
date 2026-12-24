@@ -45,6 +45,14 @@ export default function Navigation() {
     return () => { document.removeEventListener('pointerdown', away); document.removeEventListener('keydown', esc); };
   }, [moreOpen]);
 
+  // Once the menu has finished opening, let the Work drop-down escape the clipped strip and re-seat the gold highlight.
+  const [settled, setSettled] = useState(false);
+  useEffect(() => {
+    if (!moreOpen) return undefined;
+    const id = setTimeout(() => { setSettled(true); window.dispatchEvent(new Event('resize')); }, 560);
+    return () => { clearTimeout(id); setSettled(false); };
+  }, [moreOpen]);
+
   useEffect(() => {
     const unsub = scrollY.on('change', (v) => {
       setScrolled(v > 60);
@@ -131,9 +139,9 @@ export default function Navigation() {
         {/* Desktop: Right nav */}
         {!isSmall && (
           <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-            <NavPill links={links} active={active} linkedin={content.contact.linkedin} />
-            <div className={`nav-more${moreOpen ? ' open' : ''}`} ref={moreRef}>
+            <div className={`nav-more${moreOpen ? ' open' : ''}${settled ? ' settled' : ''}`} ref={moreRef}>
             <div className="nav-more-items" inert={!moreOpen}><div className="nav-more-inner">
+            <NavPill links={links} active={active} linkedin={content.contact.linkedin} />
             <div className="nav-tools">
               <button type="button" className="nav-kbd" onClick={() => { askSearch(); setMoreOpen(false); }} aria-label="Search (Ctrl K)" title="Search (Ctrl K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg></button>
               <Magnetic scale={1.15}>
