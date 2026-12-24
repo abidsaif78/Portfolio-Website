@@ -19,7 +19,7 @@
         "src": "asset:hero.jpg",
         "lightSrc": "asset:uploads/e5408a4689ae8e17e57d.webp"
       },
-      "bio": "Senior product and brand designer with 8+ years leading app and brand work for teams in Qatar, the USA and the Gulf. Relocating to Switzerland, Australia and New Zealand.",
+      "bio": "Senior product and brand designer with 8+ years leading app and brand work for teams in Qatar, the USA and the Gulf. Relocating to Switzerland, Australia or New Zealand.",
       "roles": [
         "Product Designer",
         "UI/UX Designer",
@@ -2019,7 +2019,7 @@
           "Redesigned the Kulud app UI/UX from research to delivery",
           "Refreshed the brand strategy across print and digital touchpoints",
           "Designed web and app banners for 100+ branches",
-          "Achieved 60% growth in online presence through design strategy"
+          "Grew online app orders by 60% in the first six months after launch, through a research-led redesign"
         ],
         "tools": [
           "Figma",
@@ -2190,7 +2190,7 @@
       "youtube": "https://youtube.com/@channel/UCAABDtm19JTD-wW1QIvYMsA",
       "location": "Doha, Qatar",
       "availability": "Available worldwide",
-      "heading": "Have a project in mind?",
+      "heading": "Let’s talk about your next role or project",
       "subtext": "Open to senior product and brand design roles, and to selected projects. Email, LinkedIn or WhatsApp all work.",
       "formMode": "mailto",
       "formKey": "",
@@ -2260,15 +2260,15 @@
       "reviewsHeading": "Trust built\nthrough *results.*",
       "reviewsSummary": "Based on 58 Google reviews",
       "contactLabel": "— Get In Touch",
-      "contactHeading": "Have a\n*project*\nin mind?",
+      "contactHeading": "Let’s talk about\n*your next*\nrole or project.",
       "emailLabel": "Email",
       "phoneLabel": "Phone",
       "portfolioLabel": "Portfolio",
       "locationLabel": "Based in",
       "formName": "Your Name",
       "formNameHint": "Full name",
-      "formProject": "Project Type",
-      "formProjectHint": "e.g. UI/UX design, branding, social media campaign…",
+      "formProject": "Role or project type",
+      "formProjectHint": "e.g. Senior Product Designer role, brand identity, app design…",
       "formMessage": "Message",
       "formMessageHint": "Tell me about your project, timeline and budget…",
       "formSend": "Send Message →",
@@ -2301,7 +2301,7 @@
         "src": "asset:hero.jpg",
         "lightSrc": "asset:uploads/e5408a4689ae8e17e57d.webp"
       },
-      "bio": "مصمم منتجات وهويات أول بخبرة تتجاوز 8 سنوات في قيادة تصميم التطبيقات والهويات لفرق في قطر والولايات المتحدة والخليج. أستعد للانتقال إلى سويسرا وأستراليا ونيوزيلندا.",
+      "bio": "مصمم منتجات وهويات أول بخبرة تتجاوز 8 سنوات في قيادة تصميم التطبيقات والهويات لفرق في قطر والولايات المتحدة والخليج. أستعد للانتقال إلى سويسرا أو أستراليا أو نيوزيلندا.",
       "roles": [
         "مصمم منتجات",
         "مصمم UI/UX",
@@ -4301,7 +4301,7 @@
           "إعادة تصميم واجهة وتجربة تطبيق كلود من البحث حتى التسليم",
           "تجديد استراتيجية العلامة في المواد المطبوعة والرقمية",
           "تصميم بانرات الويب والتطبيق لأكثر من 100 فرع",
-          "تحقيق نمو 60٪ في الحضور الرقمي من خلال استراتيجية التصميم"
+          "رفعت الطلبات الإلكترونية عبر التطبيق بنسبة 60% في الأشهر الستة الأولى بعد الإطلاق عبر إعادة تصميم قائمة على البحث"
         ],
         "tools": [
           "Figma",
@@ -4472,7 +4472,7 @@
       "youtube": "https://youtube.com/@channel/UCAABDtm19JTD-wW1QIvYMsA",
       "location": "الدوحة، قطر",
       "availability": "متاح للعمل عالمياً",
-      "heading": "هل لديك مشروع؟",
+      "heading": "لنتحدث عن دورك أو مشروعك القادم",
       "subtext": "منفتح على وظائف تصميم المنتجات والهوية العليا وعلى مشاريع مختارة. البريد الإلكتروني أو لينكدإن أو واتساب كلها مناسبة.",
       "formMode": "mailto",
       "formKey": "",
@@ -4542,7 +4542,7 @@
       "reviewsHeading": "ثقة تُبنى\nبـ*النتائج.*",
       "reviewsSummary": "مبني على 58 تقييمات Google",
       "contactLabel": "— تواصل معي",
-      "contactHeading": "هل لديك\n*مشروع*\nفي ذهنك؟",
+      "contactHeading": "لنتحدث عن\n*دورك أو مشروعك*\nالقادم.",
       "emailLabel": "بريد إلكتروني",
       "phoneLabel": "هاتف",
       "portfolioLabel": "معرض الأعمال",

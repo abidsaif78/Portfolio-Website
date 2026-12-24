@@ -368,7 +368,7 @@ export default function WorkSection() {
         </button>
       )}
 
-      {openProject && <ProjectModal key={openProject.id} project={openProject} onClose={closeProject} onStepProject={stepProject} />}
+      {openProject && <ProjectModal key={openProject.id} project={openProject} number={Math.max(1, list.findIndex(p => p.id === openProject.id) + 1)} onClose={closeProject} onStepProject={stepProject} />}
     </section>
   );
 }

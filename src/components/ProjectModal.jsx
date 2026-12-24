@@ -71,7 +71,7 @@ function StudyBody({ k, text, accent }) {
   return <p dir="auto" style={bodyStyle}>{text}</p>;
 }
 
-export default function ProjectModal({ project, onClose, onStepProject }) {
+export default function ProjectModal({ project, number, onClose, onStepProject }) {
   const [activeScreen, setActiveScreen] = useState(() => linkedScreen(project, project?.screens?.length || 1));
   const [isPlaying, setIsPlaying] = useState(false);
   const [playSpeed, setPlaySpeed] = useState(SPEEDS[1]);
@@ -270,8 +270,8 @@ export default function ProjectModal({ project, onClose, onStepProject }) {
             {/* ID + Title */}
             <div style={{
               fontFamily: 'var(--font-serif)', fontStyle: 'italic',
-              fontSize: '14px', color: 'rgba(242,237,232,0.25)', marginBottom: '12px',
-            }}>{project.id}</div>
+              fontSize: '14px', color: 'var(--text-muted)', marginBottom: '12px',
+            }}>{String(number || project.id).padStart(2, '0')}</div>
             <h2 style={{
               fontFamily: 'var(--font-display)', fontWeight: 900,
               fontSize: 'clamp(28px, 4vw, 42px)', lineHeight: 1.05, letterSpacing: '-0.04em',
@@ -303,7 +303,7 @@ export default function ProjectModal({ project, onClose, onStepProject }) {
             {/* Description */}
             <p style={{
               fontFamily: 'var(--font-body)', fontSize: '15px', lineHeight: 1.85,
-              color: 'rgba(242,237,232,0.45)', marginBottom: '32px',
+              color: 'var(--text-muted)', marginBottom: '32px',
             }}>{project.desc}</p>
 
             {study.length > 0 && (
