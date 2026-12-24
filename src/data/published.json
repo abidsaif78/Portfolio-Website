@@ -432,7 +432,14 @@
         ],
         "featured": false,
         "industry": "Resume builder",
-        "hidden": false
+        "hidden": false,
+        "role": "Sole designer",
+        "problem": "Building a good CV is slow, and people lose time on layout instead of on what they want to say.",
+        "solution": "I designed Resumee, an app that makes building a CV faster, with its own brand and guidelines.",
+        "process": "Designed the app flows end to end as a single designer.\nBuilt a tap-through prototype covering 75 screens in 7 journeys.\nTested the prototype with 5 to 10 people.",
+        "result": "Testers finished building a CV faster in the prototype. I did not record exact timings.",
+        "metrics": "75 | Prototype screens\n7 | User journeys\n5-10 | People who tested the prototype",
+        "evidence": "Testing | The prototype was tested with 5 to 10 people.\nPrototype | Tap-through, with loading, empty, error and success states."
       },
       {
         "id": "02",
@@ -2707,7 +2714,14 @@
         ],
         "featured": false,
         "industry": "منشئ السيرة الذاتية",
-        "hidden": false
+        "hidden": false,
+        "role": "مصمم وحيد",
+        "problem": "بناء سيرة ذاتية جيدة بطيء، ويضيع الناس وقتهم في التنسيق بدل التركيز على ما يريدون قوله.",
+        "solution": "صممت ريزومي، تطبيقاً يجعل بناء السيرة الذاتية أسرع، مع هوية ودليل خاصين به.",
+        "process": "صممت مسارات التطبيق كاملة بصفتي المصمم الوحيد.\nبنيت نموذجاً أولياً قابلاً للنقر يغطي 75 شاشة في 7 رحلات.\nاختبرت النموذج مع 5 إلى 10 أشخاص.",
+        "result": "أنهى المختبرون بناء السيرة الذاتية أسرع في النموذج الأولي. لم أسجل أزمنة دقيقة.",
+        "metrics": "75 | شاشة في النموذج\n7 | رحلات مستخدم\n5-10 | أشخاص اختبروا النموذج",
+        "evidence": "الاختبار | اختُبر النموذج الأولي مع 5 إلى 10 أشخاص.\nالنموذج الأولي | قابل للنقر مع حالات التحميل والفراغ والخطأ والنجاح."
       },
       {
         "id": "02",
