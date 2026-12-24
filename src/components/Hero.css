@@ -51,7 +51,9 @@
   .hero-body { padding-top: 30vh; padding-bottom: 32px; }
   .hero-copy { max-width: 100%; }
   .hero-actions { margin: 24px 0 28px; }
+  .hero-proof { display: grid; grid-template-columns: 1fr 1fr; }
   .hero-proof li { padding-inline: 14px; }
+  .hero-proof li:first-child { padding-inline-start: 0; }
   .hero-proof strong { font-size: 20px; }
 }
 

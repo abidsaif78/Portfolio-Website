@@ -112,4 +112,11 @@ nav a[href="#admin"]:hover { background: color-mix(in srgb, var(--accent) 20%, t
 .nav-more-btn .ic-close { opacity: 0; transform: rotate(-90deg) scale(.6); }
 .nav-more.open .nav-more-btn .ic-open { opacity: 0; transform: rotate(90deg) scale(.6); }
 .nav-more.open .nav-more-btn .ic-close { opacity: 1; transform: none; }
+/* On narrower desktops, tighten the opened menu so it keeps a gap from the logo. */
+@media (max-width: 1240px) {
+  .nav-more-inner { gap: 6px; }
+  .nav-pill a { padding: 9px 12px; }
+  .nav-tools { gap: 2px; padding: 3px 4px; }
+  .nav-pill-wrap { margin-inline-start: 14px; }
+}
 @media (prefers-reduced-motion: reduce) { .nav-more-items, .nav-more-inner > *, .nav-more-btn svg { transition: none; } }
