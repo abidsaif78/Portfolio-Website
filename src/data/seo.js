@@ -23,9 +23,23 @@ export function resolveSeo(state, lang = 'en') {
   const fallback = media.type !== 'video' && media.src ? media.src : 'asset:hero.jpg';
   const image = absoluteUrl(seo.image || fallback, siteUrl) || absoluteUrl('asset:hero.jpg', siteUrl);
   const sameAs = ['behance', 'linkedin', 'facebook', 'youtube'].map(k => content.contact?.[k]).filter(u => /^https:\/\//.test(u || ''));
+  const [locality, country] = String(content.contact?.location || '').split(',').map(s => s.trim());
+  const knowsAbout = [...new Set([...(content.hero.roles || []), ...(seo.keywords || [])])].filter(Boolean);
+  const person = {
+    '@type': 'Person', '@id': `${siteUrl}#person`, name: content.nav.name, jobTitle: content.nav.subtitle,
+    description, url: siteUrl, image,
+    ...(locality ? { homeLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressLocality: locality, ...(country ? { addressCountry: country } : {}) } } } : {}),
+    ...(knowsAbout.length ? { knowsAbout } : {}),
+    ...(sameAs.length ? { sameAs } : {}),
+  };
+  // A profile page about one person, so search engines can show the name, role and photo together.
   const jsonLd = {
-    '@context': 'https://schema.org', '@type': 'Person', name: content.nav.name, jobTitle: content.nav.subtitle,
-    description, url: siteUrl, image, ...(sameAs.length ? { sameAs } : {}),
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'WebSite', '@id': `${siteUrl}#site`, url: siteUrl, name: title },
+      { '@type': 'ProfilePage', url: siteUrl, name: title, description, mainEntity: { '@id': `${siteUrl}#person` }, isPartOf: { '@id': `${siteUrl}#site` } },
+      person,
+    ],
   };
   return { title, description, keywords: seo.keywords || [], image, siteUrl, robots: seo.hideFromSearch ? 'noindex, nofollow' : 'index, follow', jsonLd };
 }

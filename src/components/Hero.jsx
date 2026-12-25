@@ -90,6 +90,7 @@ export default function Hero() {
             <a className="hero-btn" href="#contact">{t.heroContact}</a>
             {lang === 'en' && <button type="button" className="hero-btn" onClick={() => window.dispatchEvent(new Event('open-jobfit'))}>Match a job description</button>}
           </div>
+          <button type="button" className="hero-skim" onClick={() => window.dispatchEvent(new Event('open-skim'))}>{lang === 'ar' ? 'عرض سريع في 30 ثانية ←' : '30-second view →'}</button>
           <ul className="hero-proof">
             {parseRows(t.heroProof, ['value', 'label']).map(({ value, label }) => (
               <li key={`${value}-${label}`}><strong>{value}</strong><span>{label}</span></li>
