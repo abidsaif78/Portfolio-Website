@@ -5,6 +5,7 @@ import JobFit from './JobFit';
 import SkimView from './SkimView';
 import CvView from './CvView';
 import Shortlist from './Shortlist';
+import { initAnalytics } from '../utils/analytics';
 
 const SECTION_IDS = ['work', 'experience', 'about', 'services', 'testimonials', 'contact'];
 const RING = 2 * Math.PI * 20;
@@ -15,6 +16,8 @@ export default function UxExtras() {
   const [progress, setProgress] = useState(0);
   const [past, setPast] = useState(false);
   const [atContact, setAtContact] = useState(false);
+
+  useEffect(() => initAnalytics(), []);
 
   useEffect(() => {
     const links = () => [...document.querySelectorAll('nav a[href^="#"]')];
