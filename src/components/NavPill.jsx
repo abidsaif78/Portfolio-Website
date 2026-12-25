@@ -9,7 +9,7 @@ const GROUP_LABEL = { uiux: 'filterUiux', social: 'filterSocial', branding: 'fil
 
 // The desktop link pill: a gold highlight slides to the hovered link and rests on the section in view.
 // Hovering or focusing "Work" opens a small menu of project categories that filters the portfolio.
-export default function NavPill({ links, active, linkedin }) {
+export default function NavPill({ links, active, cta }) {
   const { content: english } = useAdmin();
   const content = useLocale();
   const t = content.text;
@@ -75,14 +75,8 @@ export default function NavPill({ links, active, linkedin }) {
             </a>
           );
         })}
-        {linkedin && (
-          <a href={linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn" className="nav-pill-icon"
-            onMouseEnter={(e) => { hovering.current = true; moveLens(e.currentTarget); closeMega(); }}
-            onFocus={(e) => { hovering.current = true; moveLens(e.currentTarget); }} onBlur={restLens}>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ display: 'block' }}>
-              <rect x="3" y="3" width="18" height="18" rx="3.5" /><path d="M8 11v5" /><path d="M8 7.9h.01" /><path d="M12 16v-5" /><path d="M12 13.2a2.2 2.2 0 0 1 4.4 0V16" />
-            </svg>
-          </a>
+        {cta && (
+          <a href={cta.href} className="nav-pill-cta" onMouseEnter={() => { hovering.current = false; restLens(); closeMega(); }}>{cta.label}</a>
         )}
       </div>
       {mega && groups.length > 0 && (

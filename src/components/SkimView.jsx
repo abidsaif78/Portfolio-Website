@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocale } from '../hooks/useLocale';
 import { useLanguage } from '../hooks/useLanguage';
-import { KIND_LABEL, parseRows, projectKind, visibleProjects } from '../data/siteModel';
+import { KIND_LABEL, parseRows, projectKind } from '../data/siteModel';
+import { bestProjects, headline } from '../utils/proof';
 import { shortName } from '../utils/semantic';
 import './JobFit.css';
 import './SkimView.css';
@@ -9,26 +10,9 @@ import './SkimView.css';
 export const OPEN_SKIM = 'open-skim';
 const TOP = 3;
 const COPY = {
-  en: { title: 'Abid Saif in 30 seconds', proof: 'Strongest proof', tools: 'Tools', open: 'Open case study', match: 'Match a job description', email: 'Email', cv: 'Resume (PDF)', close: 'Close' },
-  ar: { title: 'عابد سيف في 30 ثانية', proof: 'أقوى الأعمال', tools: 'الأدوات', open: 'افتح دراسة الحالة', match: 'طابق وصفًا وظيفيًا', email: 'البريد', cv: 'السيرة الذاتية (PDF)', close: 'إغلاق' },
+  en: { title: 'Abid Saif in 30 seconds', proof: 'Strongest proof', tools: 'Tools', open: 'Open case study', match: 'Match a job description', email: 'Email', cv: 'Resume (PDF)', printCv: 'Printable CV', close: 'Close' },
+  ar: { title: 'عابد سيف في 30 ثانية', proof: 'أقوى الأعمال', tools: 'الأدوات', open: 'افتح دراسة الحالة', match: 'طابق وصفًا وظيفيًا', email: 'البريد', cv: 'السيرة الذاتية (PDF)', printCv: 'سيرة قابلة للطباعة', close: 'إغلاق' },
 };
-const clip = (s, n) => (s.length > n ? `${s.slice(0, n).trim()}…` : s);
-const firstSentence = (s) => String(s || '').split(/(?<=[.!?])\s/)[0];
-
-// Strong evidence first: a percentage result, then any written result, then any metric. Concepts are left out.
-function evidenceScore(p) {
-  const rows = parseRows(p.metrics, ['value', 'label']);
-  if (rows.some((r) => /%/.test(r.value))) return 3;
-  if (p.result) return 2;
-  return rows.length ? 1 : 0;
-}
-function headline(p) {
-  const rows = parseRows(p.metrics, ['value', 'label']);
-  const stat = rows.find((r) => /%/.test(r.value));
-  if (stat) return { stat: stat.value, text: stat.label };
-  return { stat: '', text: clip(firstSentence(p.result) || firstSentence(p.desc), 130) };
-}
-
 // A single screen for a recruiter who is skimming: who, how senior, the best proof, and how to reach me.
 export default function SkimView() {
   const content = useLocale();
@@ -52,10 +36,7 @@ export default function SkimView() {
     return () => window.removeEventListener('keydown', onKey);
   }, [open, close]);
 
-  const best = useMemo(() => visibleProjects([...(content.projects || [])])
-    .filter((p) => projectKind(p) !== 'concept')
-    .map((p) => ({ p, score: evidenceScore(p) + (p.featured ? 0.5 : 0) }))
-    .sort((a, b) => b.score - a.score).slice(0, TOP).map((x) => x.p), [content.projects]);
+  const best = useMemo(() => bestProjects(content.projects, TOP), [content.projects]);
 
   if (!open) return null;
   const t = content.text;
@@ -101,6 +82,7 @@ export default function SkimView() {
             {content.contact.linkedin && link(content.contact.linkedin, 'LinkedIn', { target: '_blank', rel: 'noopener noreferrer' })}
             {content.contact.behance && link(content.contact.behance, 'Behance', { target: '_blank', rel: 'noopener noreferrer' })}
             {link(`${base}Abid_Saif_CV.pdf`, c.cv, { download: true })}
+            <button type="button" className="skim-link" onClick={() => { setOpen(false); setTimeout(() => window.dispatchEvent(new Event('open-cv')), 80); }}>{c.printCv}</button>
             {lang === 'en' && <button type="button" className="skim-link" onClick={() => { setOpen(false); setTimeout(() => window.dispatchEvent(new Event('open-jobfit')), 80); }}>{c.match}</button>}
           </div>
         </div>

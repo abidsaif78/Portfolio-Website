@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, useScroll, AnimatePresence } from 'framer-motion';
-import { Sun, Moon, Volume2, VolumeX, SlidersHorizontal, X } from 'lucide-react';
+import { Sun, Moon, Volume2, VolumeX, Menu, X } from 'lucide-react';
 import { useLocale } from '../hooks/useLocale';
 import { useAdmin } from '../hooks/useAdmin';
 import AccountLinks from './AccountLinks';
@@ -8,7 +8,6 @@ import { useLanguage } from '../hooks/useLanguage';
 import { useBreakpoint } from '../hooks/useBreakpoint';
 import Magnetic from './Magnetic';
 import '../nav.css';
-import NavPill from './NavPill';
 import SectionDots from './SectionDots';
 import MobileMenu from './MobileMenu';
 import { useActiveSection } from '../hooks/useActiveSection';
@@ -43,14 +42,6 @@ export default function Navigation() {
     document.addEventListener('pointerdown', away);
     document.addEventListener('keydown', esc);
     return () => { document.removeEventListener('pointerdown', away); document.removeEventListener('keydown', esc); };
-  }, [moreOpen]);
-
-  // Once the menu has finished opening, let the Work drop-down escape the clipped strip and re-seat the gold highlight.
-  const [settled, setSettled] = useState(false);
-  useEffect(() => {
-    if (!moreOpen) return undefined;
-    const id = setTimeout(() => { setSettled(true); window.dispatchEvent(new Event('resize')); }, 560);
-    return () => { clearTimeout(id); setSettled(false); };
   }, [moreOpen]);
 
   useEffect(() => {
@@ -136,62 +127,6 @@ export default function Navigation() {
           )}
         </a>
 
-        {/* Desktop: Right nav */}
-        {!isSmall && (
-          <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-            <div className={`nav-more${moreOpen ? ' open' : ''}${settled ? ' settled' : ''}`} ref={moreRef}>
-            <div className="nav-more-items" inert={!moreOpen}><div className="nav-more-inner">
-            <NavPill links={links} active={active} linkedin={content.contact.linkedin} />
-            <div className="nav-tools">
-              <button type="button" className="nav-kbd" onClick={() => { askSearch(); setMoreOpen(false); }} aria-label="Search (Ctrl K)" title="Search (Ctrl K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg></button>
-              <Magnetic scale={1.15}>
-                <motion.button onClick={handleMuteToggle}
-                  aria-label={isMuted ? 'Unmute' : 'Mute'}
-                  whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
-                  style={{ display: 'flex', background: 'transparent', border: 'none', width: '44px', height: '44px', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', opacity: isMuted ? 0.4 : 1, transition: 'opacity 0.2s', color: 'var(--accent)' }}
-                >
-                  {isMuted ? <VolumeX size={17} /> : <Volume2 size={17} />}
-                </motion.button>
-              </Magnetic>
-
-              <Magnetic scale={1.15}>
-                <motion.button onClick={toggleTheme}
-                  aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-                  whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
-                  style={{ display: 'flex', background: 'color-mix(in srgb, var(--accent) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--accent) 25%, transparent)', borderRadius: '50%', width: '44px', height: '44px', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: 'var(--accent)' }}
-                >
-                  {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
-                </motion.button>
-              </Magnetic>
-
-              <Magnetic scale={1.05}>
-                <motion.button onClick={() => setLang(lang === 'en' ? 'ar' : 'en')}
-                  whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
-                  style={{ display: 'flex', background: 'color-mix(in srgb, var(--accent) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--accent) 25%, transparent)', borderRadius: '100px', padding: 0, cursor: 'pointer', overflow: 'hidden' }}
-                >
-                  {['en', 'ar'].map((l) => (
-                    <span key={l} style={{
-                      padding: '6px 13px', fontFamily: 'var(--font-display)', fontSize: '11px', fontWeight: 700,
-                      background: lang === l ? 'var(--accent)' : 'transparent',
-                      color: lang === l ? 'var(--on-accent)' : 'color-mix(in srgb, var(--accent) 60%, transparent)',
-                      transition: 'all 0.25s ease', letterSpacing: '0.04em',
-                    }}>{l.toUpperCase()}</span>
-                  ))}
-                </motion.button>
-              </Magnetic>
-            </div>
-
-            <AccountLinks compact={window.innerWidth < 1366} />
-            </div></div>
-            <button type="button" className="nav-more-btn" aria-expanded={moreOpen} aria-label={moreOpen ? 'Close quick tools' : 'Open quick tools: search, sound, theme, language, login'}
-              title="Search · Sound · Theme · Language · Login" onClick={() => setMoreOpen((v) => !v)}>
-              <SlidersHorizontal size={18} className="ic-open" /><X size={18} className="ic-close" />
-            </button>
-            </div>
-
-          </div>
-        )}
-
         {/* Mobile/Tablet: right controls + hamburger */}
         {isSmall && (
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', zIndex: 101 }}>
@@ -253,6 +188,69 @@ export default function Navigation() {
           </div>
         )}
       </motion.nav>
+
+      {/* Desktop: one round button that stays on screen and holds every link and tool */}
+      {!isSmall && (
+        <div className={`nav-menu${moreOpen ? ' open' : ''}`} ref={moreRef}>
+          <button type="button" className="nav-more-btn" aria-expanded={moreOpen} aria-controls="nav-pop" aria-label={moreOpen ? 'Close menu' : 'Open menu'}
+            title="Menu" onClick={() => setMoreOpen((v) => !v)}>
+            <Menu size={19} className="ic-open" /><X size={19} className="ic-close" />
+          </button>
+          <div className="nav-pop" id="nav-pop" inert={!moreOpen}>
+            <ul className="nav-pop-links">
+              {links.filter((l) => l.href !== '#contact').map(({ label, href, download }) => (
+                <li key={label}><a href={href} download={download} data-active={href === `#${active}` ? 'true' : undefined} onClick={() => setMoreOpen(false)}>{label}</a></li>
+              ))}
+            </ul>
+            {!hidden.includes('#contact') && <a className="nav-pop-cta" href="#contact" onClick={() => setMoreOpen(false)}>{t.heroContact || t.navContact}</a>}
+            <div className="nav-tools">
+              <button type="button" className="nav-kbd" onClick={() => { askSearch(); setMoreOpen(false); }} aria-label="Search (Ctrl K)" title="Search (Ctrl K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg></button>
+              {content.contact.linkedin && (
+                <a className="nav-kbd" href={content.contact.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3.5" /><path d="M8 11v5M8 7.9h.01M12 16v-5" /><path d="M12 13.2a2.2 2.2 0 0 1 4.4 0V16" /></svg>
+                </a>
+              )}
+              <Magnetic scale={1.15}>
+                <motion.button onClick={handleMuteToggle}
+                  aria-label={isMuted ? 'Unmute' : 'Mute'}
+                  whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
+                  style={{ display: 'flex', background: 'transparent', border: 'none', width: '44px', height: '44px', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', opacity: isMuted ? 0.4 : 1, transition: 'opacity 0.2s', color: 'var(--accent)' }}
+                >
+                  {isMuted ? <VolumeX size={17} /> : <Volume2 size={17} />}
+                </motion.button>
+              </Magnetic>
+
+              <Magnetic scale={1.15}>
+                <motion.button onClick={toggleTheme}
+                  aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+                  whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
+                  style={{ display: 'flex', background: 'color-mix(in srgb, var(--accent) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--accent) 25%, transparent)', borderRadius: '50%', width: '44px', height: '44px', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: 'var(--accent)' }}
+                >
+                  {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
+                </motion.button>
+              </Magnetic>
+
+              <Magnetic scale={1.05}>
+                <motion.button onClick={() => setLang(lang === 'en' ? 'ar' : 'en')}
+                  whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
+                  style={{ display: 'flex', background: 'color-mix(in srgb, var(--accent) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--accent) 25%, transparent)', borderRadius: '100px', padding: '3px', gap: '2px', cursor: 'pointer', overflow: 'hidden' }}
+                >
+                  {['en', 'ar'].map((l) => (
+                    <span key={l} style={{
+                      padding: '5px 12px', borderRadius: '100px', fontFamily: 'var(--font-display)', fontSize: '11px', fontWeight: 700,
+                      background: lang === l ? 'var(--accent)' : 'transparent',
+                      color: lang === l ? 'var(--on-accent)' : 'color-mix(in srgb, var(--accent) 60%, transparent)',
+                      transition: 'all 0.25s ease', letterSpacing: '0.04em',
+                    }}>{l.toUpperCase()}</span>
+                  ))}
+                </motion.button>
+              </Magnetic>
+            </div>
+
+            <AccountLinks compact={false} />
+          </div>
+        </div>
+      )}
 
       {/* Scroll progress + section orientation */}
       <motion.i className="nav-progress" style={{ scaleX: scrollYProgress }} aria-hidden="true" />

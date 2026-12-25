@@ -51,6 +51,7 @@ export default function CommandPalette() {
     const list = [
       ...SECTIONS.filter(([id]) => document.getElementById(id)).map(([id, label]) => ({ group: 'Go to', label, run: go(id) })),
       ...projects.map((p) => ({ group: 'Projects', label: p.name, run: () => { document.getElementById('work')?.scrollIntoView(); setTimeout(() => p.el?.click(), 350); } })),
+      { group: 'Actions', label: 'Printable CV (save as PDF)', run: () => window.dispatchEvent(new Event('open-cv')) },
       { group: 'Actions', label: '30-second view', run: () => window.dispatchEvent(new Event('open-skim')) },
       { group: 'Actions', label: 'Match a job description', run: () => window.dispatchEvent(new Event('open-jobfit')) },
       { group: 'Actions', label: 'Switch light / dark theme', run: click('button[aria-label^="Switch to"]') },

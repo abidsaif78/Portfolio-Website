@@ -1,5 +1,6 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useEffect, useRef, lazy, Suspense } from 'react';
+import { Zap, ArrowRight } from 'lucide-react';
 import { useLocale } from '../hooks/useLocale';
 import { useLanguage } from '../hooks/useLanguage';
 import { parseRows } from '../data/siteModel';
@@ -90,7 +91,11 @@ export default function Hero() {
             <a className="hero-btn" href="#contact">{t.heroContact}</a>
             {lang === 'en' && <button type="button" className="hero-btn" onClick={() => window.dispatchEvent(new Event('open-jobfit'))}>Match a job description</button>}
           </div>
-          <button type="button" className="hero-skim" onClick={() => window.dispatchEvent(new Event('open-skim'))}>{lang === 'ar' ? 'عرض سريع في 30 ثانية ←' : '30-second view →'}</button>
+          <button type="button" className="hero-skim" onClick={() => window.dispatchEvent(new Event('open-skim'))}>
+            <span className="hero-skim-ico" aria-hidden="true"><Zap size={16} /></span>
+            <span className="hero-skim-text"><small>{lang === 'ar' ? 'ضيق الوقت؟' : 'Short on time?'}</small><b>{lang === 'ar' ? 'عرض سريع في 30 ثانية' : '30-second view'}</b></span>
+            <ArrowRight size={17} className="hero-skim-arrow" aria-hidden="true" />
+          </button>
           <ul className="hero-proof">
             {parseRows(t.heroProof, ['value', 'label']).map(({ value, label }) => (
               <li key={`${value}-${label}`}><strong>{value}</strong><span>{label}</span></li>
