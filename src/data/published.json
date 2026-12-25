@@ -100,7 +100,27 @@
         "result": "Online orders through the app grew 60% in the six months after launch.",
         "metrics": "+60% | Online app orders, first 6 months\n20+ | People interviewed or tested with\n10-15 | Team led (direct reports and cross-functional)",
         "evidence": "Research | Interviews with customers and pharmacists, plus a review of app analytics.\nTesting | A prototype was tested with users before launch.\nDesign system | One system for the app, with brand guidelines for logo, colour and bilingual typography.",
-        "hidden": false
+        "hidden": false,
+        "beforeAfter": [
+          {
+            "title": "Home page",
+            "before": "asset:uploads/kulud-before-home.webp",
+            "after": "asset:uploads/kulud-after-home.webp",
+            "caption": "Left: the old kuludonline.com (archived capture, May 2022). Right: the redesigned site."
+          },
+          {
+            "title": "Category page",
+            "before": "",
+            "after": "asset:uploads/kulud-after-category.webp",
+            "caption": "The redesigned category page, with category icons and clearer navigation."
+          },
+          {
+            "title": "Product page",
+            "before": "",
+            "after": "asset:uploads/kulud-after-product.webp",
+            "caption": "The redesigned product page."
+          }
+        ]
       },
       {
         "id": "16",
@@ -2358,7 +2378,27 @@
         "result": "نمت الطلبات الإلكترونية عبر التطبيق بنسبة 60% في الأشهر الستة بعد الإطلاق.",
         "metrics": "+60% | طلبات التطبيق في أول 6 أشهر\n20+ | شخصاً أجريت معهم مقابلات أو اختبارات\n10-15 | حجم الفريق الذي قدته",
         "evidence": "البحث | مقابلات مع العملاء والصيادلة ومراجعة تحليلات التطبيق.\nالاختبار | اختبار نموذج أولي مع المستخدمين قبل الإطلاق.\nنظام التصميم | نظام واحد للتطبيق مع دليل هوية للشعار والألوان والخطوط ثنائية اللغة.",
-        "hidden": false
+        "hidden": false,
+        "beforeAfter": [
+          {
+            "title": "الصفحة الرئيسية",
+            "before": "asset:uploads/kulud-before-home.webp",
+            "after": "asset:uploads/kulud-after-home.webp",
+            "caption": "يسارًا: موقع كلود القديم (نسخة أرشيفية، مايو 2022). يمينًا: الموقع بعد إعادة التصميم."
+          },
+          {
+            "title": "صفحة الفئة",
+            "before": "",
+            "after": "asset:uploads/kulud-after-category.webp",
+            "caption": "صفحة الفئة بعد إعادة التصميم، مع أيقونات للفئات وتنقّل أوضح."
+          },
+          {
+            "title": "صفحة المنتج",
+            "before": "",
+            "after": "asset:uploads/kulud-after-product.webp",
+            "caption": "صفحة المنتج بعد إعادة التصميم."
+          }
+        ]
       },
       {
         "id": "16",

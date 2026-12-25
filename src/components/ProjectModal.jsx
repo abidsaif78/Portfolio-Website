@@ -20,12 +20,42 @@ const STEP_COPY = { en: { prev: 'Previous project', next: 'Next project', all: '
 const clampZoom = z => Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, +z.toFixed(2)));
 
 const STUDY_COPY = {
-  en: { role: 'My role', problem: 'The challenge', solution: 'My approach', process: 'The process', result: 'The outcome', metrics: 'By the numbers', evidence: 'Evidence' },
-  ar: { role: 'دوري', problem: 'التحدي', solution: 'أسلوبي', process: 'العملية', result: 'النتيجة', metrics: 'بالأرقام', evidence: 'الأدلة' },
+  en: { role: 'My role', problem: 'The challenge', solution: 'My approach', process: 'The process', result: 'The outcome', metrics: 'By the numbers', evidence: 'Evidence', beforeAfter: 'Before and after' },
+  ar: { role: 'دوري', problem: 'التحدي', solution: 'أسلوبي', process: 'العملية', result: 'النتيجة', metrics: 'بالأرقام', evidence: 'الأدلة', beforeAfter: 'قبل وبعد' },
 };
 const STUDY_KEYS = ['role', 'problem', 'solution', 'process', 'result', 'metrics', 'evidence'];
 const lines = text => String(text || '').split('\n').map(s => s.trim()).filter(Boolean);
 const parseMetrics = text => lines(text).map(l => { const [value, ...rest] = l.split('|'); return { value: value.trim(), label: rest.join('|').trim() }; }).filter(m => m.value);
+
+const BA_LABEL = { en: { before: 'Before', after: 'After' }, ar: { before: 'قبل', after: 'بعد' } };
+
+function BeforeAfter({ items, accent, lang }) {
+  const label = BA_LABEL[lang] || BA_LABEL.en;
+  const tag = { fontFamily: 'var(--font-display)', fontSize: '10px', fontWeight: 800, letterSpacing: '0.12em', textTransform: 'uppercase', color: accent, margin: '0 0 6px' };
+  const shot = { width: '100%', display: 'block', borderRadius: '10px', border: '1px solid #262626', background: '#111' };
+  return (
+    <div style={{ display: 'grid', gap: '26px' }}>
+      {items.map((it, i) => (
+        <figure key={i} style={{ margin: 0 }}>
+          <figcaption style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '14px', color: 'rgba(242,237,232,0.9)', marginBottom: 10 }}>{it.title}</figcaption>
+          <div style={{ display: 'grid', gridTemplateColumns: it.before ? 'repeat(auto-fit, minmax(240px, 1fr))' : '1fr', gap: '12px' }}>
+            {it.before && (
+              <div>
+                <p style={tag}>{label.before}</p>
+                <img src={it.before} alt={`${it.title}: ${label.before}`} loading="lazy" style={shot} />
+              </div>
+            )}
+            <div>
+              <p style={tag}>{label.after}</p>
+              <img src={it.after} alt={`${it.title}: ${label.after}`} loading="lazy" style={shot} />
+            </div>
+          </div>
+          {it.caption && <p dir="auto" style={{ fontFamily: 'var(--font-body)', fontSize: '13px', lineHeight: 1.7, color: 'rgba(242,237,232,0.6)', margin: '10px 0 0' }}>{it.caption}</p>}
+        </figure>
+      ))}
+    </div>
+  );
+}
 
 function StudyBody({ k, text, accent }) {
   const bodyStyle = { fontFamily: 'var(--font-body)', fontSize: '15px', lineHeight: 1.8, color: 'rgba(242,237,232,0.72)', margin: 0 };
@@ -323,6 +353,16 @@ export default function ProjectModal({ project, number, onClose, onStepProject }
                     <StudyBody k={k} text={project[k]} accent={project.accent} />
                   </div>
                 ))}
+              </div>
+            )}
+
+            {project.beforeAfter?.length > 0 && (
+              <div style={{ marginBottom: '36px' }}>
+                <p style={{
+                  fontFamily: 'var(--font-display)', fontSize: '10px', fontWeight: 800, letterSpacing: '0.15em',
+                  color: project.accent, textTransform: 'uppercase', margin: '0 0 12px',
+                }}>{studyCopy.beforeAfter}</p>
+                <BeforeAfter items={project.beforeAfter} accent={project.accent} lang={lang} />
               </div>
             )}
 
