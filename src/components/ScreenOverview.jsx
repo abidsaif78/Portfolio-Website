@@ -1,3 +1,5 @@
+import { variant, fallbackTo } from '../utils/img';
+
 /** Contact sheet of every screen in a project; click one to jump to it. */
 export default function ScreenOverview({ screens, active, accent, title, label, onPick, onClose }) {
   return (
@@ -22,7 +24,7 @@ export default function ScreenOverview({ screens, active, accent, title, label, 
               }}
               onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-4px)'; e.currentTarget.style.opacity = 1; }}
               onMouseLeave={e => { e.currentTarget.style.transform = 'none'; e.currentTarget.style.opacity = i === active ? 1 : 0.8; }}>
-              <img src={src} alt="" loading="lazy" decoding="async" style={{ display: 'block', width: '100%', aspectRatio: '4 / 3', objectFit: 'cover' }} />
+              <img src={variant(src, 480)} onError={fallbackTo(src)} alt="" loading="lazy" decoding="async" style={{ display: 'block', width: '100%', aspectRatio: '4 / 3', objectFit: 'cover' }} />
               <span style={{ position: 'absolute', left: '8px', bottom: '8px', padding: '3px 9px', borderRadius: '100px', background: 'rgba(8,8,8,0.78)', color: i === active ? accent : '#f2ede8', fontFamily: 'var(--font-body)', fontSize: '11px', fontWeight: 700 }}>
                 {String(i + 1).padStart(2, '0')}
               </span>

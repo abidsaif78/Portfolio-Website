@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import CommandPalette from './CommandPalette';
 import ChatWidget from './ChatWidget';
+import JobFit from './JobFit';
 
 const SECTION_IDS = ['work', 'experience', 'about', 'services', 'testimonials', 'contact'];
 const RING = 2 * Math.PI * 20;
@@ -49,6 +50,7 @@ export default function UxExtras() {
     <>
       <CommandPalette />
       <ChatWidget />
+      <JobFit />
       <button type="button" className={`cmd-hint${past ? ' show' : ''}`} tabIndex={past ? 0 : -1}
         onClick={() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true }))}>
         Search <kbd>Ctrl</kbd><kbd>K</kbd>

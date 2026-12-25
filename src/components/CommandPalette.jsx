@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useAdmin } from '../hooks/useAdmin';
+import { search, openRef } from '../utils/semantic';
 
 const SECTIONS = [['work', 'Work'], ['experience', 'Experience'], ['about', 'About'], ['services', 'Services'], ['testimonials', 'Testimonials'], ['contact', 'Contact']];
 const dohaTime = () => new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Qatar' }).format(new Date());
@@ -11,6 +13,8 @@ export default function CommandPalette() {
   const [index, setIndex] = useState(0);
   const [time, setTime] = useState(dohaTime);
   const [projects, setProjects] = useState([]);
+  const [related, setRelated] = useState({ q: '', list: [] });
+  const { content } = useAdmin();
   const inputRef = useRef(null);
   const returnTo = useRef(null);
 
@@ -40,13 +44,14 @@ export default function CommandPalette() {
     return () => { clearTimeout(t); clearInterval(clock); };
   }, [open]);
 
-  const items = useMemo(() => {
+  const base = useMemo(() => {
     const go = (id) => () => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
     const click = (sel) => () => document.querySelector(sel)?.click();
     const email = document.querySelector('a[href^="mailto:"]')?.getAttribute('href')?.replace('mailto:', '');
     const list = [
       ...SECTIONS.filter(([id]) => document.getElementById(id)).map(([id, label]) => ({ group: 'Go to', label, run: go(id) })),
       ...projects.map((p) => ({ group: 'Projects', label: p.name, run: () => { document.getElementById('work')?.scrollIntoView(); setTimeout(() => p.el?.click(), 350); } })),
+      { group: 'Actions', label: 'Match a job description', run: () => window.dispatchEvent(new Event('open-jobfit')) },
       { group: 'Actions', label: 'Switch light / dark theme', run: click('button[aria-label^="Switch to"]') },
       { group: 'Actions', label: 'Download resume (PDF)', run: click('a[href$="Abid_Saif_CV.pdf"]') },
       ...(email ? [
@@ -57,6 +62,24 @@ export default function CommandPalette() {
     const q = query.trim().toLowerCase();
     return q ? list.filter((i) => i.label.toLowerCase().includes(q)) : list;
   }, [projects, query]);
+
+  // Few literal hits for a plain-English phrase: look for related work by meaning (runs in the browser).
+  const q = query.trim();
+  const wantsRelated = open && q.length >= 3 && /[a-z]/i.test(q) && base.length < 2;
+  useEffect(() => {
+    if (!wantsRelated) return undefined;
+    let live = true;
+    const t = setTimeout(() => {
+      search(q, content, { limit: 4 }).then((hits) => { if (live) setRelated({ q, list: hits.filter((h) => h.score >= 0.3) }); }).catch(() => {});
+    }, 450);
+    return () => { live = false; clearTimeout(t); };
+  }, [wantsRelated, q, content]);
+  const items = useMemo(() => {
+    const extra = wantsRelated && related.q === q
+      ? related.list.map((h) => ({ group: 'Related by meaning', label: `${h.ref.title}: ${h.quote.length > 72 ? `${h.quote.slice(0, 72)}…` : h.quote}`, run: () => openRef(h.ref) }))
+      : [];
+    return [...base, ...extra];
+  }, [base, related, wantsRelated, q]);
 
   useEffect(() => { document.querySelector('.cmdk-item.on')?.scrollIntoView({ block: 'nearest' }); }, [index, open]);
 

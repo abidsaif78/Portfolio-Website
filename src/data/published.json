@@ -39,7 +39,7 @@
       {
         "id": "04",
         "category": "Brand Identity",
-        "title": "Kulud Pharmacy: Brand Guidelines",
+        "title": "Kulud Pharmacy: Brand Guidelines (Client)",
         "company": "Kulud Pharmacy · Qatar",
         "year": "2024",
         "desc": "Brand guidelines for Kulud Pharmacy in Qatar, covering logo, colour, typography, social media and applications.",
@@ -125,7 +125,7 @@
       {
         "id": "16",
         "category": "Brand Identity",
-        "title": "Atlantis RCM: Brand Guidelines",
+        "title": "Atlantis RCM: Brand Guidelines (Client)",
         "desc": "Brand guidelines for Atlantis Revenue Cycle Management, covering the logo and lockups, blue and teal palette, Poppins typography, graphic language, interface elements and applications.",
         "tags": [
           "Brand Identity",
@@ -184,7 +184,7 @@
         "kind": "concept",
         "id": "45",
         "category": "App Redesign (Concept)",
-        "title": "Kulud Pharmacy: Online Pharmacy App (Concept)",
+        "title": "Kulud Pharmacy: App Redesign (Concept)",
         "industry": "Pharmacy app",
         "desc": "A self-initiated concept that turns the structure of Kulud Pharmacy's public online store (categories, offers, 1-hour delivery, Apple Pay and Google Pay, English and Arabic) into a focused mobile app. It is a concept, not the shipped Kulud app.",
         "tags": [
@@ -2248,7 +2248,7 @@
       ],
       "stats": "",
       "softwareTitle": "Tools & Software",
-      "software": "🎨 | Figma\n🖌️ | Adobe XD\n🖼️ | Photoshop\n✏️ | Illustrator\n📰 | InDesign\n🎬 | After Effects\n🎞️ | Premiere Pro\n🔥 | Firefly\n📊 | PowerPoint",
+      "software": "🎨 | Figma\n🖌️ | Adobe XD\n🖼️ | Photoshop\n✏️ | Illustrator\n📰 | InDesign\n🎬 | After Effects\n🎞️ | Premiere Pro\n🔥 | Firefly\n🪟 | Microsoft 365",
       "certsTitle": "Certifications",
       "certs": "2023 | Specialization in UI/UX Designing | California Institute of Arts, USA\n2023 | Principles of UX/UI Design | Meta\n2023 | Agile with Atlassian Jira | Atlassian\n2023 | Software Processes & Agile Practices | Atlassian",
       "servicesLabel": "— What I Do",
@@ -2317,7 +2317,7 @@
       {
         "id": "04",
         "category": "هوية بصرية",
-        "title": "صيدلية خلود: دليل الهوية البصرية",
+        "title": "صيدلية خلود: دليل الهوية البصرية (عمل عميل)",
         "company": "صيدليات كلود · قطر",
         "year": "2024",
         "desc": "دليل الهوية البصرية لصيدلية خلود في قطر، ويشمل الشعار والألوان والخطوط ووسائل التواصل الاجتماعي والتطبيقات.",
@@ -2403,7 +2403,7 @@
       {
         "id": "16",
         "category": "هوية بصرية",
-        "title": "أتلانتس لإدارة دورة الإيرادات: دليل الهوية",
+        "title": "أتلانتس لإدارة دورة الإيرادات: دليل الهوية (عمل عميل)",
         "desc": "دليل هوية أتلانتس لإدارة دورة الإيرادات، يشمل الشعار وتركيباته والألوان والخطوط واللغة البصرية وعناصر الواجهة والتطبيقات.",
         "tags": [
           "هوية بصرية",
@@ -2462,7 +2462,7 @@
         "kind": "concept",
         "id": "45",
         "category": "إعادة تصميم تطبيق (مفهوم)",
-        "title": "صيدلية خلود: تطبيق صيدلية إلكترونية (مفهوم)",
+        "title": "صيدلية خلود: إعادة تصميم التطبيق (مفهوم)",
         "industry": "تطبيق صيدلية",
         "desc": "مفهوم ذاتي يحوّل بنية متجر صيدلية خلود الإلكتروني العام (الأقسام والعروض وتوصيل خلال ساعة وApple Pay وGoogle Pay والعربية والإنجليزية) إلى تطبيق جوال مركّز. هو مفهوم وليس تطبيق خلود المُطلق.",
         "tags": [
@@ -4525,7 +4525,7 @@
       ],
       "stats": "",
       "softwareTitle": "الأدوات والبرامج",
-      "software": "🎨 | Figma\n🖌️ | Adobe XD\n🖼️ | Photoshop\n✏️ | Illustrator\n📰 | InDesign\n🎬 | After Effects\n🎞️ | Premiere Pro\n🔥 | Firefly\n📊 | PowerPoint",
+      "software": "🎨 | Figma\n🖌️ | Adobe XD\n🖼️ | Photoshop\n✏️ | Illustrator\n📰 | InDesign\n🎬 | After Effects\n🎞️ | Premiere Pro\n🔥 | Firefly\n🪟 | Microsoft 365",
       "certsTitle": "الشهادات المهنية",
       "certs": "2023 | تخصص في تصميم UI/UX | معهد كاليفورنيا للفنون، الولايات المتحدة\n2023 | مبادئ تصميم UX/UI | ميتا\n2023 | أجايل مع Atlassian Jira | أتلاسيان\n2023 | عمليات البرمجيات وممارسات أجايل | أتلاسيان",
       "servicesLabel": "— ما أقدمه",

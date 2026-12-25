@@ -2,8 +2,21 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useAdmin } from '../hooks/useAdmin';
 import { useLanguage } from '../hooks/useLanguage';
 import { answer, chipQuery, makeContext } from '../data/chatbot';
+import { search, openRef } from '../utils/semantic';
 
 const MAX_LEN = 300;
+const GROUNDED_MIN = 0.36;
+
+// When no rule matches an English question, quote the closest line of the portfolio (and link to it)
+// instead of guessing. Below the threshold it keeps the honest "I'll answer that personally" reply.
+async function grounded(q, base, content) {
+  if (base.matched || /[\u0600-\u06FF]/.test(q)) return base;
+  try {
+    const [top] = await search(q, content, { limit: 1 });
+    if (!top || top.score < GROUNDED_MIN) return base;
+    return { ...base, text: `Here’s what my portfolio says: “${top.quote}” (${top.ref.title})`, source: top.ref, chips: ['See my work', 'Contact'] };
+  } catch { return base; }
+}
 const COPY = {
   en: { open: 'Chat with Abid', title: 'Chat with Abid', online: 'Online now', sub: 'Instant replies · or message me directly', hello: 'Hi, I’m Abid 👋 Ask me about my services, pricing, timelines, experience or past work. For anything else, send it straight to my WhatsApp.',
     chips: ['Services', 'Pricing', 'See my work', 'Contact'], placeholder: 'Type your question…', send: 'Send', wa: 'Send on WhatsApp', sms: 'Send by SMS', empty: 'Write a question first, then send it to me.',
@@ -66,7 +79,7 @@ export default function ChatWidget() {
     setThread((th) => [...th, { id, from: 'me', text: q, status: 'sent', time: clock() }]);
     setBusy(true); setTyping(false);
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const reply = answer(q, ctx);
+    const replyPromise = grounded(q, answer(q, ctx), content);
     // A short pause (message "seen"), then "Abid is typing…" for a time that grows with the reply length.
     const pause = reduce ? 0 : 600;
     if (reduce) mark(id, 'read'); else setTimeout(() => mark(id, 'delivered'), 250);
@@ -75,8 +88,10 @@ export default function ChatWidget() {
     timer.current = setTimeout(() => {
       setTyping(true); mark(id, 'read');
       timer.current = setTimeout(() => {
-        setThread((th) => [...th, { from: 'bot', text: reply.text, chips: reply.chips, time: clock() }]);
-        setTyping(false); setBusy(false);
+        replyPromise.then((reply) => {
+          setThread((th) => [...th, { from: 'bot', text: reply.text, chips: reply.chips, source: reply.source, time: clock() }]);
+          setTyping(false); setBusy(false);
+        });
       }, typingFor);
     }, pause);
   };
@@ -108,6 +123,7 @@ export default function ChatWidget() {
                 {m.text}
                 <span className="chat-meta-line"><time>{m.time}</time>{m.from === 'me' && <Ticks status={m.status} />}</span>
               </p>
+              {m.source && <button type="button" className="chat-source" onClick={() => openRef(m.source)} tabIndex={open ? 0 : -1}>Open: {m.source.title} →</button>}
               {m.from === 'bot' && i === thread.length - 1 && m.chips?.length > 0 && (
                 <div className="chat-chips">{m.chips.map((c) => <button key={c} type="button" onClick={() => ask(chipQuery(c))} tabIndex={open ? 0 : -1}>{c}</button>)}</div>
               )}

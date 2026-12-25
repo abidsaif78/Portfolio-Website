@@ -207,11 +207,11 @@ export default function Navigation() {
             {/* Lang toggle */}
             <motion.button onClick={() => setLang(lang === 'en' ? 'ar' : 'en')}
               whileTap={{ scale: 0.95 }}
-              style={{ display: 'flex', background: 'color-mix(in srgb, var(--accent) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--accent) 25%, transparent)', borderRadius: '100px', padding: 0, cursor: 'pointer', overflow: 'hidden' }}
+              style={{ display: 'flex', background: 'color-mix(in srgb, var(--accent) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--accent) 25%, transparent)', borderRadius: '100px', padding: '2px', cursor: 'pointer', overflow: 'hidden' }}
             >
               {['en', 'ar'].map((l) => (
                 <span key={l} style={{
-                  padding: '6px 11px', fontFamily: 'var(--font-display)', fontSize: '11px', fontWeight: 700,
+                  padding: '5px 11px', borderRadius: '100px', fontFamily: 'var(--font-display)', fontSize: '11px', fontWeight: 700,
                   background: lang === l ? 'var(--accent)' : 'transparent',
                   color: lang === l ? 'var(--on-accent)' : 'color-mix(in srgb, var(--accent) 60%, transparent)',
                   transition: 'all 0.25s ease',

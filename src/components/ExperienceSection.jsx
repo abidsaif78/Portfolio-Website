@@ -98,7 +98,7 @@ function TimelineCard({ job, index, jobsCount }) {
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 {job.highlights.map((h, i) => (
                   <div key={i} style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
-                    <span style={{ color: accentText(job.accent), flexShrink: 0, marginTop: '2px' }}>✦</span>
+                    <span aria-hidden="true" style={{ width: '5px', height: '5px', borderRadius: '50%', background: accentText(job.accent), flexShrink: 0, marginTop: '9px', opacity: 0.7 }} />
                     <span style={{ fontFamily: 'var(--font-body)', fontSize: '14px', lineHeight: 1.65, color: 'rgba(var(--text-rgb),0.75)' }}>{h}</span>
                   </div>
                 ))}

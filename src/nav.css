@@ -45,6 +45,9 @@ nav.nav-scrolled .nav-logo > div:first-child { width: 32px !important; height: 3
   background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 40%, transparent), var(--accent)); }
 :root[dir="rtl"] .nav-progress { transform-origin: 100% 50%; }
 
+.nav-pill .nav-pill-icon { position: relative; display: inline-flex; align-items: center; margin-inline-start: 8px; color: color-mix(in srgb, var(--accent) 85%, transparent); transition: color .2s; }
+.nav-pill .nav-pill-icon::before { content: ''; position: absolute; inset-inline-start: -4px; top: 28%; bottom: 28%; width: 1px; background: color-mix(in srgb, var(--accent) 28%, transparent); }
+.nav-pill .nav-pill-icon:hover, .nav-pill .nav-pill-icon:focus-visible { color: var(--accent); }
 .nav-where { position: fixed; inset-inline-start: 52px; bottom: 26px; z-index: 90; margin: 0; padding: 7px 14px; border-radius: 100px; pointer-events: none;
   font: 600 11px var(--font-display); letter-spacing: .1em; text-transform: uppercase; color: var(--text-light);
   background: rgba(var(--bg-dark-rgb), 0.6); backdrop-filter: blur(14px);

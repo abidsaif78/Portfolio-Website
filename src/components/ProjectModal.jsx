@@ -7,6 +7,7 @@ import ViewerBar from './ViewerBar';
 import ScreenOverview from './ScreenOverview';
 import { linkedScreen } from '../data/projectLink';
 import { createPortal } from 'react-dom';
+import { variant, fallbackTo, preload } from '../utils/img';
 import { ZoomIn, ZoomOut, Maximize2, Play } from 'lucide-react';
 import PrototypePlayer from './PrototypePlayer';
 import { hasPrototype, loadPrototype } from '../data/prototypes';
@@ -141,6 +142,11 @@ export default function ProjectModal({ project, number, onClose, onStepProject }
   }, [zoom, scaleMV]);
 
   const screens = project?.screens?.length ? project.screens : [project?.image].filter(Boolean);
+
+  // Warm the next and previous screens so flipping through a project never shows a blank frame.
+  useEffect(() => {
+    [activeScreen + 1, activeScreen - 1].forEach((i) => preload(variant(screens[(i + screens.length) % screens.length], 1600)));
+  }, [activeScreen, screens]);
 
   const resetPan = useCallback(() => {
     animateValue(panX, 0, { duration: 0.25, ease: [0.16, 1, 0.3, 1] });
@@ -332,7 +338,7 @@ export default function ProjectModal({ project, number, onClose, onStepProject }
                 fontFamily: 'var(--font-body)', fontSize: '13px',
                 color: '#999',
               }}>
-                <span style={{ color: project.accent, marginRight: '8px' }}>✦</span> {project.year}
+                {project.year}
               </div>
             </div>
 
@@ -509,7 +515,8 @@ export default function ProjectModal({ project, number, onClose, onStepProject }
                   }}
                 >
                   <motion.img
-                    src={screens[activeScreen]}
+                    src={zoom > 1 ? screens[activeScreen] : variant(screens[activeScreen], 1600)}
+                    onError={fallbackTo(screens[activeScreen])}
                     alt={`${project.title} screen ${activeScreen + 1}`}
                     decoding="sync"
                     onDoubleClick={toggleZoom}
@@ -615,7 +622,7 @@ export default function ProjectModal({ project, number, onClose, onStepProject }
                       transform: i === activeScreen ? 'scale(1.05)' : 'scale(1)',
                     }}
                   >
-                    <img src={src} alt={`thumb ${i + 1}`} loading="lazy" decoding="async"
+                    <img src={variant(src, 480)} onError={fallbackTo(src)} alt={`thumb ${i + 1}`} loading="lazy" decoding="async"
                       style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
                   </button>
                 ))}

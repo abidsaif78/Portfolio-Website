@@ -88,6 +88,7 @@ export default function Hero() {
           <div className="hero-actions">
             <a className="hero-btn primary" href="#work">{content.hero.ctaPrimary}</a>
             <a className="hero-btn" href="#contact">{t.heroContact}</a>
+            {lang === 'en' && <button type="button" className="hero-btn" onClick={() => window.dispatchEvent(new Event('open-jobfit'))}>Match a job description</button>}
           </div>
           <ul className="hero-proof">
             {parseRows(t.heroProof, ['value', 'label']).map(({ value, label }) => (

@@ -28,6 +28,7 @@
 
 .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin: 34px 0 40px; }
 .hero-btn { display: inline-flex; align-items: center; min-height: 52px; padding: 0 32px; border-radius: 100px; border: 1.5px solid var(--accent); font: 700 14px var(--font-display); color: var(--text-light); transition: transform 0.2s, background 0.2s; }
+button.hero-btn { background: transparent; cursor: pointer; }
 .hero-btn:hover { transform: translateY(-2px); background: color-mix(in srgb, var(--accent) 16%, transparent); }
 .hero-btn.primary, .hero-btn.primary:hover { background: var(--accent); color: var(--on-accent); }
 .hero-btn:focus-visible { outline: 2px solid var(--text-light); outline-offset: 3px; }

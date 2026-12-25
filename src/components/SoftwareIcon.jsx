@@ -23,7 +23,6 @@ const BADGES = {
   'after effects': ['Ae', '#00005b', '#9999ff'],
   'premiere pro': ['Pr', '#00005b', '#9999ff'],
   lightroom: ['Lr', '#001e36', '#31a8ff'],
-  powerpoint: ['P', '#c43e1c', '#ffffff'],
 };
 
 function Figma() {
@@ -38,9 +37,22 @@ function Figma() {
   );
 }
 
+// Four-square Office-style mark for the Microsoft 365 suite (PowerPoint, Word, Excel, Outlook, Teams).
+function Microsoft365() {
+  return (
+    <svg width={SIZE} height={SIZE} viewBox="0 0 32 32" aria-hidden="true">
+      <rect x="3" y="3" width="12.5" height="12.5" rx="2" fill="#f25022" />
+      <rect x="16.5" y="3" width="12.5" height="12.5" rx="2" fill="#7fba00" />
+      <rect x="3" y="16.5" width="12.5" height="12.5" rx="2" fill="#00a4ef" />
+      <rect x="16.5" y="16.5" width="12.5" height="12.5" rx="2" fill="#ffb900" />
+    </svg>
+  );
+}
+
 export default function SoftwareIcon({ name, fallback }) {
   const key = String(name).trim().toLowerCase();
   if (key === 'figma') return <Figma />;
+  if (key === 'microsoft 365') return <Microsoft365 />;
   if (LOGOS[key]) return <img src={LOGOS[key]} width={SIZE} height={SIZE} alt="" />;
   const badge = BADGES[key] || BADGES[key.replace(/^adobe /, '')];
   if (!badge) return <span style={{ fontSize: '20px' }}>{fallback}</span>;
