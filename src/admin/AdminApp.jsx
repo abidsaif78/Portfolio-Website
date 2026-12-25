@@ -1,5 +1,5 @@
 import { Fragment, useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
-import { Briefcase, ExternalLink, Activity, Command, House, Languages, Eye, FolderOpen, Replace, Image, Layers, LogOut, Mail, MessageSquare, Palette, Redo2, Rocket, Search, Settings, Type, Undo2, User, Wrench } from 'lucide-react';
+import { ChartColumn, Briefcase, ExternalLink, Activity, Command, House, Languages, Eye, FolderOpen, Replace, Image, Layers, LogOut, Mail, MessageSquare, Palette, Redo2, Rocket, Search, Settings, Type, Undo2, User, Wrench } from 'lucide-react';
 import { BASE, PUBLISHED_STATE, hydrate, publishedPrint } from '../data/siteState';
 import { mapStrings, validateState } from '../data/siteModel';
 import { clearDraft, loadDraft, saveDraft } from './storage';
@@ -18,6 +18,7 @@ import { summarizeChanges } from './review';
 import { locateImage, locateText } from './locate';
 import ProjectsPage from './ProjectsPage';
 import HealthPage from './HealthPage';
+import VisitorsPage from './VisitorsPage';
 import StyleBuilder from './StyleBuilder';
 import { FindReplace, Palette as CommandPalette } from './Commands';
 import StyleGallery from './StyleGallery';
@@ -29,7 +30,7 @@ const GROUPS = [
   ['Content', [['projects', 'Projects', Layers], ['experience', 'Experience', Briefcase], ['services', 'Services', Wrench], ['reviews', 'Reviews', MessageSquare]]],
   ['Page', [['hero', 'Hero', Image], ['profile', 'Profile', User], ['contact', 'Contact', Mail], ['text', 'Page text', Type], ['arabic', 'Arabic helper', Languages]]],
   ['Look', [['design', 'Design', Palette], ['media', 'Media', FolderOpen]]],
-  ['Tools', [['seo', 'SEO', Search], ['health', 'Health', Activity], ['settings', 'History', Settings]]],
+  ['Tools', [['seo', 'SEO', Search], ['health', 'Health', Activity], ['visitors', 'Visitors', ChartColumn], ['settings', 'History', Settings]]],
 ];
 const PAGES = GROUPS.flatMap(([, pages]) => pages);
 const IS_LOCAL = import.meta.env.DEV && ['localhost', '127.0.0.1'].includes(window.location.hostname);
@@ -224,6 +225,7 @@ export default function AdminApp() {
               <StyleBuilder {...props} />
               <DesignEditor {...props} />
             </>)}
+            {page === 'visitors' && <VisitorsPage />}
             {page === 'health' && <HealthPage state={state} goTo={goTo} />}
             {page === 'seo' && <SeoPage {...props} />}
             {page === 'settings' && (<>
