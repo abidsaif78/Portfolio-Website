@@ -119,14 +119,15 @@ export async function matchJob(jobText, content, { onProgress } = {}) {
     const score = pairs.reduce((a, p) => a + p.s, 0) / pairs.length;
     return { ref: g.ref, score, label: band(score), pairs: pairs.sort((a, b) => b.s - a.s).filter((p, i, all) => all.findIndex((q) => q.proof === p.proof) === i).slice(0, 2) };
   });
-  const projects = scored.filter((r) => r.ref.type === 'project').sort((a, b) => b.score - a.score).slice(0, 3);
+  const ranked = scored.filter((r) => r.ref.type === 'project').sort((a, b) => b.score - a.score);
+  const projects = ranked.slice(0, 3);
   const jobs = scored.filter((r) => r.ref.type === 'job').sort((a, b) => b.score - a.score).slice(0, 1);
   const all = passages.map((_, j) => j);
   const coverage = needs.map((need, i) => {
     const b = best(i, all);
     return { need, s: b.s, state: b.s >= COVERED ? 'covered' : b.s >= PARTIAL ? 'partial' : 'gap', proof: passages[b.j].quote, ref: passages[b.j].ref };
   });
-  return { results: [...projects, ...jobs], coverage };
+  return { results: [...projects, ...jobs], coverage, ranking: ranked.map((r) => r.ref.id) };
 }
 
 export function openRef(ref) {

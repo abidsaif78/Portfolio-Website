@@ -134,6 +134,7 @@ export default function WorkSection() {
   const [query, setQuery] = useState('');
   const [view, setView] = useState('list');
   const [sort, setSort] = useState('featured');
+  const [rank, setRank] = useState(null); // { ids, role } after a job-description match
 
   const projects = visibleProjects(content.projects);
   // Groups come from the English wording, so they match in both languages.
@@ -149,6 +150,12 @@ export default function WorkSection() {
   const dragging = useRef(false);
   const snapTimer = useRef(0);
 
+  useEffect(() => {
+    const onRank = e => { setRank(e.detail); setSort('role'); setSettling(true); setOffset(0); setActiveId(null); };
+    window.addEventListener('work-rank', onRank);
+    return () => window.removeEventListener('work-rank', onRank);
+  }, []);
+
   // The nav's Work menu picks a category from outside this component.
   useEffect(() => {
     const onPick = e => { setFilter(e.detail); setSettling(true); setOffset(0); setActiveId(null); };
@@ -158,7 +165,8 @@ export default function WorkSection() {
 
   const needle = query.trim().toLowerCase();
   const matched = projects.filter(p => (filter === 'all' || inGroup(p, filter)) && (!needle || needle.split(/\s+/).every(w => haystack(p).includes(w))));
-  const list = sort === 'az' ? [...matched].sort((a, b) => shortName(a.title).localeCompare(shortName(b.title))) : matched;
+  const rankOf = id => { const i = rank ? rank.ids.indexOf(id) : -1; return i < 0 ? 999 : i; };
+  const list = sort === 'role' && rank ? [...matched].sort((a, b) => rankOf(a.id) - rankOf(b.id)) : sort === 'az' ? [...matched].sort((a, b) => shortName(a.title).localeCompare(shortName(b.title))) : matched;
   const countIn = group => projects.filter(p => group === 'all' || inGroup(p, group)).length;
   const restart = () => { setSettling(true); setOffset(0); setActiveId(null); };
   const canExpand = !desktop && list.length > FIRST_COUNT;
@@ -310,6 +318,7 @@ export default function WorkSection() {
           {query && <button type="button" onClick={() => { setQuery(''); restart(); }} aria-label={c.clear}>×</button>}
         </label>
         <select value={sort} onChange={e => { setSort(e.target.value); restart(); }} aria-label={c.sort}>
+          {rank && <option value="role">{`Best for: ${rank.role.slice(0, 28)}`}</option>}
           <option value="featured">{c.featured}</option>
           <option value="az">{c.az}</option>
         </select>
@@ -323,6 +332,9 @@ export default function WorkSection() {
           </button>
         </div>
       </div>
+      {rank && sort === 'role' && (
+        <p className="work-meta" role="status"><strong>Ordered for “{rank.role}”.</strong> <button type="button" onClick={() => { setSort('featured'); setRank(null); restart(); }} style={{ background: 'none', border: 0, color: 'var(--accent)', cursor: 'pointer', textDecoration: 'underline', font: 'inherit' }}>Reset order</button></p>
+      )}
       <p className="work-meta" aria-live="polite">{c.showing(list.length, projects.length)}{view === 'list' && desktop && list.length > 1 && <span> · {c.hint}</span>}</p>
 
       {!active && (

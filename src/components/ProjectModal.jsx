@@ -8,6 +8,7 @@ import ScreenOverview from './ScreenOverview';
 import { linkedScreen } from '../data/projectLink';
 import { createPortal } from 'react-dom';
 import { variant, fallbackTo, preload } from '../utils/img';
+import { toggleShortlist, useShortlist } from '../utils/shortlist';
 import { ZoomIn, ZoomOut, Maximize2, Play } from 'lucide-react';
 import PrototypePlayer from './PrototypePlayer';
 import { hasPrototype, loadPrototype } from '../data/prototypes';
@@ -30,6 +31,31 @@ const parseMetrics = text => lines(text).map(l => { const [value, ...rest] = l.s
 
 const BA_LABEL = { en: { before: 'Before', after: 'After' }, ar: { before: 'قبل', after: 'بعد' } };
 
+function CompareSlider({ before, after, title, label, accent }) {
+  const [pos, setPos] = useState(50);
+  const box = useRef(null);
+  const move = (clientX) => {
+    const r = box.current.getBoundingClientRect();
+    setPos(Math.min(100, Math.max(0, ((clientX - r.left) / r.width) * 100)));
+  };
+  const chip = { position: 'absolute', top: 10, padding: '4px 10px', borderRadius: 100, background: 'rgba(0,0,0,0.65)', color: '#fff', font: '800 10px var(--font-display)', letterSpacing: '0.12em', textTransform: 'uppercase', pointerEvents: 'none' };
+  return (
+    <div ref={box} role="slider" tabIndex={0} aria-label={`${title}: ${label.before} / ${label.after}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(pos)}
+      onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); move(e.clientX); }}
+      onPointerMove={(e) => { if (e.buttons) move(e.clientX); }}
+      onKeyDown={(e) => { if (e.key === 'ArrowLeft') setPos((p) => Math.max(0, p - 5)); if (e.key === 'ArrowRight') setPos((p) => Math.min(100, p + 5)); }}
+      style={{ position: 'relative', borderRadius: 10, overflow: 'hidden', border: '1px solid #262626', background: '#111', touchAction: 'pan-y', cursor: 'ew-resize', userSelect: 'none', direction: 'ltr' }}>
+      <img src={after} alt="" draggable={false} loading="lazy" style={{ width: '100%', display: 'block' }} />
+      <img src={before} alt="" draggable={false} loading="lazy" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', clipPath: `inset(0 ${100 - pos}% 0 0)` }} />
+      <span style={{ ...chip, left: 10 }}>{label.before}</span>
+      <span style={{ ...chip, right: 10 }}>{label.after}</span>
+      <span aria-hidden="true" style={{ position: 'absolute', top: 0, bottom: 0, left: `${pos}%`, width: 2, background: accent, transform: 'translateX(-1px)', pointerEvents: 'none' }}>
+        <span style={{ position: 'absolute', top: '50%', left: '50%', width: 36, height: 36, borderRadius: '50%', background: accent, color: '#000', transform: 'translate(-50%,-50%)', display: 'grid', placeItems: 'center', font: '800 14px var(--font-display)' }}>⇆</span>
+      </span>
+    </div>
+  );
+}
+
 function BeforeAfter({ items, accent, lang }) {
   const label = BA_LABEL[lang] || BA_LABEL.en;
   const tag = { fontFamily: 'var(--font-display)', fontSize: '10px', fontWeight: 800, letterSpacing: '0.12em', textTransform: 'uppercase', color: accent, margin: '0 0 6px' };
@@ -39,18 +65,14 @@ function BeforeAfter({ items, accent, lang }) {
       {items.map((it, i) => (
         <figure key={i} style={{ margin: 0 }}>
           <figcaption style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '14px', color: 'rgba(242,237,232,0.9)', marginBottom: 10 }}>{it.title}</figcaption>
-          <div style={{ display: 'grid', gridTemplateColumns: it.before ? 'repeat(auto-fit, minmax(240px, 1fr))' : '1fr', gap: '12px' }}>
-            {it.before && (
-              <div>
-                <p style={tag}>{label.before}</p>
-                <img src={it.before} alt={`${it.title}: ${label.before}`} loading="lazy" style={shot} />
-              </div>
-            )}
+          {it.before ? (
+            <CompareSlider before={it.before} after={it.after} title={it.title} label={label} accent={accent} />
+          ) : (
             <div>
               <p style={tag}>{label.after}</p>
               <img src={it.after} alt={`${it.title}: ${label.after}`} loading="lazy" style={shot} />
             </div>
-          </div>
+          )}
           {it.caption && <p dir="auto" style={{ fontFamily: 'var(--font-body)', fontSize: '13px', lineHeight: 1.7, color: 'rgba(242,237,232,0.6)', margin: '10px 0 0' }}>{it.caption}</p>}
         </figure>
       ))}
@@ -103,6 +125,7 @@ function StudyBody({ k, text, accent }) {
 }
 
 export default function ProjectModal({ project, number, onClose, onStepProject }) {
+  const saved = useShortlist();
   const [activeScreen, setActiveScreen] = useState(() => linkedScreen(project, project?.screens?.length || 1));
   const [isPlaying, setIsPlaying] = useState(false);
   const [playSpeed, setPlaySpeed] = useState(SPEEDS[1]);
@@ -324,11 +347,19 @@ export default function ProjectModal({ project, number, onClose, onStepProject }
               color: project.accent, fontWeight: 700, marginBottom: '28px',
               letterSpacing: '0.02em',
             }}>{project.company}</p>
-            <p style={{ margin: '-14px 0 24px' }}>
+            <p style={{ margin: '-14px 0 10px' }}>
               <span style={{ display: 'inline-block', fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '10px', letterSpacing: '0.12em', textTransform: 'uppercase', padding: '5px 12px', borderRadius: '999px', border: `1px solid ${projectKind(project) === 'client' ? project.accent + '66' : 'rgba(230,180,80,.5)'}`, color: projectKind(project) === 'client' ? project.accent : '#e6b450' }}>
                 {(KIND_LABEL[lang] || KIND_LABEL.en)[projectKind(project)]}
               </span>
             </p>
+            <button type="button" onClick={() => toggleShortlist(project.id)} aria-pressed={saved.includes(project.id)}
+              style={{ margin: '0 0 24px', padding: '8px 16px', borderRadius: 100, cursor: 'pointer', font: '800 12px var(--font-display)', background: saved.includes(project.id) ? project.accent : 'transparent', color: saved.includes(project.id) ? '#000' : project.accent, border: `1px solid ${project.accent}` }}>
+              {saved.includes(project.id) ? '✓ In your shortlist' : '+ Add to shortlist'}
+            </button>
+            <button type="button" onClick={() => window.dispatchEvent(new CustomEvent('print-project', { detail: project.id }))}
+              style={{ margin: '0 0 24px 8px', padding: '8px 16px', borderRadius: 100, cursor: 'pointer', font: '800 12px var(--font-display)', background: 'transparent', color: 'rgba(242,237,232,0.8)', border: '1px solid rgba(242,237,232,0.3)' }}>
+              One-page PDF
+            </button>
 
             {/* Year & Details */}
             <div style={{ display: 'flex', gap: '12px', marginBottom: '32px' }}>

@@ -4,6 +4,8 @@ import { useLanguage } from '../hooks/useLanguage';
 import { KIND_LABEL, parseRows, projectKind } from '../data/siteModel';
 import { bestProjects, headline } from '../utils/proof';
 import { shortName } from '../utils/semantic';
+import { callRequestHref } from '../utils/callRequest';
+import { useScrollLock } from '../hooks/useScrollLock';
 import './JobFit.css';
 import './SkimView.css';
 
@@ -36,6 +38,7 @@ export default function SkimView() {
     return () => window.removeEventListener('keydown', onKey);
   }, [open, close]);
 
+  useScrollLock(open);
   const best = useMemo(() => bestProjects(content.projects, TOP), [content.projects]);
 
   if (!open) return null;
@@ -47,7 +50,7 @@ export default function SkimView() {
 
   return (
     <div className="cmdk-backdrop jf-backdrop" onMouseDown={(e) => { if (e.target === e.currentTarget) close(); }}>
-      <div className="cmdk jf skim" role="dialog" aria-modal="true" aria-labelledby="skim-title">
+      <div className="cmdk jf skim" data-scroll-ok role="dialog" aria-modal="true" aria-labelledby="skim-title">
         <div className="jf-head">
           <h2 id="skim-title">{c.title}</h2>
           <button type="button" className="jf-x" onClick={close} aria-label={c.close}>✕</button>
@@ -78,6 +81,7 @@ export default function SkimView() {
           </ol>
           {tools.length > 0 && (<><h3 className="jf-label">{c.tools}</h3><p className="skim-tools">{tools.join(' · ')}</p></>)}
           <div className="skim-actions">
+            {link(callRequestHref(content.contact.email), lang === 'ar' ? 'اطلب مكالمة 15 دقيقة' : 'Request a 15-min call')}
             {link(`mailto:${content.contact.email}`, c.email)}
             {content.contact.linkedin && link(content.contact.linkedin, 'LinkedIn', { target: '_blank', rel: 'noopener noreferrer' })}
             {content.contact.behance && link(content.contact.behance, 'Behance', { target: '_blank', rel: 'noopener noreferrer' })}

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useAdmin } from '../hooks/useAdmin';
 import { matchJob, openRef } from '../utils/semantic';
+import { useScrollLock } from '../hooks/useScrollLock';
 import './JobFit.css';
 
 export const OPEN_JOBFIT = 'open-jobfit';
@@ -17,6 +18,7 @@ const roleName = (text) => clip(text.split('\n').map((l) => l.trim()).find(Boole
 export default function JobFit() {
   const { content } = useAdmin();
   const [open, setOpen] = useState(false);
+  useScrollLock(open);
   const [text, setText] = useState('');
   const [phase, setPhase] = useState('idle'); // idle | working | done | error | short
   const [pct, setPct] = useState(0);
@@ -48,6 +50,7 @@ export default function JobFit() {
     try {
       const found = await matchJob(text, content, { onProgress: (p) => { if (p?.status === 'progress') setPct(Math.round(p.progress || 0)); } });
       setData({ ...found, role: roleName(text) });
+      if (found.ranking?.length) window.dispatchEvent(new CustomEvent('work-rank', { detail: { ids: found.ranking, role: roleName(text) } }));
       setPhase(found.results.length ? 'done' : 'error');
     } catch { setPhase('error'); }
   };
@@ -66,7 +69,7 @@ export default function JobFit() {
 
   return (
     <div className="cmdk-backdrop jf-backdrop" onMouseDown={(e) => { if (e.target === e.currentTarget) close(); }}>
-      <div className="cmdk jf" role="dialog" aria-modal="true" aria-labelledby="jf-title">
+      <div className="cmdk jf" data-scroll-ok role="dialog" aria-modal="true" aria-labelledby="jf-title">
         <div className="jf-head">
           <h2 id="jf-title">Does Abid fit this role?</h2>
           <button type="button" className="jf-x" onClick={close} aria-label="Close">✕</button>

@@ -1,0 +1,32 @@
+.sl-pill { position: fixed; left: 18px; bottom: 18px; z-index: 90; display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 100px; cursor: pointer;
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); background: rgba(var(--bg-dark-rgb), .85); backdrop-filter: blur(16px); color: var(--text-light); font: 800 13px var(--font-display); }
+.sl-pill svg { color: var(--accent); } .sl-pill b { background: var(--accent); color: var(--on-accent); border-radius: 100px; padding: 1px 8px; }
+.sl-pill:hover { border-color: var(--accent); }
+.sl-back { position: fixed; inset: 0; z-index: 400; display: grid; place-items: center; padding: 16px; background: rgba(0,0,0,.7); backdrop-filter: blur(6px); }
+.sl { width: min(520px, 100%); max-height: 88vh; overflow: auto; padding: 22px; border-radius: 24px; background: rgb(var(--bg-dark-rgb)); color: var(--text-light); border: 1px solid var(--border); box-shadow: 0 40px 100px -30px #000; }
+.sl header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.sl h2 { margin: 0; font: 800 20px var(--font-display); }
+.sl header button, .sl-x { background: none; border: 0; color: inherit; cursor: pointer; opacity: .7; padding: 6px; border-radius: 50%; } .sl header button:hover, .sl-x:hover { opacity: 1; }
+.sl-list { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 8px; }
+.sl-list li { display: flex; align-items: center; gap: 6px; border: 1px solid var(--border); border-radius: 16px; }
+.sl-open { flex: 1; text-align: start; display: grid; gap: 2px; padding: 12px 14px; background: none; border: 0; color: inherit; cursor: pointer; border-radius: 16px; }
+.sl-open:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.sl-open strong { font: 800 15px var(--font-display); } .sl-open small { opacity: .65; font-size: 12.5px; line-height: 1.4; }
+.sl-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.sl-actions button { padding: 10px 16px; border-radius: 100px; cursor: pointer; font: 800 12.5px var(--font-display); border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); background: none; color: var(--text-light); }
+.sl-actions button:first-child { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.sl-actions button:hover { border-color: var(--accent); } .sl-clear { opacity: .6; }
+.sl-note { min-height: 18px; margin: 10px 0 0; font-size: 12.5px; color: var(--accent); } .sl-empty { opacity: .7; }
+.sl-sheet, .sl-solo { display: none; }
+.sl-actions a.sl-call { padding: 10px 16px; border-radius: 100px; font: 800 12.5px var(--font-display); border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); color: var(--text-light); text-decoration: none; }
+.sl-actions a.sl-call:hover { border-color: var(--accent); }
+@media print {
+  html:has(body.sl-printing), body.sl-printing { background: #fff !important; height: auto; overflow: visible; }
+  body.sl-printing > *:not(.sl-back):not(.sl-solo) { display: none !important; }
+  body.sl-printing .sl-solo { display: block; color: #111; font: 14px/1.6 system-ui, sans-serif; padding: 10mm; }
+  .sl-solo h1 { font-size: 26px; margin: 0 0 4px; } .sl-solo p { margin: 8px 0; color: #333; } .sl-solo .sl-big { font-size: 18px; color: #111; } .sl-solo .sl-by { color: #666; font-size: 12px; }
+  body.sl-printing .sl-back { position: static; background: #fff; padding: 0; backdrop-filter: none; display: block; }
+  body.sl-printing .sl { display: none; }
+  body.sl-printing .sl-sheet { display: block; color: #111; font: 14px/1.5 system-ui, sans-serif; padding: 8mm; }
+  .sl-sheet h1 { font-size: 22px; margin: 0 0 4px; } .sl-sheet h2 { font-size: 15px; margin: 16px 0 2px; } .sl-sheet p { margin: 0; color: #333; }
+}
