@@ -23,17 +23,18 @@ const STEP_COPY = { en: { prev: 'Previous project', next: 'Next project', all: '
 const clampZoom = z => Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, +z.toFixed(2)));
 
 const STUDY_COPY = {
-  en: { role: 'My role', problem: 'The challenge', solution: 'My approach', process: 'The process', result: 'The outcome', metrics: 'By the numbers', evidence: 'Evidence', beforeAfter: 'Before and after' },
-  ar: { role: 'دوري', problem: 'التحدي', solution: 'أسلوبي', process: 'العملية', result: 'النتيجة', metrics: 'بالأرقام', evidence: 'الأدلة', beforeAfter: 'قبل وبعد' },
+  en: { role: 'My role', problem: 'The challenge', solution: 'My approach', process: 'The process', result: 'The outcome', metrics: 'By the numbers', evidence: 'Evidence', beforeAfter: 'From draft to finished' },
+  ar: { role: 'دوري', problem: 'التحدي', solution: 'أسلوبي', process: 'العملية', result: 'النتيجة', metrics: 'بالأرقام', evidence: 'الأدلة', beforeAfter: 'من المسودة إلى النتيجة' },
 };
 const STUDY_KEYS = ['role', 'problem', 'solution', 'process', 'result', 'metrics', 'evidence'];
 const lines = text => String(text || '').split('\n').map(s => s.trim()).filter(Boolean);
 const parseMetrics = text => lines(text).map(l => { const [value, ...rest] = l.split('|'); return { value: value.trim(), label: rest.join('|').trim() }; }).filter(m => m.value);
 
-const BA_LABEL = { en: { before: 'Before', after: 'After' }, ar: { before: 'قبل', after: 'بعد' } };
+const COMPARE_HINT = { en: 'Drag the line left for the high-fidelity design', ar: 'اسحب الخط لليسار لرؤية التصميم عالي الدقة' };
+const BA_LABEL = { en: { before: 'Draft', after: 'Final' }, ar: { before: 'المسودة', after: 'النهائي' } };
 
-function CompareSlider({ before, after, title, label, accent }) {
-  const [pos, setPos] = useState(50);
+function CompareSlider({ before, after, title, label, accent, fill = false, start = 50 }) {
+  const [pos, setPos] = useState(start);
   const box = useRef(null);
   const move = (clientX) => {
     const r = box.current.getBoundingClientRect();
@@ -45,11 +46,11 @@ function CompareSlider({ before, after, title, label, accent }) {
       onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); move(e.clientX); }}
       onPointerMove={(e) => { if (e.buttons) move(e.clientX); }}
       onKeyDown={(e) => { if (e.key === 'ArrowLeft') setPos((p) => Math.max(0, p - 5)); if (e.key === 'ArrowRight') setPos((p) => Math.min(100, p + 5)); }}
-      style={{ position: 'relative', borderRadius: 10, overflow: 'hidden', border: '1px solid #262626', background: '#111', touchAction: 'pan-y', cursor: 'ew-resize', userSelect: 'none', direction: 'ltr' }}>
-      <img src={after} alt="" draggable={false} loading="lazy" style={{ width: '100%', display: 'block' }} />
-      <img src={before} alt="" draggable={false} loading="lazy" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', clipPath: `inset(0 ${100 - pos}% 0 0)` }} />
-      <span style={{ ...chip, left: 10 }}>{label.before}</span>
-      <span style={{ ...chip, right: 10 }}>{label.after}</span>
+      style={{ ...(fill ? { position: 'absolute', inset: 0, background: '#0d0d0d' } : { position: 'relative', borderRadius: 10, border: '1px solid #262626', background: '#111' }), overflow: 'hidden', touchAction: 'pan-y', cursor: 'ew-resize', userSelect: 'none', direction: 'ltr' }}>
+      <img src={after} alt="" draggable={false} loading={fill ? 'eager' : 'lazy'} style={fill ? { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain' } : { width: '100%', display: 'block' }} />
+      <img src={before} alt="" draggable={false} loading={fill ? 'eager' : 'lazy'} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: fill ? 'contain' : 'cover', clipPath: `inset(0 ${100 - pos}% 0 0)` }} />
+      <span style={{ ...chip, left: 10, ...(fill ? { top: 80 } : {}) }}>{label.before}</span>
+      <span style={{ ...chip, right: 10, ...(fill ? { top: 80 } : {}) }}>{label.after}</span>
       <span aria-hidden="true" style={{ position: 'absolute', top: 0, bottom: 0, left: `${pos}%`, width: 2, background: accent, transform: 'translateX(-1px)', pointerEvents: 'none' }}>
         <span style={{ position: 'absolute', top: '50%', left: '50%', width: 36, height: 36, borderRadius: '50%', background: accent, color: '#000', transform: 'translate(-50%,-50%)', display: 'grid', placeItems: 'center', font: '800 14px var(--font-display)' }}>⇆</span>
       </span>
@@ -58,16 +59,18 @@ function CompareSlider({ before, after, title, label, accent }) {
 }
 
 function BeforeAfter({ items, accent, lang }) {
-  const label = BA_LABEL[lang] || BA_LABEL.en;
+  const fallback = BA_LABEL[lang] || BA_LABEL.en;
   const tag = { fontFamily: 'var(--font-display)', fontSize: '10px', fontWeight: 800, letterSpacing: '0.12em', textTransform: 'uppercase', color: accent, margin: '0 0 6px' };
   const shot = { width: '100%', display: 'block', borderRadius: '10px', border: '1px solid #262626', background: '#111' };
   return (
     <div style={{ display: 'grid', gap: '26px' }}>
-      {items.map((it, i) => (
+      {items.map((it, i) => {
+        const label = { ...fallback, ...(it.labels || {}) };
+        return (
         <figure key={i} style={{ margin: 0 }}>
           <figcaption style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '14px', color: 'rgba(242,237,232,0.9)', marginBottom: 10 }}>{it.title}</figcaption>
           {it.before ? (
-            <CompareSlider before={it.before} after={it.after} title={it.title} label={label} accent={accent} />
+            <CompareSlider before={it.before} after={it.after} title={it.title} label={label} accent={accent} start={it.start ?? 50} />
           ) : (
             <div>
               <p style={tag}>{label.after}</p>
@@ -76,7 +79,8 @@ function BeforeAfter({ items, accent, lang }) {
           )}
           {it.caption && <p dir="auto" style={{ fontFamily: 'var(--font-body)', fontSize: '13px', lineHeight: 1.7, color: 'rgba(242,237,232,0.6)', margin: '10px 0 0' }}>{it.caption}</p>}
         </figure>
-      ))}
+        );
+      })}
     </div>
   );
 }
@@ -166,6 +170,7 @@ export default function ProjectModal({ project, number, onClose, onStepProject }
   }, [zoom, scaleMV]);
 
   const screens = project?.screens?.length ? project.screens : [project?.image].filter(Boolean);
+  const comparePair = project?.beforeAfter?.find((it) => it.before && it.before === screens[activeScreen]) || null;
 
   // Warm the next and previous screens so flipping through a project never shows a blank frame.
   useEffect(() => {
@@ -570,6 +575,13 @@ export default function ProjectModal({ project, number, onClose, onStepProject }
                   />
                 </motion.div>
               </AnimatePresence>
+
+              {comparePair && (
+                <div style={{ position: 'absolute', inset: 0, zIndex: 10 }}>
+                  <CompareSlider key={comparePair.before} fill start={comparePair.start ?? 50} before={comparePair.before} after={comparePair.after} title={comparePair.title} label={{ ...(BA_LABEL[lang] || BA_LABEL.en), ...(comparePair.labels || {}) }} accent={project.accent} />
+                  <p style={{ position: 'absolute', bottom: 84, left: '50%', transform: 'translateX(-50%)', margin: 0, padding: '6px 14px', borderRadius: 100, background: 'rgba(8,8,8,0.72)', color: '#f2ede8', font: '700 12px var(--font-body)', pointerEvents: 'none', whiteSpace: 'nowrap' }}>{(COMPARE_HINT[lang] || COMPARE_HINT.en)}</p>
+                </div>
+              )}
 
               {/* Side arrows: on the image itself, so they never scroll out of view */}
               {screens.length > 1 && [

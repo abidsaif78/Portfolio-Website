@@ -106,7 +106,11 @@
             "title": "Home page",
             "before": "asset:uploads/kulud-before-home.webp",
             "after": "asset:uploads/kulud-after-home.webp",
-            "caption": "Left: the old kuludonline.com (archived capture, May 2022). Right: the redesigned site."
+            "caption": "Left: the old kuludonline.com (archived capture, May 2022). Right: the redesigned site.",
+            "labels": {
+              "before": "Old site",
+              "after": "Redesign"
+            }
           },
           {
             "title": "Category page",
@@ -340,7 +344,31 @@
         "process": "Led the UI/UX team workflow for driver and rider journeys.\nBuilt a tap-through prototype covering 180 screens in 12 journeys.\nTested the prototype with 5 to 10 people.",
         "result": "A complete driver and rider app design with a tested prototype. Bfare was a concept and was never launched, and I did not measure a result.",
         "metrics": "180 | Prototype screens\n12 | User journeys\n5-10 | People who tested the prototype",
-        "evidence": "Testing | The prototype was tested with 5 to 10 people.\nPrototype | Tap-through, covering driver and rider journeys."
+        "evidence": "Testing | The prototype was tested with 5 to 10 people.\nPrototype | Tap-through, covering driver and rider journeys.",
+        "beforeAfter": [
+          {
+            "title": "Rider app flow",
+            "before": "asset:uploads/eb3ee6973f345c70ef09.jpg",
+            "after": "asset:uploads/8efee0dbd45cbb289047.jpg",
+            "caption": "Left: the workflow and wireframes for a ride, from search to payment. Right: the finished screens for the same trip.",
+            "labels": {
+              "before": "Low fidelity",
+              "after": "High fidelity"
+            },
+            "start": 84
+          },
+          {
+            "title": "Operations dashboard",
+            "before": "asset:uploads/c44738f2f743e87f2e7c.jpg",
+            "after": "asset:uploads/6b1a7de67e135a6a3eee.jpg",
+            "caption": "Left: the dashboard wireframes. Right: the finished control room for the operations team.",
+            "labels": {
+              "before": "Low fidelity",
+              "after": "High fidelity"
+            },
+            "start": 84
+          }
+        ]
       },
       {
         "id": "07",
@@ -468,7 +496,20 @@
         "process": "Designed the app flows end to end as a single designer.\nBuilt a tap-through prototype covering 75 screens in 7 journeys.\nTested the prototype with 5 to 10 people.",
         "result": "Testers finished building a CV faster in the prototype. I did not record exact timings.",
         "metrics": "75 | Prototype screens\n7 | User journeys\n5-10 | People who tested the prototype",
-        "evidence": "Testing | The prototype was tested with 5 to 10 people.\nPrototype | Tap-through, with loading, empty, error and success states."
+        "evidence": "Testing | The prototype was tested with 5 to 10 people.\nPrototype | Tap-through, with loading, empty, error and success states.",
+        "beforeAfter": [
+          {
+            "title": "Wireframes to final screens",
+            "before": "asset:uploads/dbddcdade1e059c72ffc.jpg",
+            "after": "asset:uploads/resumee-high-fidelity-flow.jpg",
+            "caption": "Left: the low-fidelity wireframes for all 16 screens, in greyscale. Right: the same 16 screens in high fidelity, from onboarding to jobs and career tips.",
+            "labels": {
+              "before": "Low fidelity",
+              "after": "High fidelity"
+            },
+            "start": 84
+          }
+        ]
       },
       {
         "id": "02",
@@ -611,7 +652,31 @@
         "process": "Designed the app flows end to end as the only designer.\nBuilt a tap-through prototype covering 78 screens in 5 journeys.\nTested the prototype with fewer than 5 people.",
         "result": "Testers connected with other people faster in the prototype. The test was small and I did not record exact timings.",
         "metrics": "78 | Prototype screens\n5 | User journeys\n<5 | People who tested the prototype",
-        "evidence": "Testing | A small test of the prototype with fewer than 5 people.\nPrototype | Tap-through, with loading, empty, error and success states."
+        "evidence": "Testing | A small test of the prototype with fewer than 5 people.\nPrototype | Tap-through, with loading, empty, error and success states.",
+        "beforeAfter": [
+          {
+            "title": "App screens",
+            "before": "asset:uploads/ab07518d8d840fa95fdb.jpg",
+            "after": "asset:uploads/3d51575a8e5d38027c77.jpg",
+            "caption": "Left: the low-fidelity wireframes for the main screens. Right: the finished designs for the same screens.",
+            "labels": {
+              "before": "Low fidelity",
+              "after": "High fidelity"
+            },
+            "start": 84
+          },
+          {
+            "title": "Calls",
+            "before": "asset:uploads/f729df83345a39e77617.jpg",
+            "after": "asset:uploads/bab886c3e4efd56b2a8c.jpg",
+            "caption": "Left: the call and chat wireframes. Right: the finished incoming, in-call and history screens.",
+            "labels": {
+              "before": "Low fidelity",
+              "after": "High fidelity"
+            },
+            "start": 84
+          }
+        ]
       },
       {
         "id": "08",
@@ -2384,7 +2449,11 @@
             "title": "الصفحة الرئيسية",
             "before": "asset:uploads/kulud-before-home.webp",
             "after": "asset:uploads/kulud-after-home.webp",
-            "caption": "يسارًا: موقع كلود القديم (نسخة أرشيفية، مايو 2022). يمينًا: الموقع بعد إعادة التصميم."
+            "caption": "يسارًا: موقع كلود القديم (نسخة أرشيفية، مايو 2022). يمينًا: الموقع بعد إعادة التصميم.",
+            "labels": {
+              "before": "الموقع القديم",
+              "after": "بعد إعادة التصميم"
+            }
           },
           {
             "title": "صفحة الفئة",
@@ -2618,7 +2687,31 @@
         "process": "قدت سير عمل فريق UI/UX لرحلات السائق والراكب.\nبنيت نموذجاً أولياً قابلاً للنقر يغطي 180 شاشة في 12 رحلة.\nاختبرت النموذج مع 5 إلى 10 أشخاص.",
         "result": "تصميم كامل لتطبيق السائق والراكب مع نموذج أولي مُختبر. كان بي فير مفهوماً ولم يُطلق، ولم أقس نتيجة.",
         "metrics": "180 | شاشة في النموذج\n12 | رحلة مستخدم\n5-10 | أشخاص اختبروا النموذج",
-        "evidence": "الاختبار | اختُبر النموذج الأولي مع 5 إلى 10 أشخاص.\nالنموذج الأولي | قابل للنقر ويغطي رحلات السائق والراكب."
+        "evidence": "الاختبار | اختُبر النموذج الأولي مع 5 إلى 10 أشخاص.\nالنموذج الأولي | قابل للنقر ويغطي رحلات السائق والراكب.",
+        "beforeAfter": [
+          {
+            "title": "مسار تطبيق الراكب",
+            "before": "asset:uploads/eb3ee6973f345c70ef09.jpg",
+            "after": "asset:uploads/8efee0dbd45cbb289047.jpg",
+            "caption": "يسارًا: مسار الرحلة والمخططات الأولية من البحث إلى الدفع. يمينًا: الشاشات النهائية لنفس الرحلة.",
+            "labels": {
+              "before": "دقة منخفضة",
+              "after": "دقة عالية"
+            },
+            "start": 84
+          },
+          {
+            "title": "لوحة العمليات",
+            "before": "asset:uploads/c44738f2f743e87f2e7c.jpg",
+            "after": "asset:uploads/6b1a7de67e135a6a3eee.jpg",
+            "caption": "يسارًا: مخططات لوحة التحكم الأولية. يمينًا: غرفة التحكم النهائية لفريق العمليات.",
+            "labels": {
+              "before": "دقة منخفضة",
+              "after": "دقة عالية"
+            },
+            "start": 84
+          }
+        ]
       },
       {
         "id": "07",
@@ -2746,7 +2839,20 @@
         "process": "صممت مسارات التطبيق كاملة بصفتي المصمم الوحيد.\nبنيت نموذجاً أولياً قابلاً للنقر يغطي 75 شاشة في 7 رحلات.\nاختبرت النموذج مع 5 إلى 10 أشخاص.",
         "result": "أنهى المختبرون بناء السيرة الذاتية أسرع في النموذج الأولي. لم أسجل أزمنة دقيقة.",
         "metrics": "75 | شاشة في النموذج\n7 | رحلات مستخدم\n5-10 | أشخاص اختبروا النموذج",
-        "evidence": "الاختبار | اختُبر النموذج الأولي مع 5 إلى 10 أشخاص.\nالنموذج الأولي | قابل للنقر مع حالات التحميل والفراغ والخطأ والنجاح."
+        "evidence": "الاختبار | اختُبر النموذج الأولي مع 5 إلى 10 أشخاص.\nالنموذج الأولي | قابل للنقر مع حالات التحميل والفراغ والخطأ والنجاح.",
+        "beforeAfter": [
+          {
+            "title": "من المخطط إلى الشاشات النهائية",
+            "before": "asset:uploads/dbddcdade1e059c72ffc.jpg",
+            "after": "asset:uploads/resumee-high-fidelity-flow.jpg",
+            "caption": "يسارًا: المخططات الأولية منخفضة الدقة للشاشات الست عشرة بالرمادي. يمينًا: الشاشات نفسها بدقة عالية، من التعريف حتى الوظائف ونصائح المسار المهني.",
+            "labels": {
+              "before": "دقة منخفضة",
+              "after": "دقة عالية"
+            },
+            "start": 84
+          }
+        ]
       },
       {
         "id": "02",
@@ -2889,7 +2995,31 @@
         "process": "صممت مسارات التطبيق كاملة بصفتي المصمم الوحيد.\nبنيت نموذجاً أولياً قابلاً للنقر يغطي 78 شاشة في 5 رحلات.\nاختبرت النموذج مع أقل من 5 أشخاص.",
         "result": "تواصل المختبرون مع الآخرين أسرع في النموذج الأولي. كان الاختبار صغيراً ولم أسجل أزمنة دقيقة.",
         "metrics": "78 | شاشة في النموذج\n5 | رحلات مستخدم\n<5 | أشخاص اختبروا النموذج",
-        "evidence": "الاختبار | اختبار صغير للنموذج الأولي مع أقل من 5 أشخاص.\nالنموذج الأولي | قابل للنقر مع حالات التحميل والفراغ والخطأ والنجاح."
+        "evidence": "الاختبار | اختبار صغير للنموذج الأولي مع أقل من 5 أشخاص.\nالنموذج الأولي | قابل للنقر مع حالات التحميل والفراغ والخطأ والنجاح.",
+        "beforeAfter": [
+          {
+            "title": "شاشات التطبيق",
+            "before": "asset:uploads/ab07518d8d840fa95fdb.jpg",
+            "after": "asset:uploads/3d51575a8e5d38027c77.jpg",
+            "caption": "يسارًا: المخططات الأولية منخفضة الدقة للشاشات الرئيسية. يمينًا: التصاميم النهائية لنفس الشاشات.",
+            "labels": {
+              "before": "دقة منخفضة",
+              "after": "دقة عالية"
+            },
+            "start": 84
+          },
+          {
+            "title": "المكالمات",
+            "before": "asset:uploads/f729df83345a39e77617.jpg",
+            "after": "asset:uploads/bab886c3e4efd56b2a8c.jpg",
+            "caption": "يسارًا: مخططات المكالمات والدردشة الأولية. يمينًا: شاشات المكالمة الواردة وأثناء المكالمة والسجل النهائية.",
+            "labels": {
+              "before": "دقة منخفضة",
+              "after": "دقة عالية"
+            },
+            "start": 84
+          }
+        ]
       },
       {
         "id": "08",
