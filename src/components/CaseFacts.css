@@ -1,0 +1,5 @@
+.case-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 0 0 32px; }
+.case-fact { margin: 0; padding: 16px 18px; border-radius: 12px; background: #111; border: 1px solid #222; border-top: 2px solid var(--cf-accent, var(--accent)); }
+.case-fact dt { margin: 0 0 8px; font: 800 10px var(--font-display); letter-spacing: .15em; text-transform: uppercase; color: var(--cf-accent, var(--accent)); }
+.case-fact dd { margin: 0; font: 500 13px/1.55 var(--font-body); color: #d8d2cb; }
+.case-fact dd b { display: block; margin-bottom: 4px; font: 900 26px/1 var(--font-display); letter-spacing: -.03em; color: #f2ede8; }

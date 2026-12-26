@@ -9,7 +9,7 @@ const send = (name, title) => {
   window.goatcounter.count({ path: `event/${name}`, title: title || name, event: true });
 };
 
-const EVENTS = { 'open-skim': 'opened-30-second-view', 'open-cv': 'opened-cv-page', 'open-jobfit': 'opened-job-match', 'print-project': 'saved-project-pdf', 'open-shortlist': 'opened-shortlist', 'work-rank': 'matched-a-job-description' };
+const EVENTS = { 'open-skim': 'opened-30-second-view', 'open-cv': 'opened-cv-page', 'open-hire': 'opened-work-with-me-page', 'open-jobfit': 'opened-job-match', 'print-project': 'saved-project-pdf', 'open-shortlist': 'opened-shortlist', 'work-rank': 'matched-a-job-description' };
 
 export function initAnalytics() {
   if (!ENABLED) return undefined;

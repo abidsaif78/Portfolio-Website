@@ -1,3 +1,4 @@
+import CaseFacts from './CaseFacts';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence, useMotionValue, animate as animateValue } from 'framer-motion';
 import PdfDownloads from './PdfDownloads';
@@ -372,6 +373,8 @@ export default function ProjectModal({ project, number, onClose, onStepProject }
                 {project.year}
               </div>
             </div>
+
+            <CaseFacts project={project} lang={lang} accent={project.accent} />
 
             {/* Description */}
             <p style={{

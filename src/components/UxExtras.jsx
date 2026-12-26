@@ -4,6 +4,7 @@ import ChatWidget from './ChatWidget';
 import JobFit from './JobFit';
 import SkimView from './SkimView';
 import CvView from './CvView';
+import HirePage from './HirePage';
 import Shortlist from './Shortlist';
 import { initAnalytics } from '../utils/analytics';
 
@@ -59,6 +60,7 @@ export default function UxExtras() {
       <JobFit />
       <SkimView />
       <CvView />
+      <HirePage />
       <Shortlist />
       <button type="button" className={`cmd-hint${past ? ' show' : ''}`} tabIndex={past ? 0 : -1}
         onClick={() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true }))}>

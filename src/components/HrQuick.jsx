@@ -3,8 +3,8 @@ import { callRequestHref } from '../utils/callRequest';
 import './HrQuick.css';
 
 const COPY = {
-  en: { title: 'Hiring for a larger team?', sub: 'Everything an HR screen needs, in under a minute.', skim: '30-second view', cv: 'View CV', match: 'Match a job description', call: 'Request a 15-min call' },
-  ar: { title: 'تُوظّف لفريق كبير؟', sub: 'كل ما تحتاجه مراجعة الموارد البشرية في أقل من دقيقة.', skim: 'عرض في 30 ثانية', cv: 'السيرة الذاتية', match: 'طابق وصفًا وظيفيًا', call: 'اطلب مكالمة 15 دقيقة' },
+  en: { title: 'Hiring for a larger team?', sub: 'Everything an HR screen needs, in under a minute.', skim: '30-second view', cv: 'View CV', hire: 'Work with me', match: 'Match a job description', call: 'Request a 15-min call' },
+  ar: { title: 'تُوظّف لفريق كبير؟', sub: 'كل ما تحتاجه مراجعة الموارد البشرية في أقل من دقيقة.', skim: 'عرض في 30 ثانية', cv: 'السيرة الذاتية', hire: 'اعمل معي', match: 'طابق وصفًا وظيفيًا', call: 'اطلب مكالمة 15 دقيقة' },
 };
 const fire = (name) => () => window.dispatchEvent(new Event(name));
 
@@ -18,6 +18,7 @@ export default function HrQuick({ email }) {
       <span>{c.sub}</span>
       <div>
         <button type="button" onClick={fire('open-skim')}>{c.skim}</button>
+        <button type="button" onClick={fire('open-hire')}>{c.hire}</button>
         <button type="button" onClick={fire('open-cv')}>{c.cv}</button>
         {lang === 'en' && <button type="button" onClick={fire('open-jobfit')}>{c.match}</button>}
         <a href={callRequestHref(email)}>{c.call}</a>
