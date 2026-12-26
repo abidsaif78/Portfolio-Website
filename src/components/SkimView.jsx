@@ -64,6 +64,7 @@ export default function SkimView() {
           <ul className="skim-facts">
             {parseRows(t.heroProof, ['value', 'label']).map((r) => <li key={r.label}><b>{r.value}</b><span>{r.label}</span></li>)}
             <li><b>{content.contact.location}</b><span>{content.contact.availability}</span></li>
+            <li><b>{lang === 'ar' ? 'مستوى أول' : 'Senior level'}</b><span>{lang === 'ar' ? 'وظائف دائمة · العربية والإنجليزية' : 'Permanent roles · English, Arabic'}</span></li>
           </ul>
           <h3 className="jf-label">{c.proof}</h3>
           <ol className="jf-results">

@@ -69,6 +69,7 @@ export default function CvView() {
           <h1>{nav.name}</h1>
           <p className="cv-title">{nav.subtitle}</p>
           <p>{line}</p>
+          <p>{lang === 'ar' ? 'مستوى أول · وظائف دائمة · اللغات: العربية والإنجليزية' : 'Senior level · Permanent roles · Languages: English, Arabic'}</p>
           <p>{[site, contact.linkedin, contact.behance].filter(Boolean).join('  |  ')}</p>
         </header>
 

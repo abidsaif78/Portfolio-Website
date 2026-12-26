@@ -5,6 +5,7 @@ import { useLanguage } from '../hooks/useLanguage';
 import { useBreakpoint } from '../hooks/useBreakpoint';
 import Rich from './Rich';
 import ContactIcon from './ContactIcon';
+import HrQuick from './HrQuick';
 import { deliver } from '../data/delivery';
 import { BASE } from '../data/siteState';
 
@@ -117,6 +118,8 @@ export default function ContactSection() {
               <p style={{ fontFamily: 'var(--font-body)', fontSize: '16px', lineHeight: 1.8, color: 'var(--text-muted)', marginBottom: '48px', maxWidth: '380px' }}>
                 {c.subtext}
               </p>
+
+              <HrQuick email={content.contact.email} />
 
               {bookingUrl && (
                 <motion.a href={bookingUrl} target="_blank" rel="noopener noreferrer"

@@ -1,3 +1,4 @@
+import OrgLogo from './OrgLogo';
 import { motion, useInView, useScroll, useTransform } from 'framer-motion';
 import { useRef } from 'react';
 import { GraduationCap, Wrench, Award, Layers, ChevronDown } from 'lucide-react';
@@ -6,6 +7,7 @@ import Rich from './Rich';
 import './Skills.css';
 import SoftwareIcon from './SoftwareIcon';
 import { useLocale } from '../hooks/useLocale';
+import { useLanguage } from '../hooks/useLanguage';
 import { parseRows } from '../data/siteModel';
 
 const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.1 } } };
@@ -19,13 +21,14 @@ export default function AboutSection() {
 
   const { isMobile, isTablet } = useBreakpoint();
   const t = useLocale().text;
+  const { lang } = useLanguage();
   const stats = parseRows(t.stats, ['value', 'label']);
   // One group per line: "name | skill, skill". Arabic commas work too.
   const skillGroups = parseRows(t.skills, ['group', 'items'])
     .map(({ group, items }) => ({ group, items: items.split(/[,،]/).map(x => x.trim()).filter(Boolean) }));
   const tools = parseRows(t.software, ['icon', 'name']);
   const aiTools = parseRows(t.aiTools, ['icon', 'name']);
-  const certs = parseRows(t.certs, ['year', 'title', 'org']);
+  const certs = parseRows(t.certs, ['year', 'title', 'org', 'url']);
 
   const pad = isMobile ? '56px 20px' : isTablet ? '64px 40px' : '80px 80px';
 
@@ -153,10 +156,14 @@ export default function AboutSection() {
                 style={{ padding: '24px 28px', borderRadius: '10px', border: '1px solid var(--border)', background: 'var(--bg-card)', transition: 'border-color 0.3s ease' }}>
                 <div style={{ fontFamily: 'var(--font-display)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.15em', color: 'var(--accent)', marginBottom: '10px' }}>{c.year}</div>
                 <div style={{ fontFamily: 'var(--font-display)', fontSize: '14px', fontWeight: 700, color: 'var(--text-light)', marginBottom: '6px', lineHeight: 1.3 }}>{c.title}</div>
-                <div style={{ fontFamily: 'var(--font-body)', fontSize: '12px', color: 'var(--text-muted)' }}>{c.org}</div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontFamily: 'var(--font-body)', fontSize: '12px', color: 'var(--text-muted)' }}><OrgLogo org={c.org} /><span>{c.org}</span></div>
+                {/^https:\/\/(www\.)?coursera\.org\//.test(c.url) && (
+                  <a href={c.url} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-block', marginTop: '12px', fontFamily: 'var(--font-display)', fontSize: '12px', fontWeight: 800, color: 'var(--accent)', textDecoration: 'none', borderBottom: '1px solid color-mix(in srgb, var(--accent) 50%, transparent)' }}>{lang === 'ar' ? 'تحقق من الشهادة ↗' : 'Verify certificate ↗'}</a>
+                )}
               </motion.div>
             ))}
           </div>
+          <a href="https://www.linkedin.com/in/abid-saif-2137b5156/details/certifications/" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-block', marginTop: '20px', fontFamily: 'var(--font-display)', fontSize: '13px', fontWeight: 800, color: 'var(--accent)', textDecoration: 'none', borderBottom: '1px solid color-mix(in srgb, var(--accent) 50%, transparent)' }}>{lang === 'ar' ? 'تحقق من كل الشهادات على لينكدإن ↗' : 'Verify all certificates on LinkedIn ↗'}</a>
         </motion.div>
       </motion.div>
     </section>

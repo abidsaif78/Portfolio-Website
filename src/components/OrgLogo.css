@@ -1,0 +1,2 @@
+.org-logo { flex-shrink: 0; color: var(--text-light); opacity: .85; }
+.org-badge { padding: 3px 8px; border-radius: 6px; border: 1px solid var(--border); font: 800 10px var(--font-display); letter-spacing: .06em; text-transform: uppercase; }

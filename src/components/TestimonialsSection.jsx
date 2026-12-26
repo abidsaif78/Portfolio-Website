@@ -1,3 +1,4 @@
+import Recommendations from './Recommendations';
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { useLanguage } from '../hooks/useLanguage';
@@ -183,6 +184,14 @@ function RatingSummary() {
   );
 }
 
+// The generated sample reviews and the "Google reviews" badge stay off: only real LinkedIn
+// recommendations are shown (see src/data/recommendations.js).
+const SHOW_GENERATED_REVIEWS = false;
+const HEAD = {
+  en: { label: '— Recommendations', heading: 'What colleagues\nsay *about me.*' },
+  ar: { label: '— التوصيات', heading: 'ماذا يقول\nزملائي *عني.*' },
+};
+
 /* ── Main Section ────────────────────────────────────────────── */
 export default function TestimonialsSection() {
   const ref = useRef(null);
@@ -191,7 +200,6 @@ export default function TestimonialsSection() {
   const { isMobile, isTablet } = useBreakpoint();
 
   const allReviews = useAdmin().reviews;
-  const t = useLocale().text;
   const reviews = lang === 'ar' ? allReviews.ar : allReviews.en;
   const mid = Math.ceil(reviews.length / 2);
   const row1 = reviews.slice(0, mid);
@@ -232,7 +240,7 @@ export default function TestimonialsSection() {
           <div style={{ display: 'flex', alignItems: isMobile ? 'flex-start' : 'flex-end', justifyContent: 'space-between', flexDirection: isMobile ? 'column' : 'row', flexWrap: 'wrap', gap: '32px' }}>
             <div>
               <p className="section-label">
-                {t.reviewsLabel}
+                {(HEAD[lang] || HEAD.en).label}
               </p>
               <h2 style={{
                 fontFamily: 'var(--font-display)', fontWeight: 900,
@@ -240,7 +248,7 @@ export default function TestimonialsSection() {
                 lineHeight: 1.0, letterSpacing: '-0.04em',
                 color: 'var(--text-light)',
               }}>
-                <Rich text={t.reviewsHeading} mark={{ color: 'var(--accent)' }} />
+                <Rich text={(HEAD[lang] || HEAD.en).heading} mark={{ color: 'var(--accent)' }} />
               </h2>
             </div>
             <motion.div
@@ -248,14 +256,16 @@ export default function TestimonialsSection() {
               animate={inView ? { opacity: 1, scale: 1 } : {}}
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
             >
-              <RatingSummary />
+              {SHOW_GENERATED_REVIEWS && <RatingSummary />}
             </motion.div>
           </div>
         </motion.div>
       </div>
 
+      <div style={{ '--rec-pad': sidePad }}><Recommendations /></div>
+
       {/* Marquee rows */}
-      <motion.div
+      {SHOW_GENERATED_REVIEWS && <motion.div
         initial={{ opacity: 0, y: 30 }}
         animate={inView ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.35 }}
@@ -275,7 +285,7 @@ export default function TestimonialsSection() {
             <MarqueeTrack reviews={row2} direction={-1} speed={28} cardWidth={cardWidth} />
           </div>
         )}
-      </motion.div>
+      </motion.div>}
     </section>
   );
 }

@@ -1,0 +1,6 @@
+.hrq { display: grid; gap: 6px; margin: 0 0 36px; padding: 18px 20px; max-width: 460px; border-radius: 20px; border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); background: color-mix(in srgb, var(--accent) 6%, transparent); }
+.hrq strong { font: 800 16px var(--font-display); color: var(--text-light); }
+.hrq span { font-size: 13px; color: var(--text-muted); }
+.hrq div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.hrq button, .hrq a { padding: 9px 15px; border-radius: 100px; cursor: pointer; text-decoration: none; font: 800 12.5px var(--font-display); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); background: none; color: var(--text-light); transition: background .2s, color .2s; }
+.hrq button:hover, .hrq a:hover, .hrq button:focus-visible, .hrq a:focus-visible { background: var(--accent); color: var(--on-accent); }

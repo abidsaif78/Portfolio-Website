@@ -89,6 +89,7 @@ export default function Hero() {
           <div className="hero-actions">
             <a className="hero-btn primary" href="#work">{content.hero.ctaPrimary}</a>
             <a className="hero-btn" href="#contact">{t.heroContact}</a>
+            <button type="button" className="hero-btn" onClick={() => window.dispatchEvent(new Event('open-cv'))}>{lang === 'ar' ? 'السيرة الذاتية' : 'View CV'}</button>
             {lang === 'en' && <button type="button" className="hero-btn" onClick={() => window.dispatchEvent(new Event('open-jobfit'))}>Match a job description</button>}
           </div>
           <button type="button" className="hero-skim" onClick={() => window.dispatchEvent(new Event('open-skim'))}>

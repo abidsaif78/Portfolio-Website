@@ -2250,7 +2250,7 @@
       "softwareTitle": "Tools & Software",
       "software": "🎨 | Figma\n🖌️ | Adobe XD\n🖼️ | Photoshop\n✏️ | Illustrator\n📰 | InDesign\n🎬 | After Effects\n🎞️ | Premiere Pro\n🔥 | Firefly\n🪟 | Microsoft 365",
       "certsTitle": "Certifications",
-      "certs": "2023 | Specialization in UI/UX Designing | California Institute of Arts, USA\n2023 | Principles of UX/UI Design | Meta\n2023 | Agile with Atlassian Jira | Atlassian\n2023 | Software Processes & Agile Practices | Atlassian",
+      "certs": "2025 | UI/UX Design Program | TeKnowledge\n2023 | Foundations of User Experience (UX) Design | Google | https://www.coursera.org/account/accomplishments/verify/JXJTX7VCBJ3T\n2023 | Software Processes & Agile Practices | University of Alberta\n2023 | Digital Product Management: Modern Fundamentals | University of Virginia Darden School of Business\n2023 | Principles of UX/UI Design | Meta\n2023 | Advanced Styling with Responsive Design | University of Michigan\n2023 | Digital Transformation | University of Virginia\n2023 | Design Thinking for Innovation | University of Virginia\n2023 | Agile with Atlassian Jira | Atlassian\n2023 | Specialization in UI/UX Designing | California Institute of Arts, USA | https://www.coursera.org/account/accomplishments/specialization/2Y8WWX5FRQBF",
       "servicesLabel": "— What I Do",
       "servicesHeading": "Where strategy\nmeets *craft.*",
       "reviewsLabel": "— Client Reviews",
@@ -4527,7 +4527,7 @@
       "softwareTitle": "الأدوات والبرامج",
       "software": "🎨 | Figma\n🖌️ | Adobe XD\n🖼️ | Photoshop\n✏️ | Illustrator\n📰 | InDesign\n🎬 | After Effects\n🎞️ | Premiere Pro\n🔥 | Firefly\n🪟 | Microsoft 365",
       "certsTitle": "الشهادات المهنية",
-      "certs": "2023 | تخصص في تصميم UI/UX | معهد كاليفورنيا للفنون، الولايات المتحدة\n2023 | مبادئ تصميم UX/UI | ميتا\n2023 | أجايل مع Atlassian Jira | أتلاسيان\n2023 | عمليات البرمجيات وممارسات أجايل | أتلاسيان",
+      "certs": "2025 | برنامج تصميم UI/UX | تيكنوليدج\n2023 | أسس تصميم تجربة المستخدم (UX) | جوجل | https://www.coursera.org/account/accomplishments/verify/JXJTX7VCBJ3T\n2023 | عمليات البرمجيات وممارسات أجايل | جامعة ألبرتا\n2023 | إدارة المنتجات الرقمية: الأساسيات الحديثة | كلية داردن للأعمال، جامعة فرجينيا\n2023 | مبادئ تصميم UX/UI | ميتا\n2023 | التنسيق المتقدم مع التصميم المتجاوب | جامعة ميشيغان\n2023 | التحول الرقمي | جامعة فرجينيا\n2023 | التفكير التصميمي للابتكار | جامعة فرجينيا\n2023 | أجايل مع Atlassian Jira | أتلاسيان\n2023 | تخصص في تصميم UI/UX | معهد كاليفورنيا للفنون، الولايات المتحدة | https://www.coursera.org/account/accomplishments/specialization/2Y8WWX5FRQBF",
       "servicesLabel": "— ما أقدمه",
       "servicesHeading": "حيث تلتقي الاستراتيجية\nبـ*الإتقان.*",
       "reviewsLabel": "— آراء العملاء",
@@ -5617,7 +5617,7 @@
     },
     {
       "id": "testimonials",
-      "visible": false
+      "visible": true
     },
     {
       "id": "contact",
