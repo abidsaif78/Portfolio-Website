@@ -49,8 +49,8 @@ function CompareSlider({ before, after, title, label, accent, fill = false, star
       style={{ ...(fill ? { position: 'absolute', inset: 0, background: '#0d0d0d' } : { position: 'relative', borderRadius: 10, border: '1px solid #262626', background: '#111' }), overflow: 'hidden', touchAction: 'pan-y', cursor: 'ew-resize', userSelect: 'none', direction: 'ltr' }}>
       <img src={after} alt="" draggable={false} loading={fill ? 'eager' : 'lazy'} style={fill ? { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain' } : { width: '100%', display: 'block' }} />
       <img src={before} alt="" draggable={false} loading={fill ? 'eager' : 'lazy'} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: fill ? 'contain' : 'cover', clipPath: `inset(0 ${100 - pos}% 0 0)` }} />
-      <span style={{ ...chip, left: 10, ...(fill ? { top: 80 } : {}) }}>{label.before}</span>
-      <span style={{ ...chip, right: 10, ...(fill ? { top: 80 } : {}) }}>{label.after}</span>
+      <span style={{ ...chip, left: 10, ...(fill ? { top: 'auto', bottom: 16 } : {}) }}>{label.before}</span>
+      <span style={{ ...chip, right: 10, ...(fill ? { top: 'auto', bottom: 16 } : {}) }}>{label.after}</span>
       <span aria-hidden="true" style={{ position: 'absolute', top: 0, bottom: 0, left: `${pos}%`, width: 2, background: accent, transform: 'translateX(-1px)', pointerEvents: 'none' }}>
         <span style={{ position: 'absolute', top: '50%', left: '50%', width: 36, height: 36, borderRadius: '50%', background: accent, color: '#000', transform: 'translate(-50%,-50%)', display: 'grid', placeItems: 'center', font: '800 14px var(--font-display)' }}>⇆</span>
       </span>
@@ -579,7 +579,7 @@ export default function ProjectModal({ project, number, onClose, onStepProject }
               {comparePair && (
                 <div style={{ position: 'absolute', inset: 0, zIndex: 10 }}>
                   <CompareSlider key={comparePair.before} fill start={comparePair.start ?? 50} before={comparePair.before} after={comparePair.after} title={comparePair.title} label={{ ...(BA_LABEL[lang] || BA_LABEL.en), ...(comparePair.labels || {}) }} accent={project.accent} />
-                  <p style={{ position: 'absolute', bottom: 84, left: '50%', transform: 'translateX(-50%)', margin: 0, padding: '6px 14px', borderRadius: 100, background: 'rgba(8,8,8,0.72)', color: '#f2ede8', font: '700 12px var(--font-body)', pointerEvents: 'none', whiteSpace: 'nowrap' }}>{(COMPARE_HINT[lang] || COMPARE_HINT.en)}</p>
+                  <p style={{ position: 'absolute', bottom: 128, left: '50%', transform: 'translateX(-50%)', margin: 0, padding: '6px 14px', borderRadius: 100, background: 'rgba(8,8,8,0.72)', color: '#f2ede8', font: '700 12px var(--font-body)', pointerEvents: 'none', whiteSpace: 'nowrap' }}>{(COMPARE_HINT[lang] || COMPARE_HINT.en)}</p>
                 </div>
               )}
 
