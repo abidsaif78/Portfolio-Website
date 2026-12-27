@@ -96,8 +96,8 @@ export default function Navigation() {
   const active = useActiveSection(links.filter((l) => l.href.startsWith('#')).map((l) => l.href.slice(1)));
   const askSearch = () => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true }));
 
-  const navBg       = (scrolled && isSmall) ? 'rgba(var(--bg-dark-rgb),0.96)' : 'transparent';
-  const borderColor = (scrolled && isSmall) ? 'var(--border-h)' : 'transparent';
+  const navBg       = (scrolled && (isSmall || DECK_ON)) ? 'rgba(var(--bg-dark-rgb),0.96)' : 'transparent';
+  const borderColor = (scrolled && (isSmall || DECK_ON)) ? 'var(--border-h)' : 'transparent';
   const textColor   = 'var(--text-light)';
 
   return (
@@ -114,7 +114,7 @@ export default function Navigation() {
           padding: isMobile ? '0 20px' : isTablet ? '0 32px' : '0 52px',
           zIndex: 100,
           background: menuOpen ? 'var(--bg-dark)' : navBg,
-          backdropFilter: (scrolled && isSmall && !menuOpen) ? 'blur(24px) saturate(180%)' : 'none',
+          backdropFilter: (scrolled && (isSmall || DECK_ON) && !menuOpen) ? 'blur(24px) saturate(180%)' : 'none',
           borderBottom: `1px solid ${menuOpen ? 'var(--border)' : borderColor}`,
           transition: 'background 0.5s ease, border-color 0.5s ease, height 0.35s ease',
         }}

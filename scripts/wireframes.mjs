@@ -173,7 +173,7 @@ for(const [i,title] of ['Revenue cycle overview','Claims','CLM-4895','Denials'].
  box(920,32,315,40,20);label(938,58,'Search claims and patients',15,false,muted)
  box(1290,31,42,42,21,fog)
  if(i===0){
- ;[['Clean claims','94.2%'],['Days in AR','38'],['Denial rate','6.8%'],['Outstanding','USD 42k']].forEach(([key,val],j)=>{
+ ;[['Clean claims','—'],['Days in AR','—'],['Denial rate','—'],['Outstanding','—']].forEach(([key,val],j)=>{
  const x=260+j*272
  box(x,107,253,121);label(x+19,141,key,16,false);label(x+19,191,val,31)
  })
@@ -187,13 +187,13 @@ for(const [i,title] of ['Revenue cycle overview','Claims','CLM-4895','Denials'].
  const top=i?182:258,w=i?1070:707
  box(260,top,w,420)
  label(282,top+36,i?'All claims':'Recent claims',20)
- const data=[['Claim ID','Payer','Service date','Amount','Status'],...Array.from({length:6},(_,j)=>['CLM-'+(4895-j),'Plan '+(j+1),'12 / '+(20-j),'$'+(320+j*65),['Denied','Pending','Paid'][j%3]])]
+ const data=[['Claim ID','Payer','Service date','Amount','Status'],...Array.from({length:6},(_,j)=>['CLM-'+(4895-j),'Plan '+(j+1),'12 / '+(20-j),'—',['Denied','Pending','Paid'][j%3]])]
  data.forEach((row,j)=>{
  line(282,top+54+j*50,238+w,top+54+j*50,fog)
  row.forEach((t,k)=>label(282+k*w*.2,top+86+j*50,t,15,!j||k===4))
  })
  }else if(i===2){
- panel(260,110,524,'Claim summary',[['Claim ID','CLM-4895'],['Payer','Plan 1'],['Amount','$320'],['Status','Denied']])
+ panel(260,110,524,'Claim summary',[['Claim ID','CLM-4895'],['Payer','Plan 1'],['Amount','—'],['Status','Denied']])
  panel(805,110,525,'Timeline',[['Claim created','Dec 20'],['Submitted','Dec 21'],['Denial received','Dec 22']])
  }else{
  panel(260,110,524,'Top denial reasons',reasons)
