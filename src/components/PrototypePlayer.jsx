@@ -32,24 +32,24 @@ function Chips({ items, activeIndex, onPick, label }) {
   );
 }
 
-export default function PrototypePlayer({ prototype, accent, onClose }) {
+export default function PrototypePlayer({ prototype, accent, onClose, startAt }) {
   const { lang } = useLanguage();
   const t = COPY[lang] || COPY.en;
   const reduced = useReducedMotion();
   const byId = useMemo(() => Object.fromEntries(prototype.screens.map(s => [s.id, s])), [prototype]);
   const groups = useMemo(() => [...new Set(prototype.flows.map(f => f.group || ''))], [prototype]);
-  const [flowId, setFlowId] = useState(prototype.flows[0].id);
+  const [flowId, setFlowId] = useState(startAt?.flow ?? prototype.flows[0].id);
   const flow = prototype.flows.find(f => f.id === flowId) || prototype.flows[0];
   const groupFlows = prototype.flows.filter(f => (f.group || '') === (flow.group || ''));
-  const [trail, setTrail] = useState([prototype.flows[0].start]);
+  const [trail, setTrail] = useState([startAt?.id ?? prototype.flows[0].start]);
   const [motionInfo, setMotionInfo] = useState({ fx: 'dissolve', back: false });
   const [hints, setHints] = useState(true);
-  const [variantSel, setVariantSel] = useState({ id: null, idx: 0 });
+  const [variantSel, setVariantSel] = useState({id:startAt?.id, idx:startAt?.idx || 0});
   const closeRef = useRef(null);
   const current = byId[trail[trail.length - 1]];
   const variantSet = useMemo(() => variants(reduced), [reduced]);
   const stepIndex = flow.screens.indexOf(current.id);
-  const isJourney = flow.kind === 'journey';
+  const isJourney = stepIndex >= 0;
   const variantIdx = variantSel.id === current.id ? variantSel.idx : 0;
   const shownSrc = current.variants ? current.variants[variantIdx].src : current.src;
 
@@ -81,7 +81,7 @@ export default function PrototypePlayer({ prototype, accent, onClose }) {
     }
   }, [byId, followFlow]);
 
-  const jump = (id) => { setMotionInfo({ fx: 'dissolve', back: false }); setTrail([id]); };
+  const jump = (id) => { setVariantSel({id,idx:0}); setMotionInfo({ fx: 'dissolve', back: false }); setTrail([id]); };
   const restart = () => jump(flow.start);
   const goBack = () => go('back');
   const stepBy = useCallback((dir) => {
@@ -90,14 +90,14 @@ export default function PrototypePlayer({ prototype, accent, onClose }) {
     setMotionInfo({ fx: 'push', back: dir < 0 });
     setTrail(tr => [...tr, target]);
   }, [flow, stepIndex]);
-  const pickFlow = (f) => { setFlowId(f.id); setMotionInfo({ fx: 'dissolve', back: false }); setTrail([f.start]); };
+  const pickFlow = (f) => { setVariantSel({id:f.start,idx:0}); setFlowId(f.id); setMotionInfo({ fx: 'dissolve', back: false }); setTrail([f.start]); };
   const pickGroup = (i) => { const f = prototype.flows.find(x => (x.group || '') === groups[i]); if (f) pickFlow(f); };
 
   useEffect(() => {
-    if (!current.auto) return undefined;
+    if (!current.auto || (startAt && !startAt.play && trail.length === 1 && current.id === startAt.id)) return undefined;
     const timer = setTimeout(() => go(current.auto.to, current.auto.fx), current.auto.ms);
     return () => clearTimeout(timer);
-  }, [current, go]);
+  }, [current, go, startAt, trail.length]);
 
   // Warm the cache for the screens a tap can lead to, so navigation feels instant.
   useEffect(() => {
@@ -110,6 +110,7 @@ export default function PrototypePlayer({ prototype, accent, onClose }) {
   useEffect(() => {
     closeRef.current?.focus();
     const onKey = (e) => {
+      if (e.target instanceof HTMLSelectElement && e.key !== 'Escape') return;
       if (e.key === 'Escape') onClose();
       else if (e.key === 'ArrowLeft' || e.key === 'Backspace') { e.preventDefault(); goBack(); }
       else if (e.key === 'ArrowRight' && isJourney) { e.preventDefault(); stepBy(1); }
@@ -181,14 +182,16 @@ export default function PrototypePlayer({ prototype, accent, onClose }) {
             </motion.div>
           </AnimatePresence>
         </div>
-        <div className="proto-mobilebar">
+        <div className="proto-mobilebar" data-lenis-prevent>
+          <select className="proto-select" value={current.id} aria-label={t.screens} onChange={e=>jump(e.target.value)}>{flow.screens.map((id,i)=><option key={id+i} value={id}>{i+1}. {byId[id].name}</option>)}</select>
           {flowPicker}
           {stateChips}
           {stepControls}
         </div>
       </div>
 
-      <aside className="proto-side">
+      <aside className="proto-side" data-lenis-prevent>
+        <button className="proto-btn" onClick={onClose}>{lang==="ar"?"جميع المسارات":"All journeys"}</button>
         <div>
           <div className="proto-eyebrow">{t.eyebrow}</div>
           <h2 className="proto-title">{prototype.title}</h2>

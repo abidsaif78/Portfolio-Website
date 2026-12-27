@@ -1,5 +1,5 @@
 import CaseFacts from './CaseFacts';
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { lazy, Suspense, useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence, useMotionValue, animate as animateValue } from 'framer-motion';
 import PdfDownloads from './PdfDownloads';
 import { useLanguage } from '../hooks/useLanguage';
@@ -11,10 +11,11 @@ import { createPortal } from 'react-dom';
 import { variant, fallbackTo, preload } from '../utils/img';
 import { toggleShortlist, useShortlist } from '../utils/shortlist';
 import { ZoomIn, ZoomOut, Maximize2, Play } from 'lucide-react';
-import PrototypePlayer from './PrototypePlayer';
-import { hasPrototype, loadPrototype } from '../data/prototypes';
+
+import { demoKey, hasPrototype, loadPrototype } from '../data/prototypes';
 import { KIND_LABEL, projectKind } from '../data/siteModel';
 
+const Launcher = lazy(() => import('./demos/Launcher'));
 const MIN_ZOOM = 1;
 const MAX_ZOOM = 4;
 const ZOOM_STEP = 0.5;
@@ -526,7 +527,9 @@ export default function ProjectModal({ project, number, onClose, onStepProject }
             )}
 
             {proto && protoData && createPortal(
-              <PrototypePlayer prototype={protoData} accent={project.accent} onClose={() => setProto(false)} />,
+              <Suspense fallback={<div className="proto-backdrop">Loading…</div>}>
+                <Launcher app={demoKey(project.id)} prototype={protoData} onClose={() => setProto(false)} />
+              </Suspense>,
               document.body
             )}
 

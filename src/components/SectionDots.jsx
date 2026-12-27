@@ -1,5 +1,9 @@
+import { DECK_ON } from '../hooks/deck';
+
 // Side dots and a small "03 / 05 · Experience" label so visitors always know where they are.
 export default function SectionDots({ links, active }) {
+  // The full-screen pages bring their own dots and page label.
+  if (DECK_ON) return null;
   const anchors = links.filter((l) => l.href.startsWith('#'));
   const index = anchors.findIndex((l) => l.href === `#${active}`);
   const pad = (n) => String(n).padStart(2, '0');

@@ -7,6 +7,7 @@ import { shortName } from '../utils/semantic';
 import { bestProjects, headline } from '../utils/proof';
 import './CvView.css';
 
+
 export const OPEN_CV = 'open-cv';
 const COPY = {
   en: { summary: 'Summary', experience: 'Experience', work: 'Selected work', skills: 'Skills', tools: 'Tools', education: 'Education', certs: 'Certifications', links: 'Links', toolsUsed: 'Tools', print: 'Print / Save as PDF', close: 'Close', hint: 'Plain one-column layout that applicant tracking systems can read. In the print window choose “Save as PDF”.' },

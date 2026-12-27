@@ -5,6 +5,7 @@ import { useLanguage } from '../hooks/useLanguage';
 import { useBreakpoint } from '../hooks/useBreakpoint';
 import Rich from './Rich';
 import ContactIcon from './ContactIcon';
+import { callLinkProps } from '../utils/callRequest';
 import HrQuick from './HrQuick';
 import { deliver } from '../data/delivery';
 import { BASE } from '../data/siteState';
@@ -31,7 +32,7 @@ export default function ContactSection() {
   const { lang } = useLanguage();
   const { isMobile, isTablet } = useBreakpoint();
   const c = content.contact;
-  const bookingUrl = /^https:\/\//i.test(c.bookingUrl || '') ? c.bookingUrl.trim() : '';
+
   const t = content.text;
 
   const submit = async e => {
@@ -119,10 +120,9 @@ export default function ContactSection() {
                 {c.subtext}
               </p>
 
-              <HrQuick email={content.contact.email} />
+              <HrQuick contact={c} />
 
-              {bookingUrl && (
-                <motion.a href={bookingUrl} target="_blank" rel="noopener noreferrer"
+              <motion.a {...callLinkProps(c)}
                   whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}
                   style={{
                     display: 'inline-flex', alignItems: 'center', gap: '10px', minHeight: '48px', padding: '0 26px',
@@ -130,7 +130,6 @@ export default function ContactSection() {
                     fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '13px', letterSpacing: '0.04em',
                   }}
                 >📅 {lang === 'ar' ? 'احجز مكالمة' : 'Book a call'} ↗</motion.a>
-              )}
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', marginBottom: '40px' }}>
                 {[

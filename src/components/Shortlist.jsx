@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Bookmark, X } from 'lucide-react';
+import { useLanguage } from '../hooks/useLanguage';
 import { useLocale } from '../hooks/useLocale';
 import { visibleProjects } from '../data/siteModel';
 import { bestProjects, headline } from '../utils/proof';
 import { shortName, openRef } from '../utils/semantic';
 import { clearShortlist, shareUrl, toggleShortlist, useShortlist } from '../utils/shortlist';
-import { callRequestHref } from '../utils/callRequest';
+import { callLinkProps, callLabel } from '../utils/callRequest';
 import { useScrollLock } from '../hooks/useScrollLock';
 import './Shortlist.css';
 
@@ -22,6 +23,7 @@ function printSheet() {
 // A recruiter ticks the projects they like, then forwards one link, a short intro or a one-page PDF.
 export default function Shortlist() {
   const content = useLocale();
+  const { lang } = useLanguage();
   const mine = useShortlist();
   const fromUrl = () => { const v = new URLSearchParams(window.location.search).get('shortlist'); return v ? v.split(',').map(decodeURIComponent).slice(0, 12) : null; };
   const [shared, setShared] = useState(fromUrl);
@@ -109,7 +111,7 @@ export default function Shortlist() {
                   <button type="button" onClick={() => copy(link, 'Link copied')}>Copy link</button>
                   <button type="button" onClick={() => copy(intro(), 'Intro copied')}>Copy 3-line intro</button>
                   <button type="button" onClick={print}>Save as PDF</button>
-                  <a className="sl-call" href={callRequestHref(content.contact?.email || '')}>Request a 15-min call</a>
+                  <a className="sl-call" {...callLinkProps(content.contact)}>{callLabel(lang)}</a>
                   {!shared && <button type="button" className="sl-clear" onClick={clearShortlist}>Clear</button>}
                 </div>
                 <p className="sl-note" role="status">{note}</p>

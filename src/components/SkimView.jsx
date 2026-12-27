@@ -4,7 +4,7 @@ import { useLanguage } from '../hooks/useLanguage';
 import { KIND_LABEL, parseRows, projectKind } from '../data/siteModel';
 import { bestProjects, headline } from '../utils/proof';
 import { shortName } from '../utils/semantic';
-import { callRequestHref } from '../utils/callRequest';
+import { callLinkProps, callLabel } from '../utils/callRequest';
 import { useScrollLock } from '../hooks/useScrollLock';
 import './JobFit.css';
 import './SkimView.css';
@@ -82,7 +82,7 @@ export default function SkimView() {
           </ol>
           {tools.length > 0 && (<><h3 className="jf-label">{c.tools}</h3><p className="skim-tools">{tools.join(' · ')}</p></>)}
           <div className="skim-actions">
-            {link(callRequestHref(content.contact.email), lang === 'ar' ? 'اطلب مكالمة 15 دقيقة' : 'Request a 15-min call')}
+            <a className="skim-link" {...callLinkProps(content.contact)}>{callLabel(lang)}</a>
             {link(`mailto:${content.contact.email}`, c.email)}
             {content.contact.linkedin && link(content.contact.linkedin, 'LinkedIn', { target: '_blank', rel: 'noopener noreferrer' })}
             {content.contact.behance && link(content.contact.behance, 'Behance', { target: '_blank', rel: 'noopener noreferrer' })}

@@ -200,13 +200,13 @@
         ],
         "image": "asset:uploads/1fe97375270b1ff1c133.jpg",
         "screens": [
-          "asset:uploads/wf-45-0.jpg",
+          "asset:uploads/wire-45-0.webp",
           "asset:uploads/1fe97375270b1ff1c133.jpg",
-          "asset:uploads/wf-45-1.jpg",
+          "asset:uploads/wire-45-1.webp",
           "asset:uploads/f7c552f317eefe1c3fcb.jpg",
-          "asset:uploads/wf-45-2.jpg",
+          "asset:uploads/wire-45-2.webp",
           "asset:uploads/6e133993e6d25b070b3c.jpg",
-          "asset:uploads/wf-45-3.jpg",
+          "asset:uploads/wire-45-3.webp",
           "asset:uploads/35af00a3b4354dd0ba07.jpg"
         ],
         "role": "UI/UX designer (self-initiated concept)",
@@ -219,7 +219,7 @@
         "beforeAfter": [
           {
             "title": "Flow 1",
-            "before": "asset:uploads/wf-45-0.jpg",
+            "before": "asset:uploads/wire-45-0.webp",
             "after": "asset:uploads/1fe97375270b1ff1c133.jpg",
             "caption": "Left: the low-fidelity wireframe, structure only. Right: the finished high-fidelity design.",
             "labels": {
@@ -230,7 +230,7 @@
           },
           {
             "title": "Flow 2",
-            "before": "asset:uploads/wf-45-1.jpg",
+            "before": "asset:uploads/wire-45-1.webp",
             "after": "asset:uploads/f7c552f317eefe1c3fcb.jpg",
             "caption": "Left: the low-fidelity wireframe, structure only. Right: the finished high-fidelity design.",
             "labels": {
@@ -241,7 +241,7 @@
           },
           {
             "title": "Flow 3",
-            "before": "asset:uploads/wf-45-2.jpg",
+            "before": "asset:uploads/wire-45-2.webp",
             "after": "asset:uploads/6e133993e6d25b070b3c.jpg",
             "caption": "Left: the low-fidelity wireframe, structure only. Right: the finished high-fidelity design.",
             "labels": {
@@ -252,7 +252,7 @@
           },
           {
             "title": "Flow 4",
-            "before": "asset:uploads/wf-45-3.jpg",
+            "before": "asset:uploads/wire-45-3.webp",
             "after": "asset:uploads/35af00a3b4354dd0ba07.jpg",
             "caption": "Left: the low-fidelity wireframe, structure only. Right: the finished high-fidelity design.",
             "labels": {
@@ -284,13 +284,13 @@
         ],
         "image": "asset:uploads/f0cefe526a3d5aaa08ad.jpg",
         "screens": [
-          "asset:uploads/wf-46-0.jpg",
+          "asset:uploads/wire-46-0.webp",
           "asset:uploads/f0cefe526a3d5aaa08ad.jpg",
-          "asset:uploads/wf-46-1.jpg",
+          "asset:uploads/wire-46-1.webp",
           "asset:uploads/beae0420d75a9ca37c9c.jpg",
-          "asset:uploads/wf-46-2.jpg",
+          "asset:uploads/wire-46-2.webp",
           "asset:uploads/16eb25ff253c992214c3.jpg",
-          "asset:uploads/wf-46-3.jpg",
+          "asset:uploads/wire-46-3.webp",
           "asset:uploads/ad243f39bab6c2179e14.jpg"
         ],
         "role": "UI/UX designer (self-initiated concept)",
@@ -303,7 +303,7 @@
         "beforeAfter": [
           {
             "title": "Flow 1",
-            "before": "asset:uploads/wf-46-0.jpg",
+            "before": "asset:uploads/wire-46-0.webp",
             "after": "asset:uploads/f0cefe526a3d5aaa08ad.jpg",
             "caption": "Left: the low-fidelity wireframe, structure only. Right: the finished high-fidelity design.",
             "labels": {
@@ -314,7 +314,7 @@
           },
           {
             "title": "Flow 2",
-            "before": "asset:uploads/wf-46-1.jpg",
+            "before": "asset:uploads/wire-46-1.webp",
             "after": "asset:uploads/beae0420d75a9ca37c9c.jpg",
             "caption": "Left: the low-fidelity wireframe, structure only. Right: the finished high-fidelity design.",
             "labels": {
@@ -325,7 +325,7 @@
           },
           {
             "title": "Flow 3",
-            "before": "asset:uploads/wf-46-2.jpg",
+            "before": "asset:uploads/wire-46-2.webp",
             "after": "asset:uploads/16eb25ff253c992214c3.jpg",
             "caption": "Left: the low-fidelity wireframe, structure only. Right: the finished high-fidelity design.",
             "labels": {
@@ -336,7 +336,7 @@
           },
           {
             "title": "Flow 4",
-            "before": "asset:uploads/wf-46-3.jpg",
+            "before": "asset:uploads/wire-46-3.webp",
             "after": "asset:uploads/ad243f39bab6c2179e14.jpg",
             "caption": "Left: the low-fidelity wireframe, structure only. Right: the finished high-fidelity design.",
             "labels": {
@@ -365,8 +365,8 @@
           "asset:uploads/9b12c9e26323723459d8.jpg",
           "asset:uploads/d8daffebfbdd1a1e88fa.jpg",
           "asset:uploads/89c8d152123fe84856cb.jpg",
-          "asset:uploads/eb3ee6973f345c70ef09.jpg",
-          "asset:uploads/c44738f2f743e87f2e7c.jpg",
+          "asset:uploads/wire-03-11.webp",
+          "asset:uploads/wire-03-12.webp",
           "asset:uploads/0778c3468bb3fa6ebe13.jpg",
           "asset:uploads/1a429b67b642f6cdf271.jpg",
           "asset:uploads/a30005cffb890c7ebf1b.jpg",
@@ -448,7 +448,7 @@
         "beforeAfter": [
           {
             "title": "Rider app flow",
-            "before": "asset:uploads/eb3ee6973f345c70ef09.jpg",
+            "before": "asset:uploads/wire-03-11.webp",
             "after": "asset:uploads/bfare-high-fidelity-flow.jpg",
             "caption": "Left: the low-fidelity wireframes for the 12 rider screens. Right: the same 12 screens in high fidelity, from splash to invite.",
             "labels": {
@@ -459,7 +459,7 @@
           },
           {
             "title": "Operations dashboard",
-            "before": "asset:uploads/c44738f2f743e87f2e7c.jpg",
+            "before": "asset:uploads/wire-03-12.webp",
             "after": "asset:uploads/bfare-high-fidelity-dashboard.jpg",
             "caption": "Left: the dashboard wireframes. Right: the finished control room for the operations team.",
             "labels": {
@@ -541,7 +541,7 @@
         "screens": [
           "asset:uploads/6061be1d2960323983b1.jpg",
           "asset:uploads/55ad801b8369d501e11d.jpg",
-          "asset:uploads/dbddcdade1e059c72ffc.jpg",
+          "asset:uploads/wire-01-2.webp",
           "asset:uploads/61c0f3a38a670777c760.jpg",
           "asset:uploads/f565daa318c61c8f001b.jpg",
           "asset:uploads/6b2f517d1e25b031bf0b.jpg",
@@ -600,7 +600,7 @@
         "beforeAfter": [
           {
             "title": "Wireframes to final screens",
-            "before": "asset:uploads/dbddcdade1e059c72ffc.jpg",
+            "before": "asset:uploads/wire-01-2.webp",
             "after": "asset:uploads/resumee-high-fidelity-flow.jpg",
             "caption": "Left: the low-fidelity wireframes for all 16 screens, in greyscale. Right: the same 16 screens in high fidelity, from onboarding to jobs and career tips.",
             "labels": {
@@ -653,13 +653,13 @@
           "asset:uploads/56eec29cade75334cf6f.jpg",
           "asset:uploads/d911cff665650d205d3b.jpg",
           "asset:uploads/81e2d9806c99b046c9bd.jpg",
-          "asset:uploads/wf-02-25.jpg",
+          "asset:uploads/wire-02-25.webp",
           "asset:uploads/cffd7aa505786874e426.jpg",
           "asset:uploads/82e2c0cce78b5bb38c9d.jpg",
           "asset:uploads/6da8075c48bdee93ea56.jpg",
           "asset:uploads/4c5cbcfa8a3735218d6a.jpg",
           "asset:uploads/bd8d99ebac32530615fe.jpg",
-          "asset:uploads/wf-02-30.jpg",
+          "asset:uploads/wire-02-30.webp",
           "asset:uploads/acbc8d5a90abbee54f90.jpg",
           "asset:uploads/6051e700985d12d61cc9.jpg"
         ],
@@ -676,7 +676,7 @@
         "beforeAfter": [
           {
             "title": "Flow 1",
-            "before": "asset:uploads/wf-02-25.jpg",
+            "before": "asset:uploads/wire-02-25.webp",
             "after": "asset:uploads/cffd7aa505786874e426.jpg",
             "caption": "Left: the low-fidelity wireframe, structure only. Right: the finished high-fidelity design.",
             "labels": {
@@ -687,7 +687,7 @@
           },
           {
             "title": "Flow 2",
-            "before": "asset:uploads/wf-02-30.jpg",
+            "before": "asset:uploads/wire-02-30.webp",
             "after": "asset:uploads/acbc8d5a90abbee54f90.jpg",
             "caption": "Left: the low-fidelity wireframe, structure only. Right: the finished high-fidelity design.",
             "labels": {
@@ -718,8 +718,8 @@
         "screens": [
           "asset:uploads/0bbb60fd67b668cd4410.jpg",
           "asset:uploads/b9be96aaf308fc9259d4.jpg",
-          "asset:uploads/ab07518d8d840fa95fdb.jpg",
-          "asset:uploads/f729df83345a39e77617.jpg",
+          "asset:uploads/wire-05-2.webp",
+          "asset:uploads/wire-05-3.webp",
           "asset:uploads/9a1f43c59a73f962bd32.jpg",
           "asset:uploads/2f4e023968c5c7d2f1b0.jpg",
           "asset:uploads/94e651f0e4beb221e5ff.jpg",
@@ -782,7 +782,7 @@
         "beforeAfter": [
           {
             "title": "App screens",
-            "before": "asset:uploads/ab07518d8d840fa95fdb.jpg",
+            "before": "asset:uploads/wire-05-2.webp",
             "after": "asset:uploads/glowjoin-high-fidelity-entry.jpg",
             "caption": "Left: the low-fidelity entry wireframes. Right: the same flow in high fidelity, from welcome to home.",
             "labels": {
@@ -793,7 +793,7 @@
           },
           {
             "title": "Calls",
-            "before": "asset:uploads/f729df83345a39e77617.jpg",
+            "before": "asset:uploads/wire-05-3.webp",
             "after": "asset:uploads/glowjoin-high-fidelity-calls.jpg",
             "caption": "Left: the low-fidelity wireframes for contacts, calls, chats and scheduling. Right: the same screens in high fidelity.",
             "labels": {
@@ -834,14 +834,14 @@
           "asset:uploads/02d645cdfc9a91bfe9c1.jpg",
           "asset:uploads/9d8793ead9182cb076f7.jpg",
           "asset:uploads/3fe403a346e884bf9653.jpg",
-          "asset:uploads/wf-08-12.jpg",
+          "asset:uploads/wire-08-12.webp",
           "asset:uploads/3c5e2eb8bdfe5b98b64a.jpg",
-          "asset:uploads/wf-08-13.jpg",
+          "asset:uploads/wire-08-13.webp",
           "asset:uploads/eafe666c45e2ba01a664.jpg",
-          "asset:uploads/wf-08-14.jpg",
+          "asset:uploads/wire-08-14.webp",
           "asset:uploads/e749d5e576c12f868e7d.jpg",
           "asset:uploads/ab83c36a18cd1b3c77b3.jpg",
-          "asset:uploads/wf-08-16.jpg",
+          "asset:uploads/wire-08-16.webp",
           "asset:uploads/faad37ed3a9647fe7b01.jpg",
           "asset:uploads/ccbe63f8d619d30719eb.jpg",
           "asset:uploads/c92e460805dc57c4e2af.jpg",
@@ -891,7 +891,7 @@
         "beforeAfter": [
           {
             "title": "Flow 1",
-            "before": "asset:uploads/wf-08-12.jpg",
+            "before": "asset:uploads/wire-08-12.webp",
             "after": "asset:uploads/3c5e2eb8bdfe5b98b64a.jpg",
             "caption": "Left: the low-fidelity wireframe, structure only. Right: the finished high-fidelity design.",
             "labels": {
@@ -902,7 +902,7 @@
           },
           {
             "title": "Flow 2",
-            "before": "asset:uploads/wf-08-13.jpg",
+            "before": "asset:uploads/wire-08-13.webp",
             "after": "asset:uploads/eafe666c45e2ba01a664.jpg",
             "caption": "Left: the low-fidelity wireframe, structure only. Right: the finished high-fidelity design.",
             "labels": {
@@ -913,7 +913,7 @@
           },
           {
             "title": "Flow 3",
-            "before": "asset:uploads/wf-08-14.jpg",
+            "before": "asset:uploads/wire-08-14.webp",
             "after": "asset:uploads/e749d5e576c12f868e7d.jpg",
             "caption": "Left: the low-fidelity wireframe, structure only. Right: the finished high-fidelity design.",
             "labels": {
@@ -924,7 +924,7 @@
           },
           {
             "title": "Flow 4",
-            "before": "asset:uploads/wf-08-16.jpg",
+            "before": "asset:uploads/wire-08-16.webp",
             "after": "asset:uploads/faad37ed3a9647fe7b01.jpg",
             "caption": "Left: the low-fidelity wireframe, structure only. Right: the finished high-fidelity design.",
             "labels": {
@@ -1336,7 +1336,7 @@
         "screens": [
           "asset:uploads/6061be1d2960323983b1.jpg",
           "asset:uploads/55ad801b8369d501e11d.jpg",
-          "asset:uploads/dbddcdade1e059c72ffc.jpg",
+          "asset:uploads/wire-01-2.webp",
           "asset:uploads/61c0f3a38a670777c760.jpg",
           "asset:uploads/f565daa318c61c8f001b.jpg",
           "asset:uploads/6b2f517d1e25b031bf0b.jpg",
@@ -1897,8 +1897,8 @@
           "asset:uploads/13d09e60f90b9e539e08.webp",
           "asset:uploads/955bd18b880eeb66ca8f.webp",
           "asset:uploads/8457b047b65c905eb6d4.webp",
-          "asset:uploads/dd0fb06bda49115100d6.webp",
-          "asset:uploads/614123e13cb5b30cab99.webp",
+          "asset:uploads/wire-21-5.webp",
+          "asset:uploads/wire-21-6.webp",
           "asset:uploads/a7c2a9f07d2987b5cf70.webp",
           "asset:uploads/d2244a87afdbb893606a.webp",
           "asset:uploads/6491cf98ab7d2964b2ca.webp",
@@ -2419,6 +2419,7 @@
       }
     ],
     "contact": {
+      "bookingUrl": "https://calendly.com/abidsaif697/15min",
       "email": "abidsaif697@gmail.com",
       "phone": "+974 77697169",
       "behance": "https://www.behance.net/asaif",
@@ -2719,13 +2720,13 @@
         ],
         "image": "asset:uploads/1fe97375270b1ff1c133.jpg",
         "screens": [
-          "asset:uploads/wf-45-0.jpg",
+          "asset:uploads/wire-45-0.webp",
           "asset:uploads/1fe97375270b1ff1c133.jpg",
-          "asset:uploads/wf-45-1.jpg",
+          "asset:uploads/wire-45-1.webp",
           "asset:uploads/f7c552f317eefe1c3fcb.jpg",
-          "asset:uploads/wf-45-2.jpg",
+          "asset:uploads/wire-45-2.webp",
           "asset:uploads/6e133993e6d25b070b3c.jpg",
-          "asset:uploads/wf-45-3.jpg",
+          "asset:uploads/wire-45-3.webp",
           "asset:uploads/35af00a3b4354dd0ba07.jpg"
         ],
         "role": "مصمم UI/UX (مفهوم ذاتي)",
@@ -2738,7 +2739,7 @@
         "beforeAfter": [
           {
             "title": "Flow 1",
-            "before": "asset:uploads/wf-45-0.jpg",
+            "before": "asset:uploads/wire-45-0.webp",
             "after": "asset:uploads/1fe97375270b1ff1c133.jpg",
             "caption": "يسارًا: المخطط الأولي منخفض الدقة، الهيكل فقط. يمينًا: التصميم النهائي عالي الدقة.",
             "labels": {
@@ -2749,7 +2750,7 @@
           },
           {
             "title": "Flow 2",
-            "before": "asset:uploads/wf-45-1.jpg",
+            "before": "asset:uploads/wire-45-1.webp",
             "after": "asset:uploads/f7c552f317eefe1c3fcb.jpg",
             "caption": "يسارًا: المخطط الأولي منخفض الدقة، الهيكل فقط. يمينًا: التصميم النهائي عالي الدقة.",
             "labels": {
@@ -2760,7 +2761,7 @@
           },
           {
             "title": "Flow 3",
-            "before": "asset:uploads/wf-45-2.jpg",
+            "before": "asset:uploads/wire-45-2.webp",
             "after": "asset:uploads/6e133993e6d25b070b3c.jpg",
             "caption": "يسارًا: المخطط الأولي منخفض الدقة، الهيكل فقط. يمينًا: التصميم النهائي عالي الدقة.",
             "labels": {
@@ -2771,7 +2772,7 @@
           },
           {
             "title": "Flow 4",
-            "before": "asset:uploads/wf-45-3.jpg",
+            "before": "asset:uploads/wire-45-3.webp",
             "after": "asset:uploads/35af00a3b4354dd0ba07.jpg",
             "caption": "يسارًا: المخطط الأولي منخفض الدقة، الهيكل فقط. يمينًا: التصميم النهائي عالي الدقة.",
             "labels": {
@@ -2803,13 +2804,13 @@
         ],
         "image": "asset:uploads/f0cefe526a3d5aaa08ad.jpg",
         "screens": [
-          "asset:uploads/wf-46-0.jpg",
+          "asset:uploads/wire-46-0.webp",
           "asset:uploads/f0cefe526a3d5aaa08ad.jpg",
-          "asset:uploads/wf-46-1.jpg",
+          "asset:uploads/wire-46-1.webp",
           "asset:uploads/beae0420d75a9ca37c9c.jpg",
-          "asset:uploads/wf-46-2.jpg",
+          "asset:uploads/wire-46-2.webp",
           "asset:uploads/16eb25ff253c992214c3.jpg",
-          "asset:uploads/wf-46-3.jpg",
+          "asset:uploads/wire-46-3.webp",
           "asset:uploads/ad243f39bab6c2179e14.jpg"
         ],
         "role": "مصمم UI/UX (مفهوم ذاتي)",
@@ -2822,7 +2823,7 @@
         "beforeAfter": [
           {
             "title": "Flow 1",
-            "before": "asset:uploads/wf-46-0.jpg",
+            "before": "asset:uploads/wire-46-0.webp",
             "after": "asset:uploads/f0cefe526a3d5aaa08ad.jpg",
             "caption": "يسارًا: المخطط الأولي منخفض الدقة، الهيكل فقط. يمينًا: التصميم النهائي عالي الدقة.",
             "labels": {
@@ -2833,7 +2834,7 @@
           },
           {
             "title": "Flow 2",
-            "before": "asset:uploads/wf-46-1.jpg",
+            "before": "asset:uploads/wire-46-1.webp",
             "after": "asset:uploads/beae0420d75a9ca37c9c.jpg",
             "caption": "يسارًا: المخطط الأولي منخفض الدقة، الهيكل فقط. يمينًا: التصميم النهائي عالي الدقة.",
             "labels": {
@@ -2844,7 +2845,7 @@
           },
           {
             "title": "Flow 3",
-            "before": "asset:uploads/wf-46-2.jpg",
+            "before": "asset:uploads/wire-46-2.webp",
             "after": "asset:uploads/16eb25ff253c992214c3.jpg",
             "caption": "يسارًا: المخطط الأولي منخفض الدقة، الهيكل فقط. يمينًا: التصميم النهائي عالي الدقة.",
             "labels": {
@@ -2855,7 +2856,7 @@
           },
           {
             "title": "Flow 4",
-            "before": "asset:uploads/wf-46-3.jpg",
+            "before": "asset:uploads/wire-46-3.webp",
             "after": "asset:uploads/ad243f39bab6c2179e14.jpg",
             "caption": "يسارًا: المخطط الأولي منخفض الدقة، الهيكل فقط. يمينًا: التصميم النهائي عالي الدقة.",
             "labels": {
@@ -2884,8 +2885,8 @@
           "asset:uploads/9b12c9e26323723459d8.jpg",
           "asset:uploads/d8daffebfbdd1a1e88fa.jpg",
           "asset:uploads/89c8d152123fe84856cb.jpg",
-          "asset:uploads/eb3ee6973f345c70ef09.jpg",
-          "asset:uploads/c44738f2f743e87f2e7c.jpg",
+          "asset:uploads/wire-03-11.webp",
+          "asset:uploads/wire-03-12.webp",
           "asset:uploads/0778c3468bb3fa6ebe13.jpg",
           "asset:uploads/1a429b67b642f6cdf271.jpg",
           "asset:uploads/a30005cffb890c7ebf1b.jpg",
@@ -2967,7 +2968,7 @@
         "beforeAfter": [
           {
             "title": "مسار تطبيق الراكب",
-            "before": "asset:uploads/eb3ee6973f345c70ef09.jpg",
+            "before": "asset:uploads/wire-03-11.webp",
             "after": "asset:uploads/bfare-high-fidelity-flow.jpg",
             "caption": "يسارًا: المخططات الأولية منخفضة الدقة لاثنتي عشرة شاشة للراكب. يمينًا: الشاشات نفسها بدقة عالية، من البداية حتى الدعوة.",
             "labels": {
@@ -2978,7 +2979,7 @@
           },
           {
             "title": "لوحة العمليات",
-            "before": "asset:uploads/c44738f2f743e87f2e7c.jpg",
+            "before": "asset:uploads/wire-03-12.webp",
             "after": "asset:uploads/bfare-high-fidelity-dashboard.jpg",
             "caption": "يسارًا: مخططات لوحة التحكم الأولية. يمينًا: غرفة التحكم النهائية لفريق العمليات.",
             "labels": {
@@ -3060,7 +3061,7 @@
         "screens": [
           "asset:uploads/6061be1d2960323983b1.jpg",
           "asset:uploads/55ad801b8369d501e11d.jpg",
-          "asset:uploads/dbddcdade1e059c72ffc.jpg",
+          "asset:uploads/wire-01-2.webp",
           "asset:uploads/61c0f3a38a670777c760.jpg",
           "asset:uploads/f565daa318c61c8f001b.jpg",
           "asset:uploads/6b2f517d1e25b031bf0b.jpg",
@@ -3119,7 +3120,7 @@
         "beforeAfter": [
           {
             "title": "من المخطط إلى الشاشات النهائية",
-            "before": "asset:uploads/dbddcdade1e059c72ffc.jpg",
+            "before": "asset:uploads/wire-01-2.webp",
             "after": "asset:uploads/resumee-high-fidelity-flow.jpg",
             "caption": "يسارًا: المخططات الأولية منخفضة الدقة للشاشات الست عشرة بالرمادي. يمينًا: الشاشات نفسها بدقة عالية، من التعريف حتى الوظائف ونصائح المسار المهني.",
             "labels": {
@@ -3172,13 +3173,13 @@
           "asset:uploads/56eec29cade75334cf6f.jpg",
           "asset:uploads/d911cff665650d205d3b.jpg",
           "asset:uploads/81e2d9806c99b046c9bd.jpg",
-          "asset:uploads/wf-02-25.jpg",
+          "asset:uploads/wire-02-25.webp",
           "asset:uploads/cffd7aa505786874e426.jpg",
           "asset:uploads/82e2c0cce78b5bb38c9d.jpg",
           "asset:uploads/6da8075c48bdee93ea56.jpg",
           "asset:uploads/4c5cbcfa8a3735218d6a.jpg",
           "asset:uploads/bd8d99ebac32530615fe.jpg",
-          "asset:uploads/wf-02-30.jpg",
+          "asset:uploads/wire-02-30.webp",
           "asset:uploads/acbc8d5a90abbee54f90.jpg",
           "asset:uploads/6051e700985d12d61cc9.jpg"
         ],
@@ -3195,7 +3196,7 @@
         "beforeAfter": [
           {
             "title": "Flow 1",
-            "before": "asset:uploads/wf-02-25.jpg",
+            "before": "asset:uploads/wire-02-25.webp",
             "after": "asset:uploads/cffd7aa505786874e426.jpg",
             "caption": "يسارًا: المخطط الأولي منخفض الدقة، الهيكل فقط. يمينًا: التصميم النهائي عالي الدقة.",
             "labels": {
@@ -3206,7 +3207,7 @@
           },
           {
             "title": "Flow 2",
-            "before": "asset:uploads/wf-02-30.jpg",
+            "before": "asset:uploads/wire-02-30.webp",
             "after": "asset:uploads/acbc8d5a90abbee54f90.jpg",
             "caption": "يسارًا: المخطط الأولي منخفض الدقة، الهيكل فقط. يمينًا: التصميم النهائي عالي الدقة.",
             "labels": {
@@ -3237,8 +3238,8 @@
         "screens": [
           "asset:uploads/0bbb60fd67b668cd4410.jpg",
           "asset:uploads/b9be96aaf308fc9259d4.jpg",
-          "asset:uploads/ab07518d8d840fa95fdb.jpg",
-          "asset:uploads/f729df83345a39e77617.jpg",
+          "asset:uploads/wire-05-2.webp",
+          "asset:uploads/wire-05-3.webp",
           "asset:uploads/9a1f43c59a73f962bd32.jpg",
           "asset:uploads/2f4e023968c5c7d2f1b0.jpg",
           "asset:uploads/94e651f0e4beb221e5ff.jpg",
@@ -3301,7 +3302,7 @@
         "beforeAfter": [
           {
             "title": "شاشات التطبيق",
-            "before": "asset:uploads/ab07518d8d840fa95fdb.jpg",
+            "before": "asset:uploads/wire-05-2.webp",
             "after": "asset:uploads/glowjoin-high-fidelity-entry.jpg",
             "caption": "يسارًا: مخططات الدخول الأولية منخفضة الدقة. يمينًا: المسار نفسه بدقة عالية، من الترحيب حتى الرئيسية.",
             "labels": {
@@ -3312,7 +3313,7 @@
           },
           {
             "title": "المكالمات",
-            "before": "asset:uploads/f729df83345a39e77617.jpg",
+            "before": "asset:uploads/wire-05-3.webp",
             "after": "asset:uploads/glowjoin-high-fidelity-calls.jpg",
             "caption": "يسارًا: المخططات الأولية لجهات الاتصال والمكالمات والمحادثات والجدولة. يمينًا: الشاشات نفسها بدقة عالية.",
             "labels": {
@@ -3353,14 +3354,14 @@
           "asset:uploads/02d645cdfc9a91bfe9c1.jpg",
           "asset:uploads/9d8793ead9182cb076f7.jpg",
           "asset:uploads/3fe403a346e884bf9653.jpg",
-          "asset:uploads/wf-08-12.jpg",
+          "asset:uploads/wire-08-12.webp",
           "asset:uploads/3c5e2eb8bdfe5b98b64a.jpg",
-          "asset:uploads/wf-08-13.jpg",
+          "asset:uploads/wire-08-13.webp",
           "asset:uploads/eafe666c45e2ba01a664.jpg",
-          "asset:uploads/wf-08-14.jpg",
+          "asset:uploads/wire-08-14.webp",
           "asset:uploads/e749d5e576c12f868e7d.jpg",
           "asset:uploads/ab83c36a18cd1b3c77b3.jpg",
-          "asset:uploads/wf-08-16.jpg",
+          "asset:uploads/wire-08-16.webp",
           "asset:uploads/faad37ed3a9647fe7b01.jpg",
           "asset:uploads/ccbe63f8d619d30719eb.jpg",
           "asset:uploads/c92e460805dc57c4e2af.jpg",
@@ -3410,7 +3411,7 @@
         "beforeAfter": [
           {
             "title": "Flow 1",
-            "before": "asset:uploads/wf-08-12.jpg",
+            "before": "asset:uploads/wire-08-12.webp",
             "after": "asset:uploads/3c5e2eb8bdfe5b98b64a.jpg",
             "caption": "يسارًا: المخطط الأولي منخفض الدقة، الهيكل فقط. يمينًا: التصميم النهائي عالي الدقة.",
             "labels": {
@@ -3421,7 +3422,7 @@
           },
           {
             "title": "Flow 2",
-            "before": "asset:uploads/wf-08-13.jpg",
+            "before": "asset:uploads/wire-08-13.webp",
             "after": "asset:uploads/eafe666c45e2ba01a664.jpg",
             "caption": "يسارًا: المخطط الأولي منخفض الدقة، الهيكل فقط. يمينًا: التصميم النهائي عالي الدقة.",
             "labels": {
@@ -3432,7 +3433,7 @@
           },
           {
             "title": "Flow 3",
-            "before": "asset:uploads/wf-08-14.jpg",
+            "before": "asset:uploads/wire-08-14.webp",
             "after": "asset:uploads/e749d5e576c12f868e7d.jpg",
             "caption": "يسارًا: المخطط الأولي منخفض الدقة، الهيكل فقط. يمينًا: التصميم النهائي عالي الدقة.",
             "labels": {
@@ -3443,7 +3444,7 @@
           },
           {
             "title": "Flow 4",
-            "before": "asset:uploads/wf-08-16.jpg",
+            "before": "asset:uploads/wire-08-16.webp",
             "after": "asset:uploads/faad37ed3a9647fe7b01.jpg",
             "caption": "يسارًا: المخطط الأولي منخفض الدقة، الهيكل فقط. يمينًا: التصميم النهائي عالي الدقة.",
             "labels": {
@@ -3855,7 +3856,7 @@
         "screens": [
           "asset:uploads/6061be1d2960323983b1.jpg",
           "asset:uploads/55ad801b8369d501e11d.jpg",
-          "asset:uploads/dbddcdade1e059c72ffc.jpg",
+          "asset:uploads/wire-01-2.webp",
           "asset:uploads/61c0f3a38a670777c760.jpg",
           "asset:uploads/f565daa318c61c8f001b.jpg",
           "asset:uploads/6b2f517d1e25b031bf0b.jpg",
@@ -4416,8 +4417,8 @@
           "asset:uploads/13d09e60f90b9e539e08.webp",
           "asset:uploads/955bd18b880eeb66ca8f.webp",
           "asset:uploads/8457b047b65c905eb6d4.webp",
-          "asset:uploads/dd0fb06bda49115100d6.webp",
-          "asset:uploads/614123e13cb5b30cab99.webp",
+          "asset:uploads/wire-21-5.webp",
+          "asset:uploads/wire-21-6.webp",
           "asset:uploads/a7c2a9f07d2987b5cf70.webp",
           "asset:uploads/d2244a87afdbb893606a.webp",
           "asset:uploads/6491cf98ab7d2964b2ca.webp",
@@ -4937,6 +4938,7 @@
       }
     ],
     "contact": {
+      "bookingUrl": "https://calendly.com/abidsaif697/15min",
       "email": "abidsaif697@gmail.com",
       "phone": "+974 77697169",
       "behance": "https://www.behance.net/asaif",

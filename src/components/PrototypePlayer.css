@@ -37,3 +37,6 @@
 .proto-select{width:100%;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font:600 13px var(--font-body,inherit)}
 .proto-select option{color:#111}
 @media (max-width:900px){.proto-mobilebar .proto-select{width:auto;max-width:100%}}
+.proto-side{overflow:auto;gap:12px}
+.proto-side .proto-list{min-height:110px;position:static;transform:none;height:auto}
+@media(max-width:900px){.proto-phone{padding:0;flex-direction:column;gap:5px}.proto-backdrop .proto-mobilebar{position:static;max-height:36dvh;overflow:auto;flex:none;width:100%;gap:5px}.proto-mobilebar .proto-select{width:46%;flex:auto;min-width:0}.proto-phone .proto-screen{height:auto;flex:none;width:min(100vw,calc(62dvh * var(--arn,.462)))}}

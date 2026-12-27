@@ -6,7 +6,7 @@ import { useScrollLock } from '../hooks/useScrollLock';
 import { parseRows } from '../data/siteModel';
 import { bestProjects } from '../utils/proof';
 import { shortName } from '../utils/semantic';
-import { callRequestHref } from '../utils/callRequest';
+import { callLinkProps, callLabel } from '../utils/callRequest';
 import { RECOMMENDATIONS, LINKEDIN_RECOMMENDATIONS_URL } from '../data/recommendations';
 import CaseFacts from './CaseFacts';
 import './HirePage.css';
@@ -16,8 +16,8 @@ const TOP_PROJECTS = 3;
 const QUOTES = ['Aamir S.', 'Muhammad Ibrahim Khan', 'Momina Arif'];
 const CERT_COUNT = 4;
 const COPY = {
-  en: { title: 'Work with me', who: 'What I do', roles: 'Roles I am looking for', level: 'Senior level · Permanent roles · English, Arabic', proof: 'My three strongest projects', open: 'Open case study', say: 'What colleagues say', verify: 'Verify on LinkedIn', certs: 'Certifications', tools: 'Tools', email: 'Email me', call: 'Request a 15-min call', resume: 'Resume (PDF)', cv: 'Printable CV', copy: 'Copy this page link', copied: 'Link copied', close: 'Close' },
-  ar: { title: 'اعمل معي', who: 'ماذا أفعل', roles: 'الأدوار التي أبحث عنها', level: 'مستوى أول · وظائف دائمة · العربية والإنجليزية', proof: 'أقوى ثلاثة مشاريع', open: 'افتح دراسة الحالة', say: 'ماذا يقول الزملاء', verify: 'تحقق على لينكدإن', certs: 'الشهادات', tools: 'الأدوات', email: 'راسلني', call: 'اطلب مكالمة 15 دقيقة', resume: 'السيرة الذاتية (PDF)', cv: 'السيرة الذاتية للطباعة', copy: 'انسخ رابط هذه الصفحة', copied: 'تم نسخ الرابط', close: 'إغلاق' },
+  en: { title: 'Work with me', who: 'What I do', roles: 'Roles I am looking for', level: 'Senior level · Permanent roles · English, Arabic', proof: 'My three strongest projects', open: 'Open case study', say: 'What colleagues say', verify: 'Verify on LinkedIn', certs: 'Certifications', tools: 'Tools', email: 'Email me', resume: 'Resume (PDF)', cv: 'Printable CV', copy: 'Copy this page link', copied: 'Link copied', close: 'Close' },
+  ar: { title: 'اعمل معي', who: 'ماذا أفعل', roles: 'الأدوار التي أبحث عنها', level: 'مستوى أول · وظائف دائمة · العربية والإنجليزية', proof: 'أقوى ثلاثة مشاريع', open: 'افتح دراسة الحالة', say: 'ماذا يقول الزملاء', verify: 'تحقق على لينكدإن', certs: 'الشهادات', tools: 'الأدوات', email: 'راسلني', resume: 'السيرة الذاتية (PDF)', cv: 'السيرة الذاتية للطباعة', copy: 'انسخ رابط هذه الصفحة', copied: 'تم نسخ الرابط', close: 'إغلاق' },
 };
 const strip = (s) => String(s || '').replace(/\*/g, '');
 
@@ -123,7 +123,7 @@ export default function HirePage() {
       </main>
 
       <footer className="hire-actions">
-        <a href={callRequestHref(contact.email)}>{c.call}</a>
+        <a {...callLinkProps(contact)}>{callLabel(lang)}</a>
         <a href={`mailto:${contact.email}`}>{c.email}</a>
         <a href={`${base}Abid_Saif_CV.pdf`} download>{c.resume}</a>
         <button type="button" onClick={() => { setOpen(false); setTimeout(() => window.dispatchEvent(new Event('open-cv')), 80); }}>{c.cv}</button>

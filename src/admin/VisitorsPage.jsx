@@ -7,7 +7,7 @@ const EVENTS = [
   ['opened-job-match', 'Opened "Match a job description"'],
   ['matched-a-job-description', 'Actually ran a job match (strong interest)'],
   ['opened-shortlist / saved-project-pdf', 'Used the shortlist or saved a one-page project PDF'],
-  ['requested-a-call', 'Pressed "Request a 15-min call" (best signal)'],
+  ['requested-a-call', 'Opened the call booking page'],
   ['clicked-email', 'Clicked an email link'],
   ['downloaded-resume', 'Downloaded the Resume PDF'],
   ['clicked-linkedin / clicked-behance', 'Went to your LinkedIn or Behance'],

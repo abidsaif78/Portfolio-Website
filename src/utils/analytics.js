@@ -31,7 +31,8 @@ export function initAnalytics() {
     const a = e.target.closest?.('a');
     if (!a) return;
     const href = a.getAttribute('href') || '';
-    if (href.startsWith('mailto:')) send(/subject=Intro/.test(href) ? 'requested-a-call' : 'clicked-email');
+    if (a.hasAttribute('data-booking')) send('requested-a-call');
+    else if (href.startsWith('mailto:')) send('clicked-email');
     else if (/Abid_Saif_CV\.pdf/.test(href)) send('downloaded-resume');
     else if (/linkedin\.com/.test(href)) send('clicked-linkedin');
     else if (/behance\.net/.test(href)) send('clicked-behance');
