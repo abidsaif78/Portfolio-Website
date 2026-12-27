@@ -123,3 +123,11 @@ nav a[href="#admin"]:hover { background: color-mix(in srgb, var(--accent) 20%, t
 .nav-pop a[href="#admin"] { display: flex; justify-content: center; }
 @media (max-width: 1240px) { .nav-menu { inset-inline-end: 32px; } }
 @media (prefers-reduced-motion: reduce) { .nav-pop, .nav-more-btn svg { transition: none; } }
+
+/* Section links beside the round menu button (wide screens only) */
+.nav-inline { display: none; list-style: none; margin: 0; padding: 0; gap: 4px; position: absolute; inset-inline-end: 118px; top: 50%; transform: translateY(-50%); z-index: 101; }
+.nav-inline a { display: block; padding: 8px 14px; border-radius: 999px; font: 600 13px var(--font-display); letter-spacing: .02em; color: var(--text-light); opacity: .8; text-decoration: none; transition: opacity .2s, background .2s, color .2s; }
+.nav-inline a:hover, .nav-inline a:focus-visible { opacity: 1; background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.nav-inline a[data-active="true"] { opacity: 1; color: var(--accent); }
+@media (min-width: 1100px) { .nav-inline { display: flex; } }
+@media (max-width: 1240px) { .nav-inline { inset-inline-end: 98px; } }

@@ -55,7 +55,7 @@ function Row({ project, number, active, onActivate, onFocus, onOpen }) {
         <img className="work-thumb" src={small(project).cover} alt="" loading="lazy" decoding="async" />
         <span className="work-name">{shortName(project.title)}</span>
         <small>{project.industry || project.category}</small>
-        {projectKind(project) !== 'client' && <em className={`work-kind work-kind-${projectKind(project)}`}>{(KIND_LABEL[lang] || KIND_LABEL.en)[projectKind(project)]}</em>}
+        {<em className={`work-kind work-kind-${projectKind(project)}`}>{(KIND_LABEL[lang] || KIND_LABEL.en)[projectKind(project)]}</em>}
       </button>
     </li>
   );

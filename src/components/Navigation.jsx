@@ -135,6 +135,15 @@ export default function Navigation() {
           )}
         </a>
 
+        {/* Desktop: the main sections stay one click away beside the round menu button */}
+        {!isSmall && (
+          <ul className="nav-inline" aria-label="Sections">
+            {links.filter((l) => l.href.startsWith('#')).map(({ label, href }) => (
+              <li key={href}><a href={href} data-active={href === `#${active}` ? 'true' : undefined}>{label}</a></li>
+            ))}
+          </ul>
+        )}
+
         {/* Mobile/Tablet: right controls + hamburger */}
         {isSmall && (
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', zIndex: 101 }}>
