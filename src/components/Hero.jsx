@@ -60,7 +60,12 @@ export default function Hero() {
     objectPosition: `${media.posX}% ${media.posY}%`,
     transform: `scale(${media.scale})`,
     transformOrigin: `${media.posX}% ${media.posY}%`,
+    scale: lang === 'ar' && media.arMirror ? '-1 1' : undefined,
     filter: `brightness(${media.brightness}%) contrast(${media.contrast}%)${media.blur > 0 ? ` blur(${media.blur}px)` : ''}`,
+  };
+  const lightLook = {
+    ...look,
+    filter: `brightness(${media.lightBrightness ?? media.brightness}%) contrast(${media.contrast}%)${media.blur > 0 ? ` blur(${media.blur}px)` : ''}`,
   };
   const darkOnly = media.lightSrc ? 'dark-only' : '';
 
@@ -71,9 +76,10 @@ export default function Hero() {
           {media.type === 'video'
             ? <video className={darkOnly} key={media.src} src={media.src} autoPlay muted loop playsInline preload="metadata" style={look} />
             : media.src && <img className={darkOnly} src={media.src} alt={content.nav.name} fetchPriority="high" style={look} />}
+          {media.lightSrc && <img className="light-only" src={media.lightSrc} alt={content.nav.name} fetchPriority="high" style={lightLook} />}
           <Suspense fallback={null}>
           {media.type !== 'video' && depthFor(media.src) && <HeroDepth className={darkOnly} src={media.src} depthSrc={depthFor(media.src)} posX={media.posX} posY={media.posY} look={look} hostRef={ref} />}
-          {media.type !== 'video' && media.lightSrc && depthFor(media.lightSrc) && <HeroDepth className="light-only" src={media.lightSrc} depthSrc={depthFor(media.lightSrc)} posX={media.posX} posY={media.posY} look={look} hostRef={ref} />}
+          {media.type !== 'video' && media.lightSrc && depthFor(media.lightSrc) && <HeroDepth className="light-only" src={media.lightSrc} depthSrc={depthFor(media.lightSrc)} posX={media.posX} posY={media.posY} look={lightLook} hostRef={ref} />}
           </Suspense>
         </div>
       </motion.div>
