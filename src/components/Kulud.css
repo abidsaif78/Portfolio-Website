@@ -99,3 +99,9 @@
 .ku .ku-demos h3{margin:10px 0}
 .ku .ku-demos>div{gap:6px}
 .ku .ku-demos>div button{padding:8px}
+.ku{--exit-top:max(12px,env(safe-area-inset-top));--exit-space:calc(var(--exit-top) + 52px);padding-block-start:var(--exit-space)}
+.ku .ku-exit{position:absolute;inset-block-start:var(--exit-top);inset-inline-start:max(12px,env(safe-area-inset-left),env(safe-area-inset-right));display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid #a8909a;border-radius:12px;background:#38232d;color:#fff;font-weight:600}
+.ku .ku-exit:hover{background:#553442;opacity:1}
+.ku-phone{height:min(854px,calc(100dvh - var(--exit-space) - 12px))}
+.ku aside{max-height:calc(100dvh - var(--exit-space) - 12px)}
+@media(max-width:800px){.ku-phone{height:calc(100dvh - var(--exit-space))}.ku header{padding-top:10px}}

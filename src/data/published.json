@@ -37,6 +37,58 @@
     },
     "projects": [
       {
+        "id": "48",
+        "category": "Real Estate Social Media",
+        "title": "H&S Real Estate Pakistan & Dubai",
+        "company": "H&S Real Estate · Pakistan & Dubai",
+        "desc": "A social media campaign for Autograph, a residential development in Lahore marketed by H&S Real Estate. The campaign includes launch teasers, location and lifestyle posts, and amenity spotlights.",
+        "tags": [
+          "Social Media",
+          "Real Estate",
+          "Campaign Design"
+        ],
+        "accent": "#c6a567",
+        "image": "asset:portfolio/hs-real-estate-autograph/autograph-photoshop-mockup.png",
+        "screens": [
+          "asset:portfolio/hs-real-estate-autograph/autograph-photoshop-mockup.png",
+          "asset:portfolio/hs-real-estate-autograph/01-coming-soon.webp",
+          "asset:portfolio/hs-real-estate-autograph/02-countdown.webp",
+          "asset:portfolio/hs-real-estate-autograph/03-location.webp",
+          "asset:portfolio/hs-real-estate-autograph/04-squash-court.webp",
+          "asset:portfolio/hs-real-estate-autograph/05-dive-into-luxury.webp",
+          "asset:portfolio/hs-real-estate-autograph/06-pool-amenity.webp",
+          "asset:portfolio/hs-real-estate-autograph/07-lifestyle.webp",
+          "asset:portfolio/hs-real-estate-autograph/08-pool-amenity-variant.webp"
+        ],
+        "featured": false,
+        "hidden": false
+      },
+      {
+        "id": "47",
+        "category": "Healthcare Social Media",
+        "title": "Himalaya Wellness: Social Media Campaign",
+        "company": "Himalaya Wellness",
+        "desc": "A six-post social campaign concept for Himalaya Wellness featuring Koflet and Ashvagandha. The series pairs distinct product scenes with a shared typography system and is presented across six Photoshop artboards.",
+        "tags": [
+          "Social Media",
+          "Campaign Design",
+          "Art Direction"
+        ],
+        "accent": "#357763",
+        "image": "asset:portfolio/himalaya-wellness-campaign/himalaya-photoshop-layers-artboards-1920x1080.jpg",
+        "screens": [
+          "asset:portfolio/himalaya-wellness-campaign/himalaya-photoshop-layers-artboards-1920x1080.jpg",
+          "asset:portfolio/himalaya-wellness-campaign/typeset-01-koflet-range.jpg",
+          "asset:portfolio/himalaya-wellness-campaign/typeset-02-koflet-syrup.jpg",
+          "asset:portfolio/himalaya-wellness-campaign/typeset-03-koflet-ginger.jpg",
+          "asset:portfolio/himalaya-wellness-campaign/typeset-04-koflet-orange.jpg",
+          "asset:portfolio/himalaya-wellness-campaign/typeset-05-ashvagandha.jpg",
+          "asset:portfolio/himalaya-wellness-campaign/typeset-06-ashvagandha-ritual.jpg"
+        ],
+        "featured": false,
+        "hidden": false
+      },
+      {
         "id": "04",
         "category": "Brand Identity",
         "title": "Kulud Pharmacy: Brand Guidelines (Client)",
@@ -2056,8 +2108,9 @@
           "Branding"
         ],
         "accent": "#6e9e8f",
-        "image": "asset:portfolio/social-media-design-kulud-pharmacy-qatar-2023/13015f187440171.658911b7db1fe.jpg",
+        "image": "asset:portfolio/kulud-social-media-rebranding-2024/kulud-social-media-monitor-1920x1080.jpg",
         "screens": [
+          "asset:portfolio/kulud-social-media-rebranding-2024/kulud-social-media-monitor-1920x1080.jpg",
           "asset:portfolio/social-media-design-kulud-pharmacy-qatar-2023/13015f187440171.658911b7db1fe.jpg",
           "asset:portfolio/social-media-design-kulud-pharmacy-qatar-2023/141eb3187440171.658911b7d6884.jpg",
           "asset:portfolio/social-media-design-kulud-pharmacy-qatar-2023/1daf81187440171.658911b7d95cc.jpg",
@@ -2072,7 +2125,7 @@
           "asset:portfolio/social-media-design-kulud-pharmacy-qatar-2023/d4faa3187440171.658911b7d77f6.jpg"
         ],
         "featured": false,
-        "hidden": true
+        "hidden": false
       },
       {
         "id": "27",
@@ -2556,6 +2609,58 @@
       "yearsExp": "8+"
     },
     "projects": [
+      {
+        "id": "48",
+        "category": "وسائل التواصل في القطاع العقاري",
+        "title": "إتش آند إس للعقارات | باكستان ودبي",
+        "company": "إتش آند إس للعقارات · باكستان ودبي",
+        "desc": "حملة على وسائل التواصل لمشروع أوتوغراف السكني في لاهور، الذي تسوّقه شركة إتش آند إس للعقارات. تشمل الحملة منشورات تشويقية للإطلاق، وتصاميم عن الموقع ونمط الحياة ومرافق المشروع.",
+        "tags": [
+          "وسائل التواصل",
+          "عقارات",
+          "تصميم الحملات"
+        ],
+        "accent": "#c6a567",
+        "image": "asset:portfolio/hs-real-estate-autograph/autograph-photoshop-mockup.png",
+        "screens": [
+          "asset:portfolio/hs-real-estate-autograph/autograph-photoshop-mockup.png",
+          "asset:portfolio/hs-real-estate-autograph/01-coming-soon.webp",
+          "asset:portfolio/hs-real-estate-autograph/02-countdown.webp",
+          "asset:portfolio/hs-real-estate-autograph/03-location.webp",
+          "asset:portfolio/hs-real-estate-autograph/04-squash-court.webp",
+          "asset:portfolio/hs-real-estate-autograph/05-dive-into-luxury.webp",
+          "asset:portfolio/hs-real-estate-autograph/06-pool-amenity.webp",
+          "asset:portfolio/hs-real-estate-autograph/07-lifestyle.webp",
+          "asset:portfolio/hs-real-estate-autograph/08-pool-amenity-variant.webp"
+        ],
+        "featured": false,
+        "hidden": false
+      },
+      {
+        "id": "47",
+        "category": "وسائل التواصل في القطاع الصحي",
+        "title": "هيمالايا ويلنس: حملة وسائل التواصل الاجتماعي",
+        "company": "هيمالايا ويلنس",
+        "desc": "تصوّر لحملة من ستة منشورات لهيمالايا ويلنس تبرز منتجات كوفليت والأشواغاندا. تجمع الحملة بين مشاهد متنوعة للمنتجات ونظام طباعي موحّد، وتُعرض على ست لوحات عمل في فوتوشوب.",
+        "tags": [
+          "وسائل التواصل",
+          "تصميم الحملات",
+          "الإخراج الفني"
+        ],
+        "accent": "#357763",
+        "image": "asset:portfolio/himalaya-wellness-campaign/himalaya-photoshop-layers-artboards-1920x1080.jpg",
+        "screens": [
+          "asset:portfolio/himalaya-wellness-campaign/himalaya-photoshop-layers-artboards-1920x1080.jpg",
+          "asset:portfolio/himalaya-wellness-campaign/typeset-01-koflet-range.jpg",
+          "asset:portfolio/himalaya-wellness-campaign/typeset-02-koflet-syrup.jpg",
+          "asset:portfolio/himalaya-wellness-campaign/typeset-03-koflet-ginger.jpg",
+          "asset:portfolio/himalaya-wellness-campaign/typeset-04-koflet-orange.jpg",
+          "asset:portfolio/himalaya-wellness-campaign/typeset-05-ashvagandha.jpg",
+          "asset:portfolio/himalaya-wellness-campaign/typeset-06-ashvagandha-ritual.jpg"
+        ],
+        "featured": false,
+        "hidden": false
+      },
       {
         "id": "04",
         "category": "هوية بصرية",
@@ -4576,8 +4681,9 @@
           "هوية بصرية"
         ],
         "accent": "#6e9e8f",
-        "image": "asset:portfolio/social-media-design-kulud-pharmacy-qatar-2023/13015f187440171.658911b7db1fe.jpg",
+        "image": "asset:portfolio/kulud-social-media-rebranding-2024/kulud-social-media-monitor-1920x1080.jpg",
         "screens": [
+          "asset:portfolio/kulud-social-media-rebranding-2024/kulud-social-media-monitor-1920x1080.jpg",
           "asset:portfolio/social-media-design-kulud-pharmacy-qatar-2023/13015f187440171.658911b7db1fe.jpg",
           "asset:portfolio/social-media-design-kulud-pharmacy-qatar-2023/141eb3187440171.658911b7d6884.jpg",
           "asset:portfolio/social-media-design-kulud-pharmacy-qatar-2023/1daf81187440171.658911b7d95cc.jpg",
@@ -4592,7 +4698,7 @@
           "asset:portfolio/social-media-design-kulud-pharmacy-qatar-2023/d4faa3187440171.658911b7d77f6.jpg"
         ],
         "featured": false,
-        "hidden": true
+        "hidden": false
       },
       {
         "id": "27",

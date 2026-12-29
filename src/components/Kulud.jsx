@@ -203,13 +203,14 @@ export default function Kulud({prototype,onClose,lang}){
  <button onClick={()=>set(initial)}><RotateCcw/>{t('Reset demo','إعادة التجربة')}</button></div>
  const main=s.fault?state(s.fault==='offline'?WifiOff:s.fault==='loading'?Clock:AlertCircle,s.fault==='offline'?t('You’re offline','لا يوجد اتصال'):s.fault==='loading'?t('Loading…','جار التحميل'):t('Service unavailable','الخدمة غير متاحة'),'',s.fault!=='loading'&&btn(t('Try again','إعادة المحاولة'),retry)):screens[page]
  return <div className="ku" role="dialog" aria-modal="true" aria-label="Kulud Pharmacy" dir={ar?'rtl':'ltr'} data-lenis-prevent>
+ <button type="button" className="ku-exit" onClick={onClose}><X aria-hidden="true"/>{t('Close demo','إغلاق التجربة')}</button>
  <div className="ku-phone">
  <header>{page==='home'&&!s.menu?<img alt="Kulud" src={import.meta.env.BASE_URL+'logos/kulud.png'}/>:<button aria-label="Back" onClick={s.menu?()=>update({menu:false}):back}><ArrowLeft/></button>}
  <button className="ku-open" onClick={()=>update({menu:!s.menu,fault:''})}>{t('Journeys','المسارات')}</button>
  <button aria-label="Scenarios" onClick={()=>update({menu:!s.menu,fault:''})}><SlidersHorizontal/></button>
  <button aria-label="Saved" onClick={()=>go('saved')}><Heart/></button>
  <button aria-label="Notifications" onClick={()=>go('notifications',{unread:false})}><Bell/>{s.unread&&<i/>}</button>
- <button aria-label="Close" onClick={onClose}><X/></button></header>
+ </header>
  {tour&&!s.menu&&<div className="ku-tour">
  <button disabled={!tour.step} onClick={()=>walk(tour.index,tour.step-1)}>{t('Prev','السابق')}</button>
  <span>{tours[tour.index][ar?1:0]} · {tour.step+1}/{length}</span>
