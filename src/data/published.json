@@ -18,10 +18,10 @@
         "type": "image",
         "src": "asset:hero.jpg",
         "lightBrightness": 118,
-        "lightSrc": "asset:hero-light.webp",
+        "lightSrc": "asset:hero-light-refined.webp",
         "arSrc": "asset:hero.jpg",
         "arMirror": true,
-        "arLightSrc": "asset:hero-light.webp"
+        "arLightSrc": "asset:hero-light-refined.webp"
       },
       "bio": "Senior product and brand designer with 8+ years leading app and brand work for teams in Qatar, the USA and the Gulf.",
       "roles": [
@@ -2593,10 +2593,10 @@
         "type": "image",
         "src": "asset:hero.jpg",
         "lightBrightness": 118,
-        "lightSrc": "asset:hero-light.webp",
+        "lightSrc": "asset:hero-light-refined.webp",
         "arSrc": "asset:hero.jpg",
         "arMirror": true,
-        "arLightSrc": "asset:hero-light.webp"
+        "arLightSrc": "asset:hero-light-refined.webp"
       },
       "bio": "مصمم منتجات وهويات أول بخبرة تتجاوز 8 سنوات في قيادة تصميم التطبيقات والهويات لفرق في قطر والولايات المتحدة والخليج.",
       "roles": [
