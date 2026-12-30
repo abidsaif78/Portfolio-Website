@@ -136,7 +136,7 @@ export default function ContactSection() {
                   { icon: 'email', label: t.emailLabel,     value: c.email,            href: `mailto:${c.email}` },
                   { icon: 'phone', label: t.phoneLabel,           value: c.phone,            href: `tel:${c.phone?.replace(/\s/g, '')}` },
                   { icon: 'portfolio', label: t.portfolioLabel,   value: 'behance.net/asaif', href: c.behance },
-                  { icon: 'location', label: t.locationLabel,        value: c.location,         href: null },
+                  { icon: 'location', label: t.locationLabel,        value: [c.location, c.availability].filter(Boolean).join(' · '), href: null },
                 ].map(({ icon, label, value, href }) => (
                   <div key={label} style={{ display: 'flex', gap: '16px', alignItems: 'center', flexWrap: 'wrap' }}>
                     <span style={{ display: 'flex', color: 'var(--accent)' }}><ContactIcon name={icon} /></span>
