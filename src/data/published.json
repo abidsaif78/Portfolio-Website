@@ -138,6 +138,7 @@
         "accent": "#B8404F",
         "image": "asset:uploads/kulud-app-photo.jpg",
         "screens": [
+          "asset:uploads/kulud-app-photo.jpg",
           "asset:uploads/6416458aa2da5812601c.jpg",
           "asset:uploads/e7e97f9ce108a9794d00.jpg",
           "asset:uploads/ec9cd09b0b15ea82cea4.jpg",
@@ -236,6 +237,7 @@
         "featured": true,
         "image": "asset:uploads/atlantis-rcm-thumb.jpg",
         "screens": [
+          "asset:uploads/atlantis-rcm-thumb.jpg",
           "asset:uploads/5ef1fceb0669680b1560.jpg",
           "asset:uploads/5f6dbe8de00a8e3b843b.jpg",
           "asset:uploads/befe413a5fae6612f1b2.jpg",
@@ -2775,6 +2777,7 @@
         "accent": "#B8404F",
         "image": "asset:uploads/kulud-app-photo.jpg",
         "screens": [
+          "asset:uploads/kulud-app-photo.jpg",
           "asset:uploads/6416458aa2da5812601c.jpg",
           "asset:uploads/e7e97f9ce108a9794d00.jpg",
           "asset:uploads/ec9cd09b0b15ea82cea4.jpg",
@@ -2873,6 +2876,7 @@
         "featured": true,
         "image": "asset:uploads/atlantis-rcm-thumb.jpg",
         "screens": [
+          "asset:uploads/atlantis-rcm-thumb.jpg",
           "asset:uploads/5ef1fceb0669680b1560.jpg",
           "asset:uploads/5f6dbe8de00a8e3b843b.jpg",
           "asset:uploads/befe413a5fae6612f1b2.jpg",
