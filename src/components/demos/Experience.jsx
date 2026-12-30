@@ -13,7 +13,7 @@ const initial={history:['home'],issue:'',error:'',menu:false}
 export default function Experience({app,prototype,lang,onClose}){
  const [s,set]=useState(initial)
  const [ar,language]=useState(lang==='ar')
- const original=app==='bfare'
+ const original=['bfare','glowjoin'].includes(app)
  const [gallery,show]=useState(original)
  const scroll=useRef(null)
  const [,name,color,description]=demos[app]
