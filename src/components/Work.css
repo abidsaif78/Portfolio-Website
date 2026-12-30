@@ -175,7 +175,7 @@
 .work-stage img[src*="f0cefe526a3d5aaa08ad"], .work-grid img[src*="f0cefe526a3d5aaa08ad"], .work-thumb[src*="f0cefe526a3d5aaa08ad"] { object-fit: contain; background: var(--bg-card); }
 .work-cases img[src$="/uploads/rcm-concept-laptop-wide.jpg"] { object-fit: cover; object-position: center; }
 .work-cases img[src$="/uploads/kulud-app-photo.jpg"] { object-fit: cover; object-position: center; }
-.work-cases img[src$="/uploads/rcm-concept-dashboard.jpg"] { object-fit: cover; object-position: top left; }
+.work-cases img[src$="/uploads/atlantis-rcm-thumb.jpg"] { object-fit: cover; object-position: center; }
 
 /* Library layout: calmer 4-column grid, the lead project gets a double-width card, the next two sit beside it. */
 .work-grid { gap: 28px; }
@@ -194,5 +194,5 @@
 }
 .work-grid li:first-child button:hover img { transform: none; }
 .work-grid li:first-child span { border-top: 1px solid rgba(255,255,255,.08); }
-.work-grid img[src*="rcm-concept-dashboard"] { object-position: left top; }
+.work-grid img[src*="atlantis-rcm-thumb"] { object-position: center; }
 .work-grid img[src*="kulud-app-photo"] { object-fit: cover; object-position: center; }
