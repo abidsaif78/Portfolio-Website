@@ -90,6 +90,37 @@
         "hidden": false
       },
       {
+        "id": "49",
+        "category": "Real Estate Social Media",
+        "industry": "Real estate",
+        "accent": "#c9a15f",
+        "tags": [
+          "Social Media",
+          "Real Estate",
+          "Post Design"
+        ],
+        "image": "asset:uploads/khuld-social-mockup.jpg",
+        "screens": [
+          "asset:uploads/khuld-social-mockup.jpg",
+          "asset:uploads/khuld-social-01-twin-cities.jpg",
+          "asset:uploads/khuld-social-02-location.jpg",
+          "asset:uploads/khuld-social-03-making-green.jpg",
+          "asset:uploads/khuld-social-04-ceo-quote.jpg",
+          "asset:uploads/khuld-social-05-cco-quote.jpg",
+          "asset:uploads/khuld-social-06-follow-us.jpg",
+          "asset:uploads/khuld-social-07-like-our-page.jpg",
+          "asset:uploads/khuld-social-08-like-and-share.jpg",
+          "asset:uploads/khuld-social-09-hiring.jpg",
+          "asset:uploads/khuld-social-10-customer-service.jpg",
+          "asset:uploads/khuld-social-figma.jpg"
+        ],
+        "featured": false,
+        "hidden": false,
+        "title": "Khuld Builders & Developers: Social Media Design",
+        "company": "Khuld Builders & Developers · Pakistan",
+        "desc": "A set of social media posts for Khuld Builders & Developers, a real estate company in Islamabad and Rawalpindi. The posts cover location, leadership quotes, community work, hiring and follow-us messages in the brand's navy and gold."
+      },
+      {
         "id": "04",
         "category": "Product & Brand Design",
         "title": "Kulud Pharmacy: App Redesign & Brand System",
@@ -2694,6 +2725,37 @@
         ],
         "featured": false,
         "hidden": false
+      },
+      {
+        "id": "49",
+        "category": "وسائل التواصل في القطاع العقاري",
+        "industry": "عقارات",
+        "accent": "#c9a15f",
+        "tags": [
+          "وسائل التواصل",
+          "عقارات",
+          "تصميم منشورات"
+        ],
+        "image": "asset:uploads/khuld-social-mockup.jpg",
+        "screens": [
+          "asset:uploads/khuld-social-mockup.jpg",
+          "asset:uploads/khuld-social-01-twin-cities.jpg",
+          "asset:uploads/khuld-social-02-location.jpg",
+          "asset:uploads/khuld-social-03-making-green.jpg",
+          "asset:uploads/khuld-social-04-ceo-quote.jpg",
+          "asset:uploads/khuld-social-05-cco-quote.jpg",
+          "asset:uploads/khuld-social-06-follow-us.jpg",
+          "asset:uploads/khuld-social-07-like-our-page.jpg",
+          "asset:uploads/khuld-social-08-like-and-share.jpg",
+          "asset:uploads/khuld-social-09-hiring.jpg",
+          "asset:uploads/khuld-social-10-customer-service.jpg",
+          "asset:uploads/khuld-social-figma.jpg"
+        ],
+        "featured": false,
+        "hidden": false,
+        "title": "خلد للبناء والتطوير: تصميم وسائل التواصل الاجتماعي",
+        "company": "خلد للبناء والتطوير · باكستان",
+        "desc": "مجموعة منشورات لوسائل التواصل الاجتماعي لشركة خلد للبناء والتطوير العقارية في إسلام آباد وراولبندي، تشمل الموقع واقتباسات القيادة والعمل المجتمعي والتوظيف ودعوات المتابعة بألوان العلامة الكحلي والذهبي."
       },
       {
         "id": "04",
