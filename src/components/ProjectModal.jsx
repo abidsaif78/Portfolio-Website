@@ -1,5 +1,5 @@
 import CaseFacts from './CaseFacts';
-import { lazy, Suspense, useState, useEffect, useCallback, useRef } from 'react';
+import { lazy, Suspense, useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { motion, AnimatePresence, useMotionValue, useReducedMotion, animate as animateValue } from 'framer-motion';
 import PdfDownloads from './PdfDownloads';
 import { useLanguage } from '../hooks/useLanguage';
@@ -7,6 +7,7 @@ import { useBreakpoint } from '../hooks/useBreakpoint';
 import ViewerBar from './ViewerBar';
 import ScreenOverview from './ScreenOverview';
 import { linkedScreen } from '../data/projectLink';
+import { projectGallery } from '../data/projectGallery';
 import { createPortal } from 'react-dom';
 import { variant, fallbackTo, preload } from '../utils/img';
 import { toggleShortlist, useShortlist } from '../utils/shortlist';
@@ -21,6 +22,11 @@ const MIN_ZOOM = 1;
 const MAX_ZOOM = 4;
 const ZOOM_STEP = 0.5;
 const SPEEDS = [2000, 3000, 5000];
+const GALLERY_COPY = {
+  en: { label: 'Case study gallery', uiux: 'UI/UX designs', brand: 'Brand system', all: 'Full gallery' },
+  ar: { label: 'معرض دراسة الحالة', uiux: 'تصاميم تجربة وواجهة المستخدم', brand: 'نظام الهوية', all: 'المعرض الكامل' },
+};
+
 const STEP_COPY = { en: { prev: 'Previous project', next: 'Next project', all: 'All screens', tryApp: 'Try the app · tap through it' }, ar: { prev: 'المشروع السابق', next: 'المشروع التالي', all: 'كل الشاشات', tryApp: 'جرّب التطبيق · تنقّل داخله' } };
 const clampZoom = z => Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, +z.toFixed(2)));
 
@@ -136,9 +142,20 @@ function StudyBody({ k, text, accent }) {
   return <p dir="auto" style={bodyStyle}>{text}</p>;
 }
 
-export default function ProjectModal({ project, number, onClose, onStepProject }) {
+export default function ProjectModal({ project, number, onClose, onStepProject, initialGallery = 'uiux' }) {
   const saved = useShortlist();
-  const [activeScreen, setActiveScreen] = useState(() => linkedScreen(project, project?.screens?.length || 1));
+  const gallery = useMemo(() => projectGallery(project), [project]);
+  const [section, setSection] = useState(() => {
+    if (!gallery.uiux) return 'all';
+    const hash = new URLSearchParams(window.location.hash.slice(1));
+    if (hash.get('project') !== project.id || !hash.has('screen')) return initialGallery;
+    const index = linkedScreen(project, gallery.screens.length);
+    return ['uiux', 'brand'].find(key => gallery[key].includes(index)) || 'all';
+  });
+  const [activeScreen, setActiveScreen] = useState(() => {
+    const index = gallery[section].indexOf(linkedScreen(project, gallery.screens.length));
+    return Math.max(0, index);
+  });
   const [isPlaying, setIsPlaying] = useState(false);
   const [playSpeed, setPlaySpeed] = useState(SPEEDS[1]);
   const [overview, setOverview] = useState(false);
@@ -177,7 +194,16 @@ export default function ProjectModal({ project, number, onClose, onStepProject }
     return controls.stop;
   }, [zoom, scaleMV, reducedMotion]);
 
-  const screens = project?.screens?.length ? project.screens : [project?.image].filter(Boolean);
+  const screenIndexes = gallery[section];
+  const screens = useMemo(() => screenIndexes.map(index => gallery.screens[index]), [gallery, screenIndexes]);
+  const galleryCopy = GALLERY_COPY[lang] || GALLERY_COPY.en;
+  const switchGallery = key => {
+    resetZoom();
+    setIsPlaying(false);
+    setOverview(false);
+    setSection(key);
+    setActiveScreen(0);
+  };
   const comparePair = project?.beforeAfter?.find((it) => it.before && it.before === screens[activeScreen]) || null;
 
   // Warm the next and previous screens so flipping through a project never shows a blank frame.
@@ -554,7 +580,15 @@ export default function ProjectModal({ project, number, onClose, onStepProject }
               onMouseLeave={e => { e.currentTarget.style.scale = '1'; e.currentTarget.style.background = 'rgba(8,8,8,0.5)'; }}
             >✕</button>}
 
-            <ViewerBar lang={lang} project={project} screen={activeScreen} src={screens[activeScreen]} accent={project.accent}
+            {gallery.uiux && (
+              <div className="case-gallery-switch" role="group" aria-label={galleryCopy.label}>
+                {(gallery.uiux.length + gallery.brand.length === gallery.all.length && section !== 'all' ? ['uiux', 'brand'] : ['uiux', 'brand', 'all']).map(key => (
+                  <button key={key} type="button" aria-pressed={section === key}
+                    onClick={() => switchGallery(key)}>{galleryCopy[key]}</button>
+                ))}
+              </div>
+            )}
+            <ViewerBar lang={lang} project={project} screen={screenIndexes[activeScreen]} src={screens[activeScreen]} accent={project.accent}
               overview={overview} cinema={cinema} compact={narrow} onOverview={() => setOverview(v => !v)} onCinema={toggleCinema} />
             {overview && (
               <ScreenOverview screens={screens} active={activeScreen} accent={project.accent} title={project.title} label={stepCopy.all}

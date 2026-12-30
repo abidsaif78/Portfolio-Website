@@ -7,6 +7,7 @@ import ProjectModal from './ProjectModal';
 import Rich from './Rich';
 import { KIND_LABEL, PROJECT_GROUPS, projectGroups, projectKind, visibleProjects } from '../data/siteModel';
 import { previewFor } from '../data/previews';
+import { projectGallery } from '../data/projectGallery';
 import { projectLink, linkedProjectId } from '../data/projectLink';
 import PdfDownloads from './PdfDownloads';
 import WorkSlides from './WorkSlides';
@@ -18,6 +19,13 @@ const GROUP_LABEL = { uiux: 'filterUiux', social: 'filterSocial', branding: 'fil
 // "Bfare: Brand Guidelines" reads as "Bfare" in the list; the industry sits beside it.
 const shortName = title => title.split(/[:：]/)[0].trim();
 const small = project => previewFor(project, import.meta.env.BASE_URL);
+
+function libraryPreview(project, filter) {
+  if (filter !== 'uiux') return small(project);
+  const gallery = projectGallery(project);
+  const screens = gallery.uiux?.map(index => gallery.screens[index]);
+  return screens?.length ? { cover: screens[0], pages: screens.slice(1), screens } : small(project);
+}
 // Each project lends its own colour to the row and preview while it is active.
 const tint = project => ({ '--tint': project.accent || 'var(--accent)' });
 
@@ -45,14 +53,14 @@ function useDesktop() {
   return desktop;
 }
 
-function Row({ project, number, active, onActivate, onFocus, onOpen }) {
+function Row({ project, cover, number, active, onActivate, onFocus, onOpen }) {
   const { lang } = useLanguage();
   return (
     <li className={active ? 'work-row active' : 'work-row'} style={tint(project)}>
       <button type="button" onPointerEnter={onActivate} onFocus={onFocus} onClick={() => onOpen(project)}>
         <span className="work-num" aria-hidden="true">{String(number).padStart(2, '0')}</span>
         {/* Small cover for touch screens, where there is nothing to hover. */}
-        <img className="work-thumb" src={small(project).cover} alt="" loading="lazy" decoding="async" />
+        <img className="work-thumb" src={cover} alt="" loading="lazy" decoding="async" />
         <span className="work-name">{shortName(project.title)}</span>
         <small>{project.industry || project.category}</small>
         {<em className={`work-kind work-kind-${projectKind(project)}`}>{(KIND_LABEL[lang] || KIND_LABEL.en)[projectKind(project)]}</em>}
@@ -73,13 +81,13 @@ function ShareButton({ project, labels }) {
   return <button type="button" className="work-share" onClick={copy} aria-live="polite">{copied ? labels.copied : `🔗 ${labels.copy}`}</button>;
 }
 
-function Preview({ project, viewLabel, onOpen, position, total, onStep, labels, related, onPick }) {
-  const { cover, pages } = small(project);
+function Preview({ project, preview, viewLabel, onOpen, position, total, onStep, labels, related, onPick }) {
+  const { cover, pages, screens } = preview;
   const facts = [project.company?.split('·')[0].trim(), project.year, project.industry].filter(Boolean);
   const screenCount = project.screens?.length || 0;
   return (
     <aside className="work-preview" style={tint(project)}>
-      <WorkSlides key={project.id} project={project} cover={cover} pages={pages} onOpen={onOpen} />
+      <WorkSlides key={project.id} project={project} cover={cover} pages={pages} screens={screens} onOpen={onOpen} />
       <div className="work-step">
         <button type="button" onClick={() => onStep(-1)} aria-label={labels.prev}>←</button>
         <span aria-hidden="true"><b>{String(position).padStart(2, '0')}</b> / {String(total).padStart(2, '0')}</span>
@@ -282,7 +290,8 @@ export default function WorkSection() {
   };
 
   // Fetch the small previews before the first hover, so the frame is never empty.
-  const wanted = inView && active && view === 'list' ? [small(active).cover, ...small(active).pages].join('\n') : '';
+  const activePreview = active && libraryPreview(active, filter);
+  const wanted = inView && activePreview && view === 'list' ? [activePreview.cover, ...activePreview.pages].join('\n') : '';
   useEffect(() => {
     if (!wanted || !window.matchMedia('(min-width: 901px)').matches) return;
     wanted.split('\n').forEach(src => { new Image().src = src; });
@@ -367,7 +376,7 @@ export default function WorkSection() {
           {shown.map(project => (
             <li key={project.id} style={tint(project)}>
               <button type="button" onClick={() => setModalProject(project)}>
-                <img src={small(project).cover} alt="" loading="lazy" decoding="async" />
+                <img src={libraryPreview(project, filter).cover} alt="" loading="lazy" decoding="async" />
                 <span><strong>{project.title}</strong><small>{project.industry || project.category} · {(KIND_LABEL[lang] || KIND_LABEL.en)[projectKind(project)]}</small></span>
               </button>
             </li>
@@ -381,7 +390,7 @@ export default function WorkSection() {
             <ol className={settling ? 'work-list settling' : 'work-list'} id="work-list" onKeyDown={onListKey}
               style={desktop ? { transform: `translateY(calc(var(--row) * -${windowTop}))` } : undefined}>
               {shown.map((project, i) => (
-                <Row key={project.id} project={project} number={i + 1} active={project.id === active.id}
+                <Row key={project.id} project={project} cover={libraryPreview(project, filter).cover} number={i + 1} active={project.id === active.id}
                   onActivate={() => setActiveId(project.id)} onFocus={() => reveal(project, i)} onOpen={setModalProject} />
               ))}
             </ol>
@@ -392,7 +401,7 @@ export default function WorkSection() {
               </div>
             )}
           </div>
-          <Preview project={active} viewLabel={t.viewProject} onOpen={setModalProject}
+          <Preview key={filter} project={active} preview={activePreview} viewLabel={t.viewProject} onOpen={setModalProject}
             position={shown.findIndex(p => p.id === active.id) + 1} total={shown.length} onStep={step} labels={c}
             related={related} onPick={item => reveal(item, shown.findIndex(p => p.id === item.id))} />
         </div>
@@ -404,7 +413,7 @@ export default function WorkSection() {
         </button>
       )}
 
-      {openProject && <ProjectModal key={openProject.id} project={openProject} number={Math.max(1, list.findIndex(p => p.id === openProject.id) + 1)} onClose={closeProject} onStepProject={stepProject} />}
+      {openProject && <ProjectModal key={openProject.id} project={openProject} initialGallery={filter === 'branding' ? 'brand' : 'uiux'} number={Math.max(1, list.findIndex(p => p.id === openProject.id) + 1)} onClose={closeProject} onStepProject={stepProject} />}
     </section>
   );
 }

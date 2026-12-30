@@ -132,12 +132,13 @@
 .work-empty button { min-height: 44px; padding: 0 26px; border-radius: 100px; border: 1.5px solid var(--accent); background: transparent; color: var(--text-light); font: 700 13px var(--font-display); cursor: pointer; }
 
 .work-grid { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 18px; }
-.work-grid button { position: relative; display: block; width: 100%; padding: 0; overflow: hidden; border-radius: 16px; border: 1px solid color-mix(in srgb, var(--tint) 35%, transparent); background: var(--bg-card); cursor: pointer; text-align: start; color: var(--text-light);
+.work-grid li { display: flex; }
+.work-grid button { position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; padding: 0; overflow: hidden; border-radius: 16px; border: 1px solid color-mix(in srgb, var(--tint) 35%, transparent); background: var(--bg-card); cursor: pointer; text-align: start; color: var(--text-light);
   transition: transform .45s var(--ease-expo), box-shadow .45s, border-color .3s; }
-.work-grid img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .7s var(--ease-expo); }
-.work-grid span { display: flex; flex-direction: column; gap: 4px; padding: 12px 16px; color: var(--text-light); }
-.work-grid strong { font: 700 15px var(--font-display); }
-.work-grid small { font: 500 12px var(--font-body); opacity: .75; }
+.work-grid img { display: block; flex: none; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .7s var(--ease-expo); }
+.work-grid span { display: flex; flex: 1; flex-direction: column; justify-content: flex-start; gap: 10px; padding: 26px 26px 28px; color: var(--text-light); }
+.work-grid strong { font: 700 16px/1.4 var(--font-display); }
+.work-grid small { margin-top: auto; padding-top: 8px; font: 500 13px/1.5 var(--font-body); opacity: .75; }
 .work-grid button:hover, .work-grid button:focus-visible { transform: translateY(-6px); border-color: var(--tint); box-shadow: 0 26px 50px -26px var(--tint); }
 .work-grid button:hover img { transform: scale(1.06); }
 .work-grid button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
@@ -172,3 +173,4 @@
 
 /* Wide dashboard covers keep their full frame instead of being cropped to 4:3 */
 .work-stage img[src*="f0cefe526a3d5aaa08ad"], .work-grid img[src*="f0cefe526a3d5aaa08ad"], .work-thumb[src*="f0cefe526a3d5aaa08ad"] { object-fit: contain; background: var(--bg-card); }
+.work-cases img[src$="/uploads/rcm-concept-laptop-wide.jpg"] { object-fit: cover; object-position: center; }

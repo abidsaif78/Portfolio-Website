@@ -2,7 +2,7 @@
 const params = () => new URLSearchParams(window.location.hash.slice(1));
 
 export const projectLink = (project, screen) =>
-  `${window.location.origin}${window.location.pathname}#project=${project.id}${screen > 1 || (screen === 1 && project.caseLeadScreen) ? `&screen=${screen}` : ''}`;
+  `${window.location.origin}${window.location.pathname}#project=${project.id}${Number.isInteger(screen) && screen >= 1 ? `&screen=${screen}` : ''}`;
 
 export const linkedProjectId = () => params().get('project');
 

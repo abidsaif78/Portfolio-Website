@@ -165,11 +165,19 @@ export const KIND_LABEL = {
   ar: { concept: 'مفهوم', personal: 'مشروع شخصي', client: 'عمل لعميل' },
 };
 
-/** Which filter tabs a project belongs to, judged from its English category and tags. */
+/**
+ * The one filter tab a project belongs to, so no project is repeated across tabs.
+ * Order of precedence: social media, then UI/UX (concept or not), then other concepts, then branding.
+ * An explicit `group` on the project wins.
+ */
 export function projectGroups(project) {
-  const words = [project.category, ...(project.tags || [])].join(' | ');
-  const groups = PROJECT_GROUPS.filter(group => GROUP_WORDS[group].test(words));
-  return projectKind(project) === 'concept' && !groups.includes('concepts') ? [...groups, 'concepts'] : groups;
+  if (PROJECT_GROUPS.includes(project.group)) return [project.group];
+  const category = project.category || '';
+  if (GROUP_WORDS.social.test(category)) return ['social'];
+  const hasUiux = GROUP_WORDS.uiux.test(category)
+    || (project.tags || []).some(tag => /^ui\/ux$/i.test(tag.trim()));
+  if (hasUiux) return ['uiux'];
+  return projectKind(project) === 'concept' ? ['concepts'] : ['branding'];
 }
 
 /** Up to three large cards: the ones marked featured, or the first three if none are. */

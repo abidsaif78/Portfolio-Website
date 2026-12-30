@@ -3,9 +3,9 @@ import { useEffect, useState } from 'react';
 const PLAY_MS = 1500;
 
 /** The preview artwork: plays through the project while hovered, with arrows to step by hand. */
-export default function WorkSlides({ project, cover, pages = [], onOpen }) {
+export default function WorkSlides({ project, cover, pages = [], screens, onOpen }) {
   // The first screen is usually the cover again, so the small cover stands in for it.
-  const slides = [cover, ...(project.screens || []).slice(1)];
+  const slides = screens ?? [cover, ...(project.screens || []).slice(1)];
   const [{ index, last }, setView] = useState({ index: 0, last: 0 });
   const [playing, setPlaying] = useState(false);
   const many = slides.length > 1;

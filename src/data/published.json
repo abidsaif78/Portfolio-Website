@@ -143,7 +143,11 @@
           "asset:uploads/583d8ff5310c2f35c5a5.jpg",
           "asset:uploads/58feee4472c5aa72f2e1.jpg",
           "asset:uploads/5ccbafff0a7702486fe3.jpg",
-          "asset:uploads/a268bd7c29774e4e2649.jpg"
+          "asset:uploads/a268bd7c29774e4e2649.jpg",
+          "asset:uploads/1fe97375270b1ff1c133.jpg",
+          "asset:uploads/f7c552f317eefe1c3fcb.jpg",
+          "asset:uploads/6e133993e6d25b070b3c.jpg",
+          "asset:uploads/35af00a3b4354dd0ba07.jpg"
         ],
         "featured": true,
         "industry": "Pharmacy",
@@ -180,7 +184,6 @@
           }
         ],
         "caseLeadScreen": 32,
-        "caseConceptId": "45",
         "kind": "client"
       },
       {
@@ -200,7 +203,7 @@
         "year": "",
         "accent": "#1F6FDC",
         "featured": true,
-        "image": "asset:portfolio/atlantis-rcm/illustrator-mockup.jpg",
+        "image": "asset:uploads/rcm-concept-laptop-wide.jpg",
         "screens": [
           "asset:uploads/5ef1fceb0669680b1560.jpg",
           "asset:uploads/5f6dbe8de00a8e3b843b.jpg",
@@ -227,7 +230,22 @@
           "asset:uploads/c228c22aae5f20585776.jpg",
           "asset:uploads/43b43cb191a9cd92a355.jpg",
           "asset:uploads/a6df3fd01e2cfe866d21.jpg",
-          "asset:uploads/c1cd139bbabf2b5a95f2.jpg"
+          "asset:uploads/c1cd139bbabf2b5a95f2.jpg",
+          "asset:uploads/rcm-concept-dashboard.jpg",
+          "asset:uploads/rcm-concept-claims.jpg",
+          "asset:uploads/rcm-concept-claim-detail.jpg",
+          "asset:uploads/rcm-concept-denials.jpg",
+          "asset:uploads/rcm-concept-eligibility.jpg",
+          "asset:uploads/rcm-concept-payments.jpg",
+          "asset:uploads/rcm-concept-reports.jpg",
+          "asset:uploads/rcm-concept-providers.jpg",
+          "asset:uploads/rcm-concept-work-queue.jpg",
+          "asset:uploads/rcm-concept-settings.jpg",
+          "asset:uploads/rcm-concept-web-home.jpg",
+          "asset:uploads/rcm-concept-web-services.jpg",
+          "asset:uploads/rcm-concept-web-specialties.jpg",
+          "asset:uploads/rcm-concept-web-audit.jpg",
+          "asset:uploads/rcm-concept-laptop-wide.jpg"
         ],
         "industry": "Healthcare billing",
         "role": "Lead UI/UX designer · Atlantis Tech, USA (remote)",
@@ -237,11 +255,10 @@
         "evidence": "Product visual | The gallery opens on the dashboard application page from the brand guidelines.\nDesign system | The guidelines document interface elements, typography, colour, and identity applications.",
         "hidden": false,
         "caseLeadScreen": 24,
-        "caseConceptId": "46",
         "kind": "client"
       },
       {
-        "hidden": false,
+        "hidden": true,
         "featured": true,
         "company": "Concept project",
         "year": "2026",
@@ -325,7 +342,7 @@
         ]
       },
       {
-        "hidden": false,
+        "hidden": true,
         "featured": true,
         "company": "Concept project",
         "year": "2026",
@@ -335,7 +352,7 @@
         "category": "Dashboard Design (Concept)",
         "title": "Atlantis RCM: Billing Dashboard (Concept)",
         "industry": "Healthcare billing",
-        "desc": "A self-initiated concept of a revenue-cycle-management dashboard: claims health, claim list, claim detail and denials. The data shown is illustrative. It is a concept, not the shipped Atlantis platform.",
+        "desc": "A self-initiated concept of a revenue-cycle-management dashboard: claims health, claim list, claim detail, denials, eligibility and payments. The data shown is illustrative. It is a concept, not the shipped Atlantis platform.",
         "tags": [
           "UI/UX",
           "Dashboard",
@@ -343,16 +360,22 @@
           "Healthcare",
           "SaaS"
         ],
-        "image": "asset:uploads/f0cefe526a3d5aaa08ad.jpg",
+        "image": "asset:uploads/rcm-concept-dashboard.jpg",
         "screens": [
           "asset:uploads/wire-46-0.webp",
-          "asset:uploads/f0cefe526a3d5aaa08ad.jpg",
+          "asset:uploads/rcm-concept-dashboard.jpg",
           "asset:uploads/wire-46-1.webp",
-          "asset:uploads/beae0420d75a9ca37c9c.jpg",
+          "asset:uploads/rcm-concept-claims.jpg",
           "asset:uploads/wire-46-2.webp",
-          "asset:uploads/16eb25ff253c992214c3.jpg",
+          "asset:uploads/rcm-concept-claim-detail.jpg",
           "asset:uploads/wire-46-3.webp",
-          "asset:uploads/ad243f39bab6c2179e14.jpg"
+          "asset:uploads/rcm-concept-denials.jpg",
+          "asset:uploads/rcm-concept-eligibility.jpg",
+          "asset:uploads/rcm-concept-payments.jpg",
+          "asset:uploads/rcm-concept-reports.jpg",
+          "asset:uploads/rcm-concept-providers.jpg",
+          "asset:uploads/rcm-concept-work-queue.jpg",
+          "asset:uploads/rcm-concept-settings.jpg"
         ],
         "role": "UI/UX designer (self-initiated concept)",
         "problem": "Billing teams need to see claim health, find denied claims and know the next action without digging through tables.",
@@ -365,7 +388,7 @@
           {
             "title": "Flow 1",
             "before": "asset:uploads/wire-46-0.webp",
-            "after": "asset:uploads/f0cefe526a3d5aaa08ad.jpg",
+            "after": "asset:uploads/rcm-concept-dashboard.jpg",
             "caption": "Left: the low-fidelity wireframe, structure only. Right: the finished high-fidelity design.",
             "labels": {
               "before": "Low fidelity",
@@ -376,7 +399,7 @@
           {
             "title": "Flow 2",
             "before": "asset:uploads/wire-46-1.webp",
-            "after": "asset:uploads/beae0420d75a9ca37c9c.jpg",
+            "after": "asset:uploads/rcm-concept-claims.jpg",
             "caption": "Left: the low-fidelity wireframe, structure only. Right: the finished high-fidelity design.",
             "labels": {
               "before": "Low fidelity",
@@ -387,7 +410,7 @@
           {
             "title": "Flow 3",
             "before": "asset:uploads/wire-46-2.webp",
-            "after": "asset:uploads/16eb25ff253c992214c3.jpg",
+            "after": "asset:uploads/rcm-concept-claim-detail.jpg",
             "caption": "Left: the low-fidelity wireframe, structure only. Right: the finished high-fidelity design.",
             "labels": {
               "before": "Low fidelity",
@@ -398,7 +421,7 @@
           {
             "title": "Flow 4",
             "before": "asset:uploads/wire-46-3.webp",
-            "after": "asset:uploads/ad243f39bab6c2179e14.jpg",
+            "after": "asset:uploads/rcm-concept-denials.jpg",
             "caption": "Left: the low-fidelity wireframe, structure only. Right: the finished high-fidelity design.",
             "labels": {
               "before": "Low fidelity",
@@ -2725,7 +2748,11 @@
           "asset:uploads/583d8ff5310c2f35c5a5.jpg",
           "asset:uploads/58feee4472c5aa72f2e1.jpg",
           "asset:uploads/5ccbafff0a7702486fe3.jpg",
-          "asset:uploads/a268bd7c29774e4e2649.jpg"
+          "asset:uploads/a268bd7c29774e4e2649.jpg",
+          "asset:uploads/1fe97375270b1ff1c133.jpg",
+          "asset:uploads/f7c552f317eefe1c3fcb.jpg",
+          "asset:uploads/6e133993e6d25b070b3c.jpg",
+          "asset:uploads/35af00a3b4354dd0ba07.jpg"
         ],
         "featured": true,
         "industry": "صيدلية",
@@ -2762,7 +2789,6 @@
           }
         ],
         "caseLeadScreen": 32,
-        "caseConceptId": "45",
         "kind": "client"
       },
       {
@@ -2782,7 +2808,7 @@
         "year": "",
         "accent": "#1F6FDC",
         "featured": true,
-        "image": "asset:portfolio/atlantis-rcm/illustrator-mockup.jpg",
+        "image": "asset:uploads/rcm-concept-laptop-wide.jpg",
         "screens": [
           "asset:uploads/5ef1fceb0669680b1560.jpg",
           "asset:uploads/5f6dbe8de00a8e3b843b.jpg",
@@ -2809,7 +2835,22 @@
           "asset:uploads/c228c22aae5f20585776.jpg",
           "asset:uploads/43b43cb191a9cd92a355.jpg",
           "asset:uploads/a6df3fd01e2cfe866d21.jpg",
-          "asset:uploads/c1cd139bbabf2b5a95f2.jpg"
+          "asset:uploads/c1cd139bbabf2b5a95f2.jpg",
+          "asset:uploads/rcm-concept-dashboard.jpg",
+          "asset:uploads/rcm-concept-claims.jpg",
+          "asset:uploads/rcm-concept-claim-detail.jpg",
+          "asset:uploads/rcm-concept-denials.jpg",
+          "asset:uploads/rcm-concept-eligibility.jpg",
+          "asset:uploads/rcm-concept-payments.jpg",
+          "asset:uploads/rcm-concept-reports.jpg",
+          "asset:uploads/rcm-concept-providers.jpg",
+          "asset:uploads/rcm-concept-work-queue.jpg",
+          "asset:uploads/rcm-concept-settings.jpg",
+          "asset:uploads/rcm-concept-web-home.jpg",
+          "asset:uploads/rcm-concept-web-services.jpg",
+          "asset:uploads/rcm-concept-web-specialties.jpg",
+          "asset:uploads/rcm-concept-web-audit.jpg",
+          "asset:uploads/rcm-concept-laptop-wide.jpg"
         ],
         "industry": "إدارة الإيرادات الطبية",
         "role": "قائد تصميم UI/UX · أتلانتس تك، الولايات المتحدة (عن بُعد)",
@@ -2819,11 +2860,10 @@
         "evidence": "صورة المنتج | يبدأ المعرض بصفحة تطبيق لوحة التحكم من دليل الهوية.\nنظام التصميم | يوثّق الدليل عناصر الواجهة والخطوط والألوان وتطبيقات الهوية.",
         "hidden": false,
         "caseLeadScreen": 24,
-        "caseConceptId": "46",
         "kind": "client"
       },
       {
-        "hidden": false,
+        "hidden": true,
         "featured": true,
         "company": "مشروع مفاهيمي",
         "year": "2026",
@@ -2907,7 +2947,7 @@
         ]
       },
       {
-        "hidden": false,
+        "hidden": true,
         "featured": true,
         "company": "مشروع مفاهيمي",
         "year": "2026",
@@ -2925,16 +2965,22 @@
           "رعاية صحية",
           "SaaS"
         ],
-        "image": "asset:uploads/f0cefe526a3d5aaa08ad.jpg",
+        "image": "asset:uploads/rcm-concept-dashboard.jpg",
         "screens": [
           "asset:uploads/wire-46-0.webp",
-          "asset:uploads/f0cefe526a3d5aaa08ad.jpg",
+          "asset:uploads/rcm-concept-dashboard.jpg",
           "asset:uploads/wire-46-1.webp",
-          "asset:uploads/beae0420d75a9ca37c9c.jpg",
+          "asset:uploads/rcm-concept-claims.jpg",
           "asset:uploads/wire-46-2.webp",
-          "asset:uploads/16eb25ff253c992214c3.jpg",
+          "asset:uploads/rcm-concept-claim-detail.jpg",
           "asset:uploads/wire-46-3.webp",
-          "asset:uploads/ad243f39bab6c2179e14.jpg"
+          "asset:uploads/rcm-concept-denials.jpg",
+          "asset:uploads/rcm-concept-eligibility.jpg",
+          "asset:uploads/rcm-concept-payments.jpg",
+          "asset:uploads/rcm-concept-reports.jpg",
+          "asset:uploads/rcm-concept-providers.jpg",
+          "asset:uploads/rcm-concept-work-queue.jpg",
+          "asset:uploads/rcm-concept-settings.jpg"
         ],
         "role": "مصمم UI/UX (مفهوم ذاتي)",
         "problem": "تحتاج فرق الفوترة إلى رؤية صحة المطالبات وإيجاد المطالبات المرفوضة ومعرفة الإجراء التالي دون البحث في الجداول.",
@@ -2947,7 +2993,7 @@
           {
             "title": "Flow 1",
             "before": "asset:uploads/wire-46-0.webp",
-            "after": "asset:uploads/f0cefe526a3d5aaa08ad.jpg",
+            "after": "asset:uploads/rcm-concept-dashboard.jpg",
             "caption": "يسارًا: المخطط الأولي منخفض الدقة، الهيكل فقط. يمينًا: التصميم النهائي عالي الدقة.",
             "labels": {
               "before": "دقة منخفضة",
@@ -2958,7 +3004,7 @@
           {
             "title": "Flow 2",
             "before": "asset:uploads/wire-46-1.webp",
-            "after": "asset:uploads/beae0420d75a9ca37c9c.jpg",
+            "after": "asset:uploads/rcm-concept-claims.jpg",
             "caption": "يسارًا: المخطط الأولي منخفض الدقة، الهيكل فقط. يمينًا: التصميم النهائي عالي الدقة.",
             "labels": {
               "before": "دقة منخفضة",
@@ -2969,7 +3015,7 @@
           {
             "title": "Flow 3",
             "before": "asset:uploads/wire-46-2.webp",
-            "after": "asset:uploads/16eb25ff253c992214c3.jpg",
+            "after": "asset:uploads/rcm-concept-claim-detail.jpg",
             "caption": "يسارًا: المخطط الأولي منخفض الدقة، الهيكل فقط. يمينًا: التصميم النهائي عالي الدقة.",
             "labels": {
               "before": "دقة منخفضة",
@@ -2980,7 +3026,7 @@
           {
             "title": "Flow 4",
             "before": "asset:uploads/wire-46-3.webp",
-            "after": "asset:uploads/ad243f39bab6c2179e14.jpg",
+            "after": "asset:uploads/rcm-concept-denials.jpg",
             "caption": "يسارًا: المخطط الأولي منخفض الدقة، الهيكل فقط. يمينًا: التصميم النهائي عالي الدقة.",
             "labels": {
               "before": "دقة منخفضة",
