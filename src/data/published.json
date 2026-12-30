@@ -130,8 +130,9 @@
           "App Launch",
           "Campaign Design"
         ],
-        "image": "asset:uploads/marcha-marlo-01-shumaila-book.jpg",
+        "image": "asset:uploads/marcha-marlo-cover.jpg",
         "screens": [
+          "asset:uploads/marcha-marlo-cover.jpg",
           "asset:uploads/marcha-marlo-01-shumaila-book.jpg",
           "asset:uploads/marcha-marlo-02-parveen-fridge.jpg",
           "asset:uploads/marcha-marlo-03-download-app-tiles.jpg",
@@ -2801,8 +2802,9 @@
           "إطلاق تطبيق",
           "تصميم حملات"
         ],
-        "image": "asset:uploads/marcha-marlo-01-shumaila-book.jpg",
+        "image": "asset:uploads/marcha-marlo-cover.jpg",
         "screens": [
+          "asset:uploads/marcha-marlo-cover.jpg",
           "asset:uploads/marcha-marlo-01-shumaila-book.jpg",
           "asset:uploads/marcha-marlo-02-parveen-fridge.jpg",
           "asset:uploads/marcha-marlo-03-download-app-tiles.jpg",
