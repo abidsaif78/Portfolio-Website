@@ -691,7 +691,6 @@
         "accent": "#7B4DF0",
         "image": "asset:uploads/resumee-app-thumb3.jpg",
         "screens": [
-          "asset:uploads/resumee-app-thumb3.jpg",
           "asset:uploads/resumee-app-screens-1.jpg",
           "asset:uploads/6061be1d2960323983b1.jpg",
           "asset:uploads/55ad801b8369d501e11d.jpg",
@@ -3367,7 +3366,6 @@
         "accent": "#7B4DF0",
         "image": "asset:uploads/resumee-app-thumb3.jpg",
         "screens": [
-          "asset:uploads/resumee-app-thumb3.jpg",
           "asset:uploads/resumee-app-screens-1.jpg",
           "asset:uploads/6061be1d2960323983b1.jpg",
           "asset:uploads/55ad801b8369d501e11d.jpg",
