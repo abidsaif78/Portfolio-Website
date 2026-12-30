@@ -306,7 +306,7 @@ export default function WorkSection() {
           {caseStudies.map(project => (
             <li key={project.id}>
               <a href={`#project=${project.id}`}>
-                <img src={project.id === '04' ? small(project).cover : (project.screens[project.caseLeadScreen - 1] || project.image)} alt="" loading="lazy" decoding="async" />
+                <img src={['04', '16'].includes(project.id) ? small(project).cover : (project.screens[project.caseLeadScreen - 1] || project.image)} alt="" loading="lazy" decoding="async" />
                 <div className="work-case-copy">
                   <p className="section-label">{lang === 'ar' ? 'عمل لعميل · أُطلق' : 'Shipped client work'}</p>
                   <h3>{project.title}</h3>
