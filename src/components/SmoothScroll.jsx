@@ -20,6 +20,12 @@ export default function SmoothScroll({ children }) {
     /* expose globally so Navigation can call lenis.scrollTo() */
     window.__lenis = lenis;
 
+    // The browser can process the initial fragment before React renders Work.
+    if (window.location.hash === '#work') {
+      const work = document.getElementById('work');
+      if (work) lenis.scrollTo(work, { immediate: true, offset: -70 });
+    }
+
     /* intercept ALL hash anchor clicks site-wide */
     const handleAnchorClick = (e) => {
       const anchor = e.target.closest('a[href^="#"]');
