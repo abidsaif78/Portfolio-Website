@@ -144,7 +144,7 @@ export const parseRows = (text, keys) => String(text ?? '').split('\n').filter(l
 });
 
 /** What visitors see: hidden projects removed, featured ones first, otherwise in editor order. */
-const LEAD_IDS = ['04', '16', '26'];
+const LEAD_IDS = ['04', '26', '16'];
 const leadRank = p => { const i = LEAD_IDS.indexOf(p.id); return i < 0 ? LEAD_IDS.length : i; };
 export const visibleProjects = projects => projects.filter(p => !p.hidden)
   .sort((a, b) => leadRank(a) - leadRank(b) || Number(!!b.featured) - Number(!!a.featured));
