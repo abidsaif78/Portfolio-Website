@@ -105,7 +105,7 @@
           "UI/UX"
         ],
         "accent": "#B8404F",
-        "image": "asset:portfolio/kulud-app-brand-system/thumbnail.jpg",
+        "image": "asset:uploads/1fe97375270b1ff1c133.jpg",
         "screens": [
           "asset:uploads/6416458aa2da5812601c.jpg",
           "asset:uploads/e7e97f9ce108a9794d00.jpg",
@@ -509,7 +509,7 @@
           "asset:uploads/decc6b63ba9f0f6d351d.jpg"
         ],
         "hidden": false,
-        "featured": true,
+        "featured": false,
         "category": "Brand Identity",
         "title": "Bfare: App Case Study & Brand Guidelines",
         "desc": "Complete case study and brand guidelines for Bfare, a ride-hailing and delivery platform: wireframes, prototype, colour, typography, flow, logo, rider, driver and delivery apps, admin dashboard, website and design handoff.",
@@ -621,7 +621,7 @@
           "Guidelines"
         ],
         "accent": "#7B4DF0",
-        "image": "asset:uploads/41fd486bda08b2291a96.jpg",
+        "image": "asset:uploads/resumee-figma-desktop-laptop.jpg",
         "screens": [
           "asset:uploads/6061be1d2960323983b1.jpg",
           "asset:uploads/55ad801b8369d501e11d.jpg",
@@ -669,7 +669,8 @@
           "asset:uploads/769666b0b783dd413fc3.jpg",
           "asset:uploads/898dac211ba76931404f.jpg",
           "asset:uploads/9186a64ae83aec1d77c8.jpg",
-          "asset:uploads/ec0fbeac8743eece19d5.jpg"
+          "asset:uploads/ec0fbeac8743eece19d5.jpg",
+          "asset:uploads/resumee-figma-desktop-laptop.jpg"
         ],
         "featured": false,
         "industry": "Resume builder",
@@ -2710,7 +2711,7 @@
           "UI/UX"
         ],
         "accent": "#B8404F",
-        "image": "asset:portfolio/kulud-app-brand-system/thumbnail.jpg",
+        "image": "asset:uploads/1fe97375270b1ff1c133.jpg",
         "screens": [
           "asset:uploads/6416458aa2da5812601c.jpg",
           "asset:uploads/e7e97f9ce108a9794d00.jpg",
@@ -3114,7 +3115,7 @@
           "asset:uploads/decc6b63ba9f0f6d351d.jpg"
         ],
         "hidden": false,
-        "featured": true,
+        "featured": false,
         "category": "هوية بصرية",
         "title": "بي فير: دراسة حالة للتطبيق ودليل الهوية",
         "desc": "دراسة حالة كاملة ودليل هوية لمنصة Bfare للتنقل والتوصيل: المخططات الأولية والنموذج التفاعلي والألوان والخطوط ومخطط التدفق والشعار وتطبيقات الراكب والسائق والتوصيل ولوحة التحكم والموقع الإلكتروني ومواصفات التسليم.",
@@ -3226,7 +3227,7 @@
           "دليل الهوية"
         ],
         "accent": "#7B4DF0",
-        "image": "asset:uploads/41fd486bda08b2291a96.jpg",
+        "image": "asset:uploads/resumee-figma-desktop-laptop.jpg",
         "screens": [
           "asset:uploads/6061be1d2960323983b1.jpg",
           "asset:uploads/55ad801b8369d501e11d.jpg",
@@ -3274,7 +3275,8 @@
           "asset:uploads/769666b0b783dd413fc3.jpg",
           "asset:uploads/898dac211ba76931404f.jpg",
           "asset:uploads/9186a64ae83aec1d77c8.jpg",
-          "asset:uploads/ec0fbeac8743eece19d5.jpg"
+          "asset:uploads/ec0fbeac8743eece19d5.jpg",
+          "asset:uploads/resumee-figma-desktop-laptop.jpg"
         ],
         "featured": false,
         "industry": "منشئ السيرة الذاتية",

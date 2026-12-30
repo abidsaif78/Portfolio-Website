@@ -41,3 +41,29 @@
   outline: 2px solid #f4cf89;
   outline-offset: 2px;
 }
+.case-gallery-switch {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-block-start: 84px;
+  padding: 0 16px 12px;
+}
+.case-gallery-switch button {
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1px solid rgba(242, 237, 232, 0.35);
+  border-radius: 999px;
+  background: #171717;
+  color: #f2ede8;
+  font: 700 13px var(--font-body);
+  cursor: pointer;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.case-gallery-switch button:hover { border-color: #f2ede8; }
+.case-gallery-switch button[aria-pressed="true"] {
+  background: #f2ede8;
+  color: #151515;
+}

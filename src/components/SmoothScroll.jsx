@@ -21,9 +21,29 @@ export default function SmoothScroll({ children }) {
     window.__lenis = lenis;
 
     // The browser can process the initial fragment before React renders Work.
+    // Work loads lazily and the page above it changes height, so keep aligning until it settles
+    // or the visitor scrolls on their own.
+    let stopAlign = () => {};
     if (window.location.hash === '#work') {
-      const work = document.getElementById('work');
-      if (work) lenis.scrollTo(work, { immediate: true, offset: -70 });
+      const started = Date.now();
+      const align = () => {
+        const work = document.getElementById('work');
+        if (work) lenis.scrollTo(work, { immediate: true, offset: -70 });
+      };
+      const timer = window.setInterval(() => {
+        if (Date.now() - started > 4000) stopAlign();
+        else align();
+      }, 150);
+      stopAlign = () => {
+        window.clearInterval(timer);
+        window.removeEventListener('wheel', stopAlign);
+        window.removeEventListener('touchstart', stopAlign);
+        window.removeEventListener('keydown', stopAlign);
+      };
+      window.addEventListener('wheel', stopAlign, { passive: true });
+      window.addEventListener('touchstart', stopAlign, { passive: true });
+      window.addEventListener('keydown', stopAlign);
+      align();
     }
 
     /* intercept ALL hash anchor clicks site-wide */
@@ -51,6 +71,7 @@ export default function SmoothScroll({ children }) {
     requestAnimationFrame(raf);
 
     return () => {
+      stopAlign();
       document.removeEventListener('click', handleAnchorClick);
       window.__lenis = null;
       lenis.destroy();

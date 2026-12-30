@@ -174,3 +174,4 @@
 /* Wide dashboard covers keep their full frame instead of being cropped to 4:3 */
 .work-stage img[src*="f0cefe526a3d5aaa08ad"], .work-grid img[src*="f0cefe526a3d5aaa08ad"], .work-thumb[src*="f0cefe526a3d5aaa08ad"] { object-fit: contain; background: var(--bg-card); }
 .work-cases img[src$="/uploads/rcm-concept-laptop-wide.jpg"] { object-fit: cover; object-position: center; }
+.work-cases img[src$="/uploads/1fe97375270b1ff1c133.jpg"] { object-fit: cover; object-position: center; }

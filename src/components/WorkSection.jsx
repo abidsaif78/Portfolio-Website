@@ -63,7 +63,7 @@ function Row({ project, cover, number, active, onActivate, onFocus, onOpen }) {
         <img className="work-thumb" src={cover} alt="" loading="lazy" decoding="async" />
         <span className="work-name">{shortName(project.title)}</span>
         <small>{project.industry || project.category}</small>
-        {<em className={`work-kind work-kind-${projectKind(project)}`}>{(KIND_LABEL[lang] || KIND_LABEL.en)[projectKind(project)]}</em>}
+        {(KIND_LABEL[lang] || KIND_LABEL.en)[projectKind(project)] && <em className={`work-kind work-kind-${projectKind(project)}`}>{(KIND_LABEL[lang] || KIND_LABEL.en)[projectKind(project)]}</em>}
       </button>
     </li>
   );
@@ -377,7 +377,7 @@ export default function WorkSection() {
             <li key={project.id} style={tint(project)}>
               <button type="button" onClick={() => setModalProject(project)}>
                 <img src={libraryPreview(project, filter).cover} alt="" loading="lazy" decoding="async" />
-                <span><strong>{project.title}</strong><small>{project.industry || project.category} · {(KIND_LABEL[lang] || KIND_LABEL.en)[projectKind(project)]}</small></span>
+                <span><strong>{project.title}</strong><small>{[project.industry || project.category, (KIND_LABEL[lang] || KIND_LABEL.en)[projectKind(project)]].filter(Boolean).join(' · ')}</small></span>
               </button>
             </li>
           ))}

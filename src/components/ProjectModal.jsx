@@ -153,6 +153,9 @@ export default function ProjectModal({ project, number, onClose, onStepProject, 
     return ['uiux', 'brand'].find(key => gallery[key].includes(index)) || 'all';
   });
   const [activeScreen, setActiveScreen] = useState(() => {
+    // Without an explicit screen in the link, open on the first slide of the chosen gallery.
+    const hash = new URLSearchParams(window.location.hash.slice(1));
+    if (hash.get('project') !== project.id || !hash.has('screen')) return 0;
     const index = gallery[section].indexOf(linkedScreen(project, gallery.screens.length));
     return Math.max(0, index);
   });
@@ -405,11 +408,13 @@ export default function ProjectModal({ project, number, onClose, onStepProject, 
               color: 'var(--case-label)', fontWeight: 700, marginBottom: '28px',
               letterSpacing: '0.02em',
             }}>{project.company}</p>
+            {(KIND_LABEL[lang] || KIND_LABEL.en)[projectKind(project)] && (
             <p style={{ margin: '-14px 0 10px' }}>
               <span style={{ display: 'inline-block', fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '10px', letterSpacing: '0.12em', textTransform: 'uppercase', padding: '5px 12px', borderRadius: '999px', border: `1px solid ${projectKind(project) === 'client' ? project.accent + '66' : 'rgba(230,180,80,.5)'}`, color: projectKind(project) === 'client' ? project.accent : '#e6b450' }}>
                 {(KIND_LABEL[lang] || KIND_LABEL.en)[projectKind(project)]}
               </span>
             </p>
+            )}
             <CaseFacts project={project} lang={lang} accent={project.accent} />
             {narrow && project.caseLeadScreen && <a className="case-viewer-link" href="#case-gallery" onClick={e => {
               e.preventDefault();

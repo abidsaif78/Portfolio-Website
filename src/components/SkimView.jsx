@@ -72,7 +72,7 @@ export default function SkimView() {
               const h = headline(p);
               return (
                 <li key={p.id}>
-                  <div className="jf-top"><strong>{shortName(p.title)}</strong><span className="jf-band good">{(KIND_LABEL[lang] || KIND_LABEL.en)[projectKind(p)]}</span></div>
+                  <div className="jf-top"><strong>{shortName(p.title)}</strong>{(KIND_LABEL[lang] || KIND_LABEL.en)[projectKind(p)] && <span className="jf-band good">{(KIND_LABEL[lang] || KIND_LABEL.en)[projectKind(p)]}</span>}</div>
                   {p.role && <p className="skim-role">{p.role}</p>}
                   <p className="skim-result">{h.stat && <b>{h.stat}</b>} {h.text}</p>
                   <button type="button" className="jf-open" onClick={() => go(p.id)}>{c.open} →</button>

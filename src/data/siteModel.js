@@ -161,8 +161,8 @@ export function projectKind(project) {
 }
 
 export const KIND_LABEL = {
-  en: { concept: 'Concept', personal: 'Personal project', client: 'Client work' },
-  ar: { concept: 'مفهوم', personal: 'مشروع شخصي', client: 'عمل لعميل' },
+  en: { concept: '', personal: 'Personal project', client: 'Client work' },
+  ar: { concept: '', personal: 'مشروع شخصي', client: 'عمل لعميل' },
 };
 
 /**
