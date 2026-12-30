@@ -33,7 +33,7 @@
       "ctaPrimary": "View My Work",
       "ctaSecondary": "Behance Portfolio →",
       "behanceUrl": "https://www.behance.net/asaif",
-      "location": "Based in Doha, Qatar",
+      "location": "Based in Doha, Qatar · Open to relocation",
       "yearsExp": "8+"
     },
     "projects": [
@@ -157,7 +157,7 @@
         "process": "Interviewed customers and pharmacists about how they use the app.\nReviewed the app analytics to see where people struggled.\nRedesigned the app experience and rebuilt it on a single design system.\nTested a prototype with users before launch and refined it.\nWrote brand guidelines (logo, colour, bilingual typography) and applied them to social media.",
         "result": "Online orders through the app grew 60% in the first six months after launch, according to the project record. The record does not include the baseline order count, comparison period, or analytics report.",
         "metrics": "20+ | People interviewed or tested with",
-        "evidence": "Research | Customer and pharmacist interviews, plus a review of app analytics.\nTesting | A prototype was tested with users before launch.\nWebsite evidence | The comparison below shows kuludonline.com. The archived capture is from May 2022.\nProduct visual | The gallery opens on the app and online applications page from the brand guidelines.",
+        "evidence": "Research | Customer and pharmacist interviews, plus a review of app analytics.\nTesting | A prototype was tested with users before launch.\nWebsite evidence | The comparison below shows kuludonline.com. The archived capture is from May 2022.\nProduct visual | The gallery opens on the redesigned app screens; the brand guidelines are in the Brand system tab.",
         "hidden": false,
         "beforeAfter": [
           {
@@ -203,7 +203,7 @@
         "year": "",
         "accent": "#1F6FDC",
         "featured": true,
-        "image": "asset:uploads/rcm-concept-laptop-wide.jpg",
+        "image": "asset:uploads/rcm-concept-dashboard.jpg",
         "screens": [
           "asset:uploads/5ef1fceb0669680b1560.jpg",
           "asset:uploads/5f6dbe8de00a8e3b843b.jpg",
@@ -252,7 +252,7 @@
         "problem": "A US medical-billing company (main office in the US, back office in Pakistan) needed a revenue-cycle-management platform that its billing team could use every day.",
         "solution": "I led platform UI/UX and documented the visual system. The guidelines show how the identity, typography, colours, and interface elements were applied to the dashboard.",
         "result": "The platform shipped and the billing team used it in daily operations, according to the project record. The record does not include adoption figures, efficiency metrics, or a measurement timeframe.",
-        "evidence": "Product visual | The gallery opens on the dashboard application page from the brand guidelines.\nDesign system | The guidelines document interface elements, typography, colour, and identity applications.",
+        "evidence": "Product visual | The gallery opens on the product screens; the brand guidelines are in the Brand system tab.\nDesign system | The guidelines document interface elements, typography, colour, and identity applications.",
         "hidden": false,
         "caseLeadScreen": 24,
         "kind": "client"
@@ -2513,7 +2513,7 @@
       "facebook": "https://facebook.com/themercurytech",
       "youtube": "https://youtube.com/@channel/UCAABDtm19JTD-wW1QIvYMsA",
       "location": "Doha, Qatar",
-      "availability": "Available worldwide",
+      "availability": "Available worldwide · Open to relocation",
       "heading": "Open to senior product design roles",
       "subtext": "Open to senior product and brand design roles, and to selected projects. Email, LinkedIn or WhatsApp all work.",
       "formMode": "mailto",
@@ -2639,7 +2639,7 @@
       "ctaPrimary": "استعرض أعمالي",
       "ctaSecondary": "← أعمالي على بيهانس",
       "behanceUrl": "https://www.behance.net/asaif",
-      "location": "مقيم في الدوحة، قطر",
+      "location": "مقيم في الدوحة، قطر · منفتح على الانتقال",
       "yearsExp": "8+"
     },
     "projects": [
@@ -2809,7 +2809,7 @@
         "year": "",
         "accent": "#1F6FDC",
         "featured": true,
-        "image": "asset:uploads/rcm-concept-laptop-wide.jpg",
+        "image": "asset:uploads/rcm-concept-dashboard.jpg",
         "screens": [
           "asset:uploads/5ef1fceb0669680b1560.jpg",
           "asset:uploads/5f6dbe8de00a8e3b843b.jpg",
@@ -5118,7 +5118,7 @@
       "facebook": "https://facebook.com/themercurytech",
       "youtube": "https://youtube.com/@channel/UCAABDtm19JTD-wW1QIvYMsA",
       "location": "الدوحة، قطر",
-      "availability": "متاح للعمل عالمياً",
+      "availability": "متاح للعمل عالمياً · منفتح على الانتقال",
       "heading": "منفتح على وظائف تصميم المنتجات العليا",
       "subtext": "منفتح على وظائف تصميم المنتجات والهوية العليا وعلى مشاريع مختارة. البريد الإلكتروني أو لينكدإن أو واتساب كلها مناسبة.",
       "formMode": "mailto",
