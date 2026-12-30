@@ -177,18 +177,21 @@
 .work-cases img[src$="/uploads/1fe97375270b1ff1c133.jpg"] { object-fit: cover; object-position: center; }
 .work-cases img[src$="/uploads/rcm-concept-dashboard.jpg"] { object-fit: cover; object-position: top left; }
 
-/* Library layout: calmer 4-column grid, the first two projects get double-width cards. */
+/* Library layout: calmer 4-column grid, the lead project gets a double-width card, the next two sit beside it. */
 .work-grid { gap: 28px; }
 .work-grid img { aspect-ratio: 16 / 10; }
 .work-grid span { padding: 22px 24px 26px; }
 .work-grid strong { font-size: 17px; }
 @media (min-width: 1100px) {
   .work-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-flow: dense; }
-  .work-grid li:nth-child(-n + 2) { grid-column: span 2; }
-  .work-grid li:nth-child(-n + 2) img { aspect-ratio: 16 / 9; }
-  .work-grid li:nth-child(-n + 2) strong { font-size: 22px; }
-  .work-grid li:nth-child(-n + 2) span { padding: 26px 30px 30px; }
+  .work-grid li:first-child { grid-column: span 2; grid-row: span 2; }
+  .work-grid li:first-child img { flex: 1 1 auto; min-height: 0; aspect-ratio: auto; object-fit: contain; background: #f6ecee; }
+  .work-grid li:first-child strong { font-size: 22px; }
+  .work-grid li:first-child span { flex: none; padding: 26px 30px 30px; }
 }
 @media (min-width: 700px) and (max-width: 1099px) {
   .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+.work-grid li:first-child button:hover img { transform: none; }
+.work-grid li:first-child span { border-top: 1px solid rgba(255,255,255,.08); }
+.work-grid img[src*="rcm-concept-dashboard"] { object-position: left top; }

@@ -144,7 +144,10 @@ export const parseRows = (text, keys) => String(text ?? '').split('\n').filter(l
 });
 
 /** What visitors see: hidden projects removed, featured ones first, otherwise in editor order. */
-export const visibleProjects = projects => projects.filter(p => !p.hidden).sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
+const LEAD_IDS = ['04', '16', '26'];
+const leadRank = p => { const i = LEAD_IDS.indexOf(p.id); return i < 0 ? LEAD_IDS.length : i; };
+export const visibleProjects = projects => projects.filter(p => !p.hidden)
+  .sort((a, b) => leadRank(a) - leadRank(b) || Number(!!b.featured) - Number(!!a.featured));
 
 export const PROJECT_GROUPS = ['uiux', 'social', 'branding', 'concepts'];
 const GROUP_WORDS = { uiux: /ui\/ux|app design|app redesign/i, social: /social|\bads?\b/i, branding: /brand|identity/i, concepts: /concept/i };
