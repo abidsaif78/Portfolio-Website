@@ -1,6 +1,6 @@
 import CaseFacts from './CaseFacts';
 import { lazy, Suspense, useState, useEffect, useCallback, useRef } from 'react';
-import { motion, AnimatePresence, useMotionValue, animate as animateValue } from 'framer-motion';
+import { motion, AnimatePresence, useMotionValue, useReducedMotion, animate as animateValue } from 'framer-motion';
 import PdfDownloads from './PdfDownloads';
 import { useLanguage } from '../hooks/useLanguage';
 import { useBreakpoint } from '../hooks/useBreakpoint';
@@ -14,6 +14,7 @@ import { ZoomIn, ZoomOut, Maximize2, Play } from 'lucide-react';
 
 import { demoKey, hasPrototype, loadPrototype } from '../data/prototypes';
 import { KIND_LABEL, projectKind } from '../data/siteModel';
+import './CaseViewer.css';
 
 const Launcher = lazy(() => import('./demos/Launcher'));
 const MIN_ZOOM = 1;
@@ -46,7 +47,12 @@ function CompareSlider({ before, after, title, label, accent, fill = false, star
     <div ref={box} role="slider" tabIndex={0} aria-label={`${title}: ${label.before} / ${label.after}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(pos)}
       onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); move(e.clientX); }}
       onPointerMove={(e) => { if (e.buttons) move(e.clientX); }}
-      onKeyDown={(e) => { if (e.key === 'ArrowLeft') setPos((p) => Math.max(0, p - 5)); if (e.key === 'ArrowRight') setPos((p) => Math.min(100, p + 5)); }}
+      onKeyDown={(e) => {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        e.preventDefault();
+        e.stopPropagation();
+        setPos(p => Math.max(0, Math.min(100, p + (e.key === 'ArrowRight' ? 5 : -5))));
+      }}
       style={{ ...(fill ? { position: 'absolute', inset: 0, background: '#0d0d0d' } : { position: 'relative', borderRadius: 10, border: '1px solid #262626', background: '#111' }), overflow: 'hidden', touchAction: 'pan-y', cursor: 'ew-resize', userSelect: 'none', direction: 'ltr' }}>
       <img src={after} alt="" draggable={false} loading={fill ? 'eager' : 'lazy'} style={fill ? { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain' } : { width: '100%', display: 'block' }} />
       <img src={before} alt="" draggable={false} loading={fill ? 'eager' : 'lazy'} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: fill ? 'contain' : 'cover', clipPath: `inset(0 ${100 - pos}% 0 0)` }} />
@@ -152,6 +158,7 @@ export default function ProjectModal({ project, number, onClose, onStepProject }
     try { setProtoData(await loadPrototype(project.id)); setProto(true); } finally { setProtoLoading(false); }
   };
   const cardRef = useRef(null);
+  const reducedMotion = useReducedMotion();
   const [zoom, setZoom] = useState(1);
   const timerRef = useRef(null);
   const boundsRef = useRef(null);
@@ -166,9 +173,9 @@ export default function ProjectModal({ project, number, onClose, onStepProject }
   const study = STUDY_KEYS.filter(k => project?.[k]?.trim());
 
   useEffect(() => {
-    const controls = animateValue(scaleMV, zoom, { duration: 0.25, ease: [0.16, 1, 0.3, 1] });
+    const controls = animateValue(scaleMV, zoom, { duration: reducedMotion ? 0 : 0.25, ease: [0.16, 1, 0.3, 1] });
     return controls.stop;
-  }, [zoom, scaleMV]);
+  }, [zoom, scaleMV, reducedMotion]);
 
   const screens = project?.screens?.length ? project.screens : [project?.image].filter(Boolean);
   const comparePair = project?.beforeAfter?.find((it) => it.before && it.before === screens[activeScreen]) || null;
@@ -229,12 +236,27 @@ export default function ProjectModal({ project, number, onClose, onStepProject }
   }, []);
 
   const handleKey = useCallback((e) => {
-    if (proto) return;
+    if (proto || e.defaultPrevented) return;
+    if (e.key === 'Tab') {
+      const card = cardRef.current;
+      const focusable = [...card.querySelectorAll('a[href], button, input, select, textarea, [tabindex]')]
+        .filter(el => el.tabIndex >= 0 && !el.disabled && el.getClientRects().length);
+      const first = focusable[0], last = focusable.at(-1), active = document.activeElement;
+      if (!first) return;
+      if (!card.contains(active) || (e.shiftKey ? active === first : active === last)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      }
+      return;
+    }
     if (e.key === 'Escape') {
+      e.preventDefault();
       if (overview) setOverview(false);
       else if (cinema) toggleCinema();
       else onClose();
+      return;
     }
+    if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest?.('input, textarea, select, [contenteditable], [role="slider"]')) return;
     if (e.key === 'g' || e.key === 'G') setOverview(v => !v);
     if (e.key === 'f' || e.key === 'F') toggleCinema();
     if (e.key === '[') onStepProject?.(-1);
@@ -248,12 +270,21 @@ export default function ProjectModal({ project, number, onClose, onStepProject }
 
   useEffect(() => {
     document.addEventListener('keydown', handleKey);
+    return () => document.removeEventListener('keydown', handleKey);
+  }, [handleKey]);
+
+  useEffect(() => {
+    const previous = document.activeElement;
+    const previousOverflow = document.body.style.overflow;
+    const closeButtons = [...cardRef.current.querySelectorAll('[data-case-close]')];
+    closeButtons.find(button => button.getClientRects().length)?.focus({ preventScroll: true });
     document.body.style.overflow = 'hidden';
     return () => {
-      document.removeEventListener('keydown', handleKey);
-      document.body.style.overflow = '';
+      document.body.style.overflow = previousOverflow;
+      if (previous?.isConnected && previous !== document.body) previous.focus({ preventScroll: true });
+      else document.getElementById('work')?.focus({ preventScroll: true });
     };
-  }, [handleKey]);
+  }, []);
 
   useEffect(() => {
     if (isPlaying && screens.length > 1) {
@@ -262,26 +293,9 @@ export default function ProjectModal({ project, number, onClose, onStepProject }
     return () => clearInterval(timerRef.current);
   }, [isPlaying, nextScreen, playSpeed, screens.length]);
 
-  // Wheel-to-zoom on the slideshow area (non-passive so preventDefault works)
-  useEffect(() => {
-    const el = boundsRef.current;
-    if (!el) return;
-    const onWheel = (e) => {
-      e.preventDefault();
-      const delta = e.deltaY < 0 ? ZOOM_STEP : -ZOOM_STEP;
-      setZoom(z => {
-        const next = clampZoom(z + delta);
-        if (next === 1) resetPan();
-        return next;
-      });
-    };
-    el.addEventListener('wheel', onWheel, { passive: false });
-    return () => el.removeEventListener('wheel', onWheel);
-  }, [resetPan]);
-
   if (!project) return null;
 
-  return (
+  return createPortal(
     <AnimatePresence>
       <motion.div
         key="modal-backdrop"
@@ -301,30 +315,41 @@ export default function ProjectModal({ project, number, onClose, onStepProject }
         <motion.div
           key="modal-card"
           ref={cardRef}
-          initial={{ opacity: 0, scale: 0.92, y: 40 }}
+          className={`case-viewer${narrow && !cinema ? ' case-viewer-narrow' : ''}`}
+          role="dialog"
+          aria-modal="true"
+          aria-label={project.title}
+          initial={reducedMotion ? false : { opacity: 0, scale: 0.92, y: 40 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.92, y: 40 }}
-          transition={{ type: 'spring', damping: 30, stiffness: 300, mass: 0.8 }}
+          transition={reducedMotion ? { duration: 0 } : { type: 'spring', damping: 30, stiffness: 300, mass: 0.8 }}
           onClick={e => e.stopPropagation()}
           style={{
-            width: '100%', maxWidth: cinema ? 'none' : '1400px', height: cinema ? '100vh' : narrow ? '92vh' : '85vh',
+            '--case-label': `color-mix(in srgb, ${project.accent || '#c9a96e'} 55%, #fff)`,
+            width: '100%', maxWidth: cinema ? 'none' : '1400px', height: cinema ? '100dvh' : narrow ? '94dvh' : '85vh',
             background: '#060606',
             border: '1px solid rgba(242,237,232,0.08)',
             borderRadius: cinema ? 0 : '24px',
-            overflow: 'hidden',
-            display: 'grid',
+            overflow: narrow && !cinema ? 'auto' : 'hidden',
+            display: narrow && !cinema ? 'flex' : 'grid',
+            flexDirection: 'column',
             gridTemplateColumns: cinema || narrow ? '1fr' : '420px 1fr',
-            gridTemplateRows: narrow && !cinema ? 'minmax(260px, 52%) minmax(0, 1fr)' : undefined,
             boxShadow: '0 50px 150px rgba(8,8,8,1)',
             position: 'relative',
           }}
         >
+          {narrow && !cinema && (
+            <div className="case-viewer-top">
+              <button type="button" data-case-close onClick={onClose}>{lang === 'ar' ? 'إغلاق' : 'Close'}</button>
+            </div>
+          )}
           {/* ── LEFT: Project Info ── */}
           <div style={{
-            display: cinema ? 'none' : 'flex', flexDirection: 'column', order: narrow ? 2 : 0, minHeight: 0,
+            display: cinema ? 'none' : 'flex', flexDirection: 'column', order: narrow && !project.caseLeadScreen ? 2 : 0, minHeight: 0,
+            flexShrink: 0,
             padding: narrow ? '26px 22px' : '48px 40px',
             borderRight: '1px solid rgba(242,237,232,0.05)',
-            overflowY: 'auto',
+            overflowY: narrow ? 'visible' : 'auto',
             background: '#080808',
             position: 'relative',
             zIndex: 5,
@@ -333,7 +358,7 @@ export default function ProjectModal({ project, number, onClose, onStepProject }
             <div style={{ marginBottom: '32px' }}>
               <span style={{
                 fontFamily: 'var(--font-body)', fontSize: '10px', fontWeight: 700,
-                letterSpacing: '0.2em', color: project.accent, textTransform: 'uppercase',
+                letterSpacing: '0.12em', color: 'var(--case-label)', textTransform: 'uppercase',
                 background: project.accent + '12', border: `1px solid ${project.accent}33`,
                 padding: '6px 16px', borderRadius: '100px',
               }}>{project.category}</span>
@@ -351,7 +376,7 @@ export default function ProjectModal({ project, number, onClose, onStepProject }
             }}>{project.title}</h2>
             <p style={{
               fontFamily: 'var(--font-body)', fontSize: '14px',
-              color: project.accent, fontWeight: 700, marginBottom: '28px',
+              color: 'var(--case-label)', fontWeight: 700, marginBottom: '28px',
               letterSpacing: '0.02em',
             }}>{project.company}</p>
             <p style={{ margin: '-14px 0 10px' }}>
@@ -359,6 +384,13 @@ export default function ProjectModal({ project, number, onClose, onStepProject }
                 {(KIND_LABEL[lang] || KIND_LABEL.en)[projectKind(project)]}
               </span>
             </p>
+            <CaseFacts project={project} lang={lang} accent={project.accent} />
+            {narrow && project.caseLeadScreen && <a className="case-viewer-link" href="#case-gallery" onClick={e => {
+              e.preventDefault();
+              const gallery = cardRef.current.querySelector('#case-gallery');
+              gallery.scrollIntoView({ block: 'start' });
+              gallery.focus({ preventScroll: true });
+            }}>{lang === 'ar' ? 'انتقل إلى صور المنتج' : 'Jump to product visuals'}</a>}
             <button type="button" onClick={() => toggleShortlist(project.id)} aria-pressed={saved.includes(project.id)}
               style={{ margin: '0 0 24px', padding: '8px 16px', borderRadius: 100, cursor: 'pointer', font: '800 12px var(--font-display)', background: saved.includes(project.id) ? project.accent : 'transparent', color: saved.includes(project.id) ? '#000' : project.accent, border: `1px solid ${project.accent}` }}>
               {saved.includes(project.id) ? '✓ In your shortlist' : '+ Add to shortlist'}
@@ -369,7 +401,7 @@ export default function ProjectModal({ project, number, onClose, onStepProject }
             </button>
 
             {/* Year & Details */}
-            <div style={{ display: 'flex', gap: '12px', marginBottom: '32px' }}>
+            {project.year && <div style={{ display: 'flex', gap: '12px', marginBottom: '32px' }}>
               <div style={{
                 background: '#111', border: '1px solid #222',
                 borderRadius: '10px', padding: '10px 16px',
@@ -378,9 +410,7 @@ export default function ProjectModal({ project, number, onClose, onStepProject }
               }}>
                 {project.year}
               </div>
-            </div>
-
-            <CaseFacts project={project} lang={lang} accent={project.accent} />
+            </div>}
 
             {/* Description */}
             <p style={{
@@ -394,7 +424,7 @@ export default function ProjectModal({ project, number, onClose, onStepProject }
                   <div key={k}>
                     <p style={{
                       fontFamily: 'var(--font-display)', fontSize: '10px', fontWeight: 800, letterSpacing: '0.15em',
-                      color: project.accent, textTransform: 'uppercase', margin: '0 0 8px',
+                      color: 'var(--case-label)', textTransform: 'uppercase', margin: '0 0 8px',
                     }}>{studyCopy[k]}</p>
                     <StudyBody k={k} text={project[k]} accent={project.accent} />
                   </div>
@@ -406,10 +436,15 @@ export default function ProjectModal({ project, number, onClose, onStepProject }
               <div style={{ marginBottom: '36px' }}>
                 <p style={{
                   fontFamily: 'var(--font-display)', fontSize: '10px', fontWeight: 800, letterSpacing: '0.15em',
-                  color: project.accent, textTransform: 'uppercase', margin: '0 0 12px',
-                }}>{studyCopy.beforeAfter}</p>
+                  color: 'var(--case-label)', textTransform: 'uppercase', margin: '0 0 12px',
+                }}>{project.caseLeadScreen ? (lang === 'ar' ? 'مقارنة الموقع الإلكتروني' : 'Website comparison') : studyCopy.beforeAfter}</p>
                 <BeforeAfter items={project.beforeAfter} accent={project.accent} lang={lang} />
               </div>
+            )}
+            {project.caseConceptId && (
+              <a className="case-viewer-link" href={`#project=${project.caseConceptId}`}>
+                {lang === 'ar' ? 'شاهد التصوّر المستقل' : 'See the separate design concept'}
+              </a>
             )}
 
             {canTry && (
@@ -501,10 +536,10 @@ export default function ProjectModal({ project, number, onClose, onStepProject }
           </div>
 
           {/* ── RIGHT: Draggable Slideshow ── */}
-          <div style={{ display: 'flex', flexDirection: 'column', overflow: 'hidden', position: 'relative', order: narrow ? 1 : 0, minHeight: 0, background: `radial-gradient(ellipse at 50% 38%, ${project.accent}22, #080808 68%)` }}>
+          <div id="case-gallery" tabIndex={-1} style={{ display: 'flex', flexDirection: 'column', overflow: 'hidden', position: 'relative', order: narrow ? 1 : 0, minHeight: narrow && !cinema ? 'min(410px, 78dvh)' : 0, flexShrink: 0, background: `radial-gradient(ellipse at 50% 38%, ${project.accent}22, #080808 68%)` }}>
             
             {/* Close button (top right) */}
-            <button
+            {(!narrow || cinema) && <button type="button" data-case-close aria-label={lang === 'ar' ? 'إغلاق دراسة الحالة' : 'Close case study'}
               onClick={onClose}
               style={{
                 position: 'absolute', top: narrow ? '12px' : '24px', right: narrow ? '12px' : '24px', zIndex: 100,
@@ -517,7 +552,7 @@ export default function ProjectModal({ project, number, onClose, onStepProject }
               }}
               onMouseEnter={e => { e.currentTarget.style.scale = '1.1'; e.currentTarget.style.background = '#e05555'; }}
               onMouseLeave={e => { e.currentTarget.style.scale = '1'; e.currentTarget.style.background = 'rgba(8,8,8,0.5)'; }}
-            >✕</button>
+            >✕</button>}
 
             <ViewerBar lang={lang} project={project} screen={activeScreen} src={screens[activeScreen]} accent={project.accent}
               overview={overview} cinema={cinema} compact={narrow} onOverview={() => setOverview(v => !v)} onCinema={toggleCinema} />
@@ -534,7 +569,7 @@ export default function ProjectModal({ project, number, onClose, onStepProject }
             )}
 
             {/* Slideshow area */}
-            <div ref={boundsRef} title="Scroll or double-click to zoom · Drag to pan" style={{ flex: 1, position: 'relative', cursor: zoom > 1 ? 'grab' : 'zoom-in', overflow: 'hidden' }}>
+            <div ref={boundsRef} style={{ flex: 1, position: 'relative', cursor: zoom > 1 ? 'grab' : 'zoom-in', overflow: 'hidden' }}>
               <AnimatePresence initial={false} custom={activeScreen}>
                 <motion.div
                   key={activeScreen}
@@ -680,6 +715,7 @@ export default function ProjectModal({ project, number, onClose, onStepProject }
           </div>
         </motion.div>
       </motion.div>
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body,
   );
 }

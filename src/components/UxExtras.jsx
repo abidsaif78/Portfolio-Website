@@ -7,6 +7,7 @@ import CvView from './CvView';
 import HirePage from './HirePage';
 import Shortlist from './Shortlist';
 import { initAnalytics } from '../utils/analytics';
+import { useLanguage } from '../hooks/useLanguage';
 
 const SECTION_IDS = ['work', 'experience', 'about', 'services', 'testimonials', 'contact'];
 const RING = 2 * Math.PI * 20;
@@ -14,6 +15,7 @@ const RING = 2 * Math.PI * 20;
 // Small UX helpers: highlights the nav link for the section on screen, a back-to-top button with a
 // scroll-progress ring, and (on phones) a sticky "Contact" bar once the hero is scrolled past.
 export default function UxExtras() {
+  const { lang } = useLanguage();
   const [progress, setProgress] = useState(0);
   const [past, setPast] = useState(false);
   const [atContact, setAtContact] = useState(false);
@@ -66,7 +68,7 @@ export default function UxExtras() {
         onClick={() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true }))}>
         Search <kbd>Ctrl</kbd><kbd>K</kbd>
       </button>
-      <a className="skip-link" href="#work">Skip to content</a>
+      <a className="skip-link" href="#work">{lang === 'ar' ? 'انتقل إلى الأعمال' : 'Skip to work'}</a>
       <button type="button" className={`to-top${past ? ' show' : ''}`} onClick={toTop} aria-label="Back to top" tabIndex={past ? 0 : -1}>
         <svg viewBox="0 0 48 48" aria-hidden="true">
           <circle className="to-top-track" cx="24" cy="24" r="20" />

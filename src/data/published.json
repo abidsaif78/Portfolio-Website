@@ -91,17 +91,18 @@
       },
       {
         "id": "04",
-        "category": "Brand Identity",
-        "title": "Kulud Pharmacy: Brand Guidelines (Client)",
+        "category": "Product & Brand Design",
+        "title": "Kulud Pharmacy: App Redesign & Brand System",
         "company": "Kulud Pharmacy · Qatar",
         "year": "2024",
-        "desc": "Brand guidelines for Kulud Pharmacy in Qatar, covering logo, colour, typography, social media and applications.",
+        "desc": "I led the redesign of Kulud Pharmacy’s app and unified its experience with the in-store brand in Qatar.",
         "tags": [
           "Brand Identity",
           "Guidelines",
           "Logo",
           "Social Media",
-          "Bilingual"
+          "Bilingual",
+          "UI/UX"
         ],
         "accent": "#B8404F",
         "image": "asset:portfolio/kulud-app-brand-system/thumbnail.jpg",
@@ -146,20 +147,20 @@
         ],
         "featured": true,
         "industry": "Pharmacy",
-        "role": "Lead designer · Team of 10 to 15",
+        "role": "Lead designer · Led a team of 10–15, including direct reports and cross-functional collaborators",
         "problem": "Kulud's app had a UI/UX and design system that were failing customers: inconsistent, hard to use and disconnected from the in-store brand.",
         "solution": "I led a full redesign of the app and rebuilt it on one design system, grounded in research with the people who use it.",
         "process": "Interviewed customers and pharmacists about how they use the app.\nReviewed the app analytics to see where people struggled.\nRedesigned the app experience and rebuilt it on a single design system.\nTested a prototype with users before launch and refined it.\nWrote brand guidelines (logo, colour, bilingual typography) and applied them to social media.",
-        "result": "Online orders through the app grew 60% in the six months after launch.",
-        "metrics": "+60% | Online app orders, first 6 months\n20+ | People interviewed or tested with\n10-15 | Team led (direct reports and cross-functional)",
-        "evidence": "Research | Interviews with customers and pharmacists, plus a review of app analytics.\nTesting | A prototype was tested with users before launch.\nDesign system | One system for the app, with brand guidelines for logo, colour and bilingual typography.",
+        "result": "Online orders through the app grew 60% in the first six months after launch, according to the project record. The record does not include the baseline order count, comparison period, or analytics report.",
+        "metrics": "20+ | People interviewed or tested with",
+        "evidence": "Research | Customer and pharmacist interviews, plus a review of app analytics.\nTesting | A prototype was tested with users before launch.\nWebsite evidence | The comparison below shows kuludonline.com. The archived capture is from May 2022.\nProduct visual | The gallery opens on the app and online applications page from the brand guidelines.",
         "hidden": false,
         "beforeAfter": [
           {
             "title": "Home page",
             "before": "asset:uploads/kulud-before-home.webp",
             "after": "asset:uploads/kulud-after-home.webp",
-            "caption": "Left: the old kuludonline.com (archived capture, May 2022). Right: the redesigned site.",
+            "caption": "Archived website, May 2022, and redesigned website.",
             "labels": {
               "before": "Old site",
               "after": "Redesign"
@@ -177,19 +178,23 @@
             "after": "asset:uploads/kulud-after-product.webp",
             "caption": "The redesigned product page."
           }
-        ]
+        ],
+        "caseLeadScreen": 32,
+        "caseConceptId": "45",
+        "kind": "client"
       },
       {
         "id": "16",
-        "category": "Brand Identity",
-        "title": "Atlantis RCM: Brand Guidelines (Client)",
-        "desc": "Brand guidelines for Atlantis Revenue Cycle Management, covering the logo and lockups, blue and teal palette, Poppins typography, graphic language, interface elements and applications.",
+        "category": "Product & Brand Design",
+        "title": "Atlantis RCM: Billing Platform & Brand System",
+        "desc": "I led UI/UX for a revenue cycle management platform used by a medical billing team, and wrote the accompanying brand guidelines.",
         "tags": [
           "Brand Identity",
           "Guidelines",
           "Logo",
           "Healthcare",
-          "Typography"
+          "Typography",
+          "UI/UX"
         ],
         "company": "Atlantis RCM",
         "year": "",
@@ -227,10 +232,13 @@
         "industry": "Healthcare billing",
         "role": "Lead UI/UX designer · Atlantis Tech, USA (remote)",
         "problem": "A US medical-billing company (main office in the US, back office in Pakistan) needed a revenue-cycle-management platform that its billing team could use every day.",
-        "solution": "I led the UI/UX for the platform and wrote its brand guidelines.",
-        "result": "The platform shipped and is used by the billing team, who find it very useful in daily operations.",
-        "evidence": "Design system | A 26-page brand guideline for Atlantis RCM: logo and lockups, blue palette and typography.",
-        "hidden": false
+        "solution": "I led platform UI/UX and documented the visual system. The guidelines show how the identity, typography, colours, and interface elements were applied to the dashboard.",
+        "result": "The platform shipped and the billing team used it in daily operations, according to the project record. The record does not include adoption figures, efficiency metrics, or a measurement timeframe.",
+        "evidence": "Product visual | The gallery opens on the dashboard application page from the brand guidelines.\nDesign system | The guidelines document interface elements, typography, colour, and identity applications.",
+        "hidden": false,
+        "caseLeadScreen": 24,
+        "caseConceptId": "46",
+        "kind": "client"
       },
       {
         "hidden": false,
@@ -2357,7 +2365,7 @@
         "period": "2023 – 2024",
         "accent": "#c9a96e",
         "current": false,
-        "desc": "Led UI/UX and brand for Kulud Pharmacy; grew online app orders 60% in six months after launch.",
+        "desc": "Led UI/UX and brand for Kulud Pharmacy. Online app orders grew 60% in the first six months after launch, according to the project record.",
         "highlights": [],
         "tools": [
           "Figma",
@@ -2501,11 +2509,11 @@
       "aiTitle": "AI in My Workflow",
       "aiTools": "✳️ | Claude Design\n⌨️ | Claude Code\n🧠 | Codex\n🚀 | Google Antigravity\n🧵 | Google Stitch\n🧩 | FigCraft\n⛵ | Midjourney",
       "aiNote": "I use AI to speed up research, ideation and prototyping. The design decisions are mine.",
-      "heroKicker": "Abid Saif · Senior Product & Brand Designer",
-      "heroHeading": "I design apps and brands that grow *real businesses*.",
+      "heroKicker": "Abid Saif",
+      "heroHeading": "Senior Product & *Brand Designer*",
       "heroRoles": "Product Design · UI/UX · Brand Systems",
       "heroContact": "Contact Me",
-      "heroProof": "8+ | Years of experience\n10-15 | Designers and teams led",
+      "heroProof": "8+ | Years of design experience\n+60% | Kulud online app orders in the first six months after launch",
       "navWork": "Work",
       "navExperience": "Experience",
       "navAbout": "About",
@@ -2515,7 +2523,7 @@
       "footerBlurb": "UI/UX designer and creative director based in",
       "workLabel": "— Selected Work",
       "workHeading": "Selected work, with the\n*proof* behind it.",
-      "workIntro": "Client work, personal projects and concepts, each labelled. Case studies show the problem, the process and the outcome.",
+      "workIntro": "Two shipped client projects in pharmacy and healthcare billing. Explore the full library below.",
       "workAll": "All Projects",
       "viewProject": "View Project",
       "experienceLabel": "— Work Experience",
@@ -2524,7 +2532,7 @@
       "toolsTitle": "Tools Used",
       "aboutLabel": "— About Me",
       "aboutHeading": "Turning ideas into\n*experiences*\nthat connect.",
-      "aboutFirst": "I’m *Abid Saif*, a senior product and brand designer with a UI/UX specialization from the *California Institute of the Arts, USA*. Over 8+ years I have led app, brand and campaign design for teams in Qatar and the USA, including a pharmacy app redesign that grew online orders by 60%.",
+      "aboutFirst": "I’m *Abid Saif*, a senior product and brand designer with a UI/UX specialization from the *California Institute of the Arts, USA*. Over 8+ years I have led app, brand and campaign design for teams in Qatar and the USA, including the redesign of Kulud Pharmacy’s app.",
       "aboutSecond": "I work from research to interface to brand system: interviews and testing, prototypes, design systems and guidelines. I lead teams of 10 to 15 people, some as direct reports and some across functions. Based in *Doha, Qatar*.",
       "educationTitle": "Education",
       "degree": "Bachelor's in Computer Science",
@@ -2665,17 +2673,18 @@
       },
       {
         "id": "04",
-        "category": "هوية بصرية",
-        "title": "صيدلية خلود: دليل الهوية البصرية (عمل عميل)",
+        "category": "تصميم المنتجات والهوية",
+        "title": "صيدليات كلود: إعادة تصميم التطبيق ونظام الهوية",
         "company": "صيدليات كلود · قطر",
         "year": "2024",
-        "desc": "دليل الهوية البصرية لصيدلية خلود في قطر، ويشمل الشعار والألوان والخطوط ووسائل التواصل الاجتماعي والتطبيقات.",
+        "desc": "قدت إعادة تصميم تطبيق صيدليات كلود في قطر ووحّدت تجربته مع هوية الفروع.",
         "tags": [
           "هوية بصرية",
           "دليل الهوية",
           "الشعار",
           "وسائل التواصل",
-          "ثنائي اللغة"
+          "ثنائي اللغة",
+          "UI/UX"
         ],
         "accent": "#B8404F",
         "image": "asset:portfolio/kulud-app-brand-system/thumbnail.jpg",
@@ -2720,20 +2729,20 @@
         ],
         "featured": true,
         "industry": "صيدلية",
-        "role": "قائد التصميم · فريق من 10 إلى 15",
+        "role": "مصمم قائد · قدت فريقًا من 10 إلى 15 شخصًا، بينهم مرؤوسون مباشرون ومتعاونون من تخصصات مختلفة",
         "problem": "كانت واجهة تطبيق خلود ونظام تصميمه لا يخدمان العملاء: غير متسقة وصعبة الاستخدام ومنفصلة عن هوية الفروع.",
         "solution": "قدت إعادة تصميم كاملة للتطبيق وبنيته على نظام تصميم واحد، استناداً إلى بحث مع مستخدميه.",
         "process": "أجريت مقابلات مع العملاء والصيادلة حول طريقة استخدامهم للتطبيق.\nراجعت تحليلات التطبيق لمعرفة أين يتعثر المستخدمون.\nأعدت تصميم تجربة التطبيق وبنيتها على نظام تصميم واحد.\nاختبرت نموذجاً أولياً مع المستخدمين قبل الإطلاق وحسّنته.\nكتبت دليل الهوية (الشعار والألوان والخطوط ثنائية اللغة) وطبقته على وسائل التواصل.",
-        "result": "نمت الطلبات الإلكترونية عبر التطبيق بنسبة 60% في الأشهر الستة بعد الإطلاق.",
-        "metrics": "+60% | طلبات التطبيق في أول 6 أشهر\n20+ | شخصاً أجريت معهم مقابلات أو اختبارات\n10-15 | حجم الفريق الذي قدته",
-        "evidence": "البحث | مقابلات مع العملاء والصيادلة ومراجعة تحليلات التطبيق.\nالاختبار | اختبار نموذج أولي مع المستخدمين قبل الإطلاق.\nنظام التصميم | نظام واحد للتطبيق مع دليل هوية للشعار والألوان والخطوط ثنائية اللغة.",
+        "result": "وفقًا لسجل المشروع، ارتفعت الطلبات الإلكترونية عبر التطبيق بنسبة 60٪ خلال أول ستة أشهر بعد الإطلاق. لا يتضمن السجل عدد الطلبات الأساسي أو فترة المقارنة أو تقرير التحليلات.",
+        "metrics": "20+ | شخصًا شاركوا في المقابلات أو الاختبارات",
+        "evidence": "البحث | مقابلات مع العملاء والصيادلة ومراجعة تحليلات التطبيق.\nالاختبار | اختبار نموذج أولي مع المستخدمين قبل الإطلاق.\nمرجع للموقع | تعرض المقارنة أدناه موقع kuludonline.com، والنسخة المؤرشفة من مايو 2022.\nصورة المنتج | يبدأ المعرض بصفحة تطبيقات الهوية في التطبيق والموقع من دليل الهوية.",
         "hidden": false,
         "beforeAfter": [
           {
             "title": "الصفحة الرئيسية",
             "before": "asset:uploads/kulud-before-home.webp",
             "after": "asset:uploads/kulud-after-home.webp",
-            "caption": "يسارًا: موقع كلود القديم (نسخة أرشيفية، مايو 2022). يمينًا: الموقع بعد إعادة التصميم.",
+            "caption": "الموقع المؤرشف في مايو 2022 والموقع بعد إعادة التصميم.",
             "labels": {
               "before": "الموقع القديم",
               "after": "بعد إعادة التصميم"
@@ -2751,19 +2760,23 @@
             "after": "asset:uploads/kulud-after-product.webp",
             "caption": "صفحة المنتج بعد إعادة التصميم."
           }
-        ]
+        ],
+        "caseLeadScreen": 32,
+        "caseConceptId": "45",
+        "kind": "client"
       },
       {
         "id": "16",
-        "category": "هوية بصرية",
-        "title": "أتلانتس لإدارة دورة الإيرادات: دليل الهوية (عمل عميل)",
-        "desc": "دليل هوية أتلانتس لإدارة دورة الإيرادات، يشمل الشعار وتركيباته والألوان والخطوط واللغة البصرية وعناصر الواجهة والتطبيقات.",
+        "category": "تصميم المنتجات والهوية",
+        "title": "أتلانتس RCM: منصة الفوترة ونظام الهوية",
+        "desc": "قدت تصميم تجربة وواجهة منصة لإدارة دورة الإيرادات يستخدمها فريق للفوترة الطبية، وكتبت دليل الهوية المصاحب لها.",
         "tags": [
           "هوية بصرية",
           "دليل",
           "شعار",
           "رعاية صحية",
-          "خطوط"
+          "خطوط",
+          "UI/UX"
         ],
         "company": "Atlantis RCM",
         "year": "",
@@ -2801,10 +2814,13 @@
         "industry": "إدارة الإيرادات الطبية",
         "role": "قائد تصميم UI/UX · أتلانتس تك، الولايات المتحدة (عن بُعد)",
         "problem": "احتاجت شركة فوترة طبية أمريكية (مكتبها الرئيسي في الولايات المتحدة ومكتبها الخلفي في باكستان) إلى منصة لإدارة دورة الإيرادات يستخدمها فريق الفوترة يومياً.",
-        "solution": "قدت تصميم UI/UX للمنصة وكتبت دليل هويتها.",
-        "result": "أُطلقت المنصة ويستخدمها فريق الفوترة، ويجدونها مفيدة جداً في العمليات اليومية.",
-        "evidence": "نظام التصميم | دليل هوية أتلانتس RCM من 26 صفحة: الشعار والألوان الزرقاء والخطوط.",
-        "hidden": false
+        "solution": "قدت تصميم تجربة وواجهة المنصة ووثقت النظام البصري. يوضح الدليل تطبيق الهوية والخطوط والألوان وعناصر الواجهة على لوحة التحكم.",
+        "result": "وفقًا لسجل المشروع، أُطلقت المنصة واستخدمها فريق الفوترة في عملياته اليومية. لا يتضمن السجل أرقام تبنٍ أو مقاييس كفاءة أو فترة قياس.",
+        "evidence": "صورة المنتج | يبدأ المعرض بصفحة تطبيق لوحة التحكم من دليل الهوية.\nنظام التصميم | يوثّق الدليل عناصر الواجهة والخطوط والألوان وتطبيقات الهوية.",
+        "hidden": false,
+        "caseLeadScreen": 24,
+        "caseConceptId": "46",
+        "kind": "client"
       },
       {
         "hidden": false,
@@ -4931,7 +4947,7 @@
         "period": "2023 – 2024",
         "accent": "#c9a96e",
         "current": false,
-        "desc": "قدت UI/UX والهوية لصيدلية خلود؛ نمت طلبات التطبيق الإلكترونية 60% في ستة أشهر بعد الإطلاق.",
+        "desc": "قدت تصميم تجربة وواجهة التطبيق والهوية لصيدليات كلود. وفقًا لسجل المشروع، ارتفعت الطلبات عبر التطبيق بنسبة 60٪ خلال أول ستة أشهر بعد الإطلاق.",
         "highlights": [],
         "tools": [
           "Figma",
@@ -5074,11 +5090,11 @@
       "aiTitle": "الذكاء الاصطناعي في سير عملي",
       "aiTools": "✳️ | Claude Design\n⌨️ | Claude Code\n🧠 | Codex\n🚀 | Google Antigravity\n🧵 | Google Stitch\n🧩 | FigCraft\n⛵ | Midjourney",
       "aiNote": "أستخدم الذكاء الاصطناعي لتسريع البحث وتوليد الأفكار وبناء النماذج الأولية، أما قرارات التصميم فهي قراراتي.",
-      "heroKicker": "عابد سيف · مصمم منتجات وهويات أول",
-      "heroHeading": "أصمم تطبيقات وهويات تنمّي *أعمالاً حقيقية*.",
+      "heroKicker": "عابد سيف",
+      "heroHeading": "مصمم أول للمنتجات *والهويات البصرية*",
       "heroRoles": "تصميم المنتجات · UI/UX · أنظمة الهوية",
       "heroContact": "تواصل معي",
-      "heroProof": "8+ | سنوات من الخبرة\n10-15 | مصممين وفرق قدتهم",
+      "heroProof": "8+ | سنوات من الخبرة في التصميم\n+60% | الطلبات الإلكترونية عبر تطبيق كلود خلال أول ستة أشهر بعد الإطلاق",
       "navWork": "أعمالي",
       "navExperience": "خبراتي",
       "navAbout": "عني",
@@ -5088,7 +5104,7 @@
       "footerBlurb": "مصمم UI/UX ومدير إبداعي، مقيم في",
       "workLabel": "— أعمال مختارة",
       "workHeading": "أعمال مختارة\nومعها *الدليل*.",
-      "workIntro": "أعمال عملاء ومشاريع شخصية ومفاهيم، وكل منها موسوم بوضوح. تعرض دراسات الحالة المشكلة والعملية والنتيجة.",
+      "workIntro": "مشروعان أُطلقا لعملاء في قطاعي الصيدلة والفوترة الطبية. تصفّح مكتبة المشاريع أدناه.",
       "workAll": "جميع المشاريع",
       "viewProject": "عرض المشروع",
       "experienceLabel": "— الخبرات المهنية",
@@ -5097,7 +5113,7 @@
       "toolsTitle": "الأدوات المستخدمة",
       "aboutLabel": "— عني",
       "aboutHeading": "أحوّل الأفكار إلى\n*تجارب*\nتترك أثراً.",
-      "aboutFirst": "أنا *عابد سيف*، مصمم منتجات وهويات أول حاصل على تخصص UI/UX من *معهد كاليفورنيا للفنون، الولايات المتحدة*. على مدى أكثر من 8 سنوات قدت تصميم التطبيقات والهويات والحملات لفرق في قطر والولايات المتحدة، ومنها إعادة تصميم تطبيق صيدلية رفعت الطلبات الإلكترونية بنسبة 60%.",
+      "aboutFirst": "أنا *عابد سيف*، مصمم منتجات وهويات أول حاصل على تخصص UI/UX من *معهد كاليفورنيا للفنون، الولايات المتحدة*. خلال أكثر من 8 سنوات قدت تصميم التطبيقات والهويات والحملات لفرق في قطر والولايات المتحدة، ومنها إعادة تصميم تطبيق صيدليات كلود.",
       "aboutSecond": "أعمل من البحث إلى الواجهة إلى نظام الهوية: مقابلات واختبارات، ونماذج أولية، وأنظمة تصميم، ودلائل هوية. أقود فرقاً من 10 إلى 15 شخصاً، بعضهم يتبعني مباشرة وبعضهم عبر الوظائف. أقيم في *الدوحة، قطر*.",
       "educationTitle": "التعليم",
       "degree": "بكالوريوس في علوم الحاسب",

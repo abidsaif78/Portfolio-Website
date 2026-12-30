@@ -1,0 +1,43 @@
+.case-viewer {
+  --text-light: #f2ede8;
+  --text-muted: #ccc4ba;
+  --text-rgb: 242, 237, 232;
+  color: var(--text-light);
+}
+
+.case-viewer-narrow {
+  overscroll-behavior: contain;
+  scroll-padding-block-start: 58px;
+}
+
+.case-viewer-top {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 150;
+  display: flex;
+  justify-content: flex-end;
+  flex: none;
+  padding: 6px 12px;
+  border-block-end: 1px solid #34312d;
+  background: #101010;
+}
+
+.case-viewer-top button,
+.case-viewer-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 16px;
+  border: 1px solid #8c7d67;
+  border-radius: 24px;
+  color: #f2ede8;
+  background: #171513;
+  font: inherit;
+}
+
+.case-viewer-top button { cursor: pointer; }
+.case-viewer-link { align-self: flex-start; margin-block-end: 20px; }
+.case-viewer :is(a, button, [role="slider"]):focus-visible {
+  outline: 2px solid #f4cf89;
+  outline-offset: 2px;
+}

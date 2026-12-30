@@ -1,4 +1,4 @@
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { useEffect, useRef, lazy, Suspense } from 'react';
 import { Zap, ArrowRight } from 'lucide-react';
 import { useLocale } from '../hooks/useLocale';
@@ -20,11 +20,11 @@ const MEDIA_DEFAULTS = { type: 'image', src: `${import.meta.env.BASE_URL}hero.jp
 export default function Hero() {
   const content = useLocale();
   const t = content.text;
+  const reducedMotion = useReducedMotion();
+  const caseStudies = content.projects.filter(project => project.caseLeadScreen && !project.hidden);
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
   const mediaY = useTransform(scrollYProgress, [0, 1], ['0%', '15%']);
-  const textY = useTransform(scrollYProgress, [0, 1], ['0%', '18%']);
-  const opacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
 
   // Spotlight + slight parallax that follow the pointer (fine pointers only, never with reduced motion).
   useEffect(() => {
@@ -69,8 +69,8 @@ export default function Hero() {
   const darkOnly = media.lightSrc ? 'dark-only' : '';
 
   return (
-    <section ref={ref} className="hero hero-dark">
-      <motion.div className="hero-media" style={{ y: mediaY }}>
+    <section ref={ref} className="hero hero-dark" aria-labelledby="hero-title">
+      <motion.div className="hero-media" style={reducedMotion ? undefined : { y: mediaY }}>
         <div className="hero-shift">
           {media.type === 'video'
             ? <video className={darkOnly} key={media.src} src={media.src} autoPlay muted loop playsInline preload="metadata" style={look} />
@@ -85,30 +85,36 @@ export default function Hero() {
       <div className="hero-spot" aria-hidden="true" />
       <div className="hero-shade" style={{ '--strength': media.overlayStrength / 100 }} />
 
-      <motion.div className="hero-body" style={{ y: textY, opacity }}>
-        <motion.div className="hero-copy" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, duration: 0.8 }}>
+      <div className="hero-body">
+        <div className="hero-copy">
           <p className="hero-kicker">{t.heroKicker}</p>
-          <h1><Rich text={t.heroHeading} mark={{ color: 'var(--accent)' }} /></h1>
-          <p className="hero-roles">{t.heroRoles}</p>
+          <h1 id="hero-title"><Rich text={t.heroHeading} mark={{ color: 'var(--accent)' }} /></h1>
           <p className="hero-bio">{content.hero.bio}</p>
           <div className="hero-actions">
-            <a className="hero-btn primary" href="#work">{content.hero.ctaPrimary}</a>
-            <a className="hero-btn" href="#contact">{t.heroContact}</a>
-            <button type="button" className="hero-btn" onClick={() => window.dispatchEvent(new Event('open-cv'))}>{lang === 'ar' ? 'السيرة الذاتية' : 'View CV'}</button>
-            {lang === 'en' && <button type="button" className="hero-btn" onClick={() => window.dispatchEvent(new Event('open-jobfit'))}>Match a job description</button>}
+            <a className="hero-btn primary" href={`${import.meta.env.BASE_URL}Abid_Saif_CV.pdf`} download>{lang === 'ar' ? 'تحميل السيرة الذاتية' : 'Download CV'}</a>
+            {content.contact.email && <a className="hero-btn" href={`mailto:${content.contact.email}`}>{lang === 'ar' ? 'راسلني' : 'Email me'}</a>}
           </div>
+          {caseStudies.length > 0 && (
+            <div className="hero-cases">
+              {caseStudies.map(project => (
+                <a key={project.id} href={`#project=${project.id}`}>
+                  {project.title.split(':')[0]} <ArrowRight size={15} aria-hidden="true" />
+                </a>
+              ))}
+            </div>
+          )}
+          <ul className="hero-proof">
+            {parseRows(t.heroProof, ['value', 'label']).map(({ value, label }) => (
+              <li key={`${value}-${label}`}><strong dir="ltr">{value}</strong><span>{label}</span></li>
+            ))}
+          </ul>
           <button type="button" className="hero-skim" onClick={() => window.dispatchEvent(new Event('open-skim'))}>
             <span className="hero-skim-ico" aria-hidden="true"><Zap size={16} /></span>
             <span className="hero-skim-text"><small>{lang === 'ar' ? 'ضيق الوقت؟' : 'Short on time?'}</small><b>{lang === 'ar' ? 'عرض سريع في 30 ثانية' : '30-second view'}</b></span>
             <ArrowRight size={17} className="hero-skim-arrow" aria-hidden="true" />
           </button>
-          <ul className="hero-proof">
-            {parseRows(t.heroProof, ['value', 'label']).map(({ value, label }) => (
-              <li key={`${value}-${label}`}><strong>{value}</strong><span>{label}</span></li>
-            ))}
-          </ul>
-        </motion.div>
-      </motion.div>
+        </div>
+      </div>
     </section>
   );
 }

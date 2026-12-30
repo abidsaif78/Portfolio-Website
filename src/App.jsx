@@ -8,7 +8,6 @@ import { useBreakpoint } from './hooks/useBreakpoint';
 import { useAdmin } from './hooks/useAdmin';
 import ContactIcon from './components/ContactIcon';
 import { resolveSeo } from './data/seo';
-import SmoothScroll from './components/SmoothScroll';
 import Navigation from './components/Navigation';
 import Hero from './components/Hero';
 import WorkSection from './components/WorkSection';
@@ -94,30 +93,28 @@ function PortfolioApp() {
         <meta name="description" content={description} />
         <meta name="theme-color" content="#080808" />
       </Helmet>
-      <SmoothScroll>
-        <UxExtras />
-        <Navigation />
-        {DECK_ON ? (
-          <main>
-            <PageDeck pages={[
-              { id: 'hero', node: <Hero /> },
-              ...visible.map(({ id }, i) => {
-                const Section = SECTIONS[id];
-                return { id, node: <>{<Section />}{i === visible.length - 1 && <Footer />}</> };
-              }),
-            ]} />
-          </main>
-        ) : (
-          <main style={{ position: 'relative', zIndex: 1 }}>
-            <Hero />
-            {visible.map(({ id }) => {
+      <UxExtras />
+      <Navigation />
+      {DECK_ON ? (
+        <main>
+          <PageDeck pages={[
+            { id: 'hero', node: <Hero /> },
+            ...visible.map(({ id }, i) => {
               const Section = SECTIONS[id];
-              return <Section key={id} />;
-            })}
-            <Footer />
-          </main>
-        )}
-      </SmoothScroll>
+              return { id, node: <>{<Section />}{i === visible.length - 1 && <Footer />}</> };
+            }),
+          ]} />
+        </main>
+      ) : (
+        <main style={{ position: 'relative', zIndex: 1 }}>
+          <Hero />
+          {visible.map(({ id }) => {
+            const Section = SECTIONS[id];
+            return <Section key={id} />;
+          })}
+          <Footer />
+        </main>
+      )}
     </>
   );
 }

@@ -132,11 +132,12 @@ export default function WorkSection() {
   const { lang } = useLanguage();
   const c = COPY[lang] || COPY.en;
   const [query, setQuery] = useState('');
-  const [view, setView] = useState('list');
+  const [view, setView] = useState('grid');
   const [sort, setSort] = useState('featured');
   const [rank, setRank] = useState(null); // { ids, role } after a job-description match
 
   const projects = visibleProjects(content.projects);
+  const caseStudies = projects.filter(project => project.caseLeadScreen);
   // Groups come from the English wording, so they match in both languages.
   const groupsById = new Map(english.map(p => [p.id, projectGroups(p)]));
   const inGroup = (project, group) => groupsById.get(project.id)?.includes(group);
@@ -265,10 +266,8 @@ export default function WorkSection() {
     // A link pasted into a tab that is already open.
     const onHash = () => {
       const id = new URLSearchParams(window.location.hash.slice(1)).get('project');
-      if (!id) return;
       setModalProject(null);
       setLinkedId(id);
-      ref.current?.scrollIntoView();
     };
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
@@ -283,25 +282,44 @@ export default function WorkSection() {
   };
 
   // Fetch the small previews before the first hover, so the frame is never empty.
-  const wanted = inView ? shown.flatMap(p => { const s = small(p); return [s.cover, ...s.pages]; }).join('\n') : '';
+  const wanted = inView && active && view === 'list' ? [small(active).cover, ...small(active).pages].join('\n') : '';
   useEffect(() => {
     if (!wanted || !window.matchMedia('(min-width: 901px)').matches) return;
     wanted.split('\n').forEach(src => { new Image().src = src; });
   }, [wanted]);
 
   return (
-    <section id="work" ref={ref} className="work">
+    <section id="work" ref={ref} className="work" tabIndex={-1} aria-labelledby="selected-work-heading">
       <motion.header className="work-head" initial={{ opacity: 0, y: 40 }} animate={inView ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}>
         <div>
           <p className="section-label">{t.workLabel}</p>
-          <h2>
+          <h2 id="selected-work-heading">
             <Rich text={t.workHeading} mark={{ color: 'var(--accent)' }} />
           </h2>
         </div>
         <p className="work-intro">{t.workIntro}</p>
       </motion.header>
 
+      {caseStudies.length > 0 && (
+        <ul className="work-cases">
+          {caseStudies.map(project => (
+            <li key={project.id}>
+              <a href={`#project=${project.id}`}>
+                <img src={project.id === '04' ? small(project).cover : (project.screens[project.caseLeadScreen - 1] || project.image)} alt="" loading="lazy" decoding="async" />
+                <div className="work-case-copy">
+                  <p className="section-label">{lang === 'ar' ? 'عمل لعميل · أُطلق' : 'Shipped client work'}</p>
+                  <h3>{project.title}</h3>
+                  <p>{project.desc}</p>
+                  <strong>{c.study} <span aria-hidden="true">{lang === 'ar' ? '←' : '→'}</span></strong>
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <h3 className="work-library-title" id="project-library" tabIndex={-1}>{lang === 'ar' ? 'مكتبة المشاريع' : 'Project library'}</h3>
       <div className="work-filters" role="group" aria-label={t.workAll}>
         {['all', ...groups].map(group => (
           <button key={group} type="button" aria-pressed={filter === group} onClick={() => { setFilter(group); restart(); }}>
@@ -350,7 +368,7 @@ export default function WorkSection() {
             <li key={project.id} style={tint(project)}>
               <button type="button" onClick={() => setModalProject(project)}>
                 <img src={small(project).cover} alt="" loading="lazy" decoding="async" />
-                <span><strong>{shortName(project.title)}</strong><small>{project.industry || project.category}</small></span>
+                <span><strong>{project.title}</strong><small>{project.industry || project.category} · {(KIND_LABEL[lang] || KIND_LABEL.en)[projectKind(project)]}</small></span>
               </button>
             </li>
           ))}
@@ -382,7 +400,7 @@ export default function WorkSection() {
 
       {canExpand && (
         <button type="button" className="work-more" aria-expanded={expanded} onClick={() => setExpanded(v => !v)}>
-          {expanded ? t.showLess : `${t.showAll} (${projects.length})`}
+          {expanded ? t.showLess : `${t.showAll} (${list.length})`}
         </button>
       )}
 
