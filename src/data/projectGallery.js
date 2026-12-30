@@ -1,6 +1,6 @@
 // Gallery page numbers for interface work in projects that also include brand guidelines.
 const PRODUCT_PAGES = {
-  '01': [48, 9, 10, 11, 12, 13, 14],
+  '01': [1, 2, 50, 11, 12, 13, 14, 15, 16],
   '03': [1, 17, 18, 20, 21, 23],
   '04': [1, 39, 40, 41, 42, 33],
   '05': [11, 12, 14, 45, 46, 48],
@@ -9,7 +9,7 @@ const PRODUCT_PAGES = {
 };
 
 // These projects place their brand guidelines after the product case study.
-const BRAND_START = { '01': 17, '03': 28, '05': 21, '08': 27 };
+const BRAND_START = { '01': 19, '03': 28, '05': 21, '08': 27 };
 
 export function projectGallery(project) {
   const screens = project.screens?.length ? project.screens : [project.image].filter(Boolean);
