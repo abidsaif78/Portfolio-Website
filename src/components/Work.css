@@ -195,4 +195,5 @@
 .work-grid li:first-child button:hover img { transform: none; }
 .work-grid li:first-child span { border-top: 1px solid rgba(255,255,255,.08); }
 .work-grid img[src*="atlantis-rcm-thumb"] { object-position: center; }
+.work-grid img[src*="rai-app-thumb2"] { object-fit: cover; object-position: center 58%; }
 .work-grid img[src*="kulud-app-photo"] { object-fit: cover; object-position: center; }

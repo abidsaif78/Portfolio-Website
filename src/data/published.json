@@ -502,8 +502,9 @@
         "company": "",
         "year": "",
         "accent": "#14d3a4",
-        "image": "asset:uploads/7d868dcac315c5fc5181.jpg",
+        "image": "asset:uploads/bfare-app-thumb.jpg",
         "screens": [
+          "asset:uploads/bfare-app-thumb.jpg",
           "asset:uploads/20c45e52efbff9bc600c.jpg",
           "asset:uploads/80f8e1df26251e8ed5c5.jpg",
           "asset:uploads/02e1bb6f5edc4c32db3e.jpg",
@@ -636,8 +637,9 @@
         "year": "",
         "accent": "#A370F0",
         "featured": true,
-        "image": "asset:uploads/1f48fdf988da7a6d24b3.jpg",
+        "image": "asset:uploads/rai-app-thumb2.jpg",
         "screens": [
+          "asset:uploads/rai-app-thumb2.jpg",
           "asset:uploads/03049352d47188dfbbe5.jpg",
           "asset:uploads/ad077f3cfb159f3af2d3.jpg",
           "asset:uploads/0e0aa0e6ca4706479e05.jpg",
@@ -3174,8 +3176,9 @@
         "company": "",
         "year": "",
         "accent": "#14d3a4",
-        "image": "asset:uploads/7d868dcac315c5fc5181.jpg",
+        "image": "asset:uploads/bfare-app-thumb.jpg",
         "screens": [
+          "asset:uploads/bfare-app-thumb.jpg",
           "asset:uploads/20c45e52efbff9bc600c.jpg",
           "asset:uploads/80f8e1df26251e8ed5c5.jpg",
           "asset:uploads/02e1bb6f5edc4c32db3e.jpg",
@@ -3308,8 +3311,9 @@
         "year": "",
         "accent": "#A370F0",
         "featured": true,
-        "image": "asset:uploads/1f48fdf988da7a6d24b3.jpg",
+        "image": "asset:uploads/rai-app-thumb2.jpg",
         "screens": [
+          "asset:uploads/rai-app-thumb2.jpg",
           "asset:uploads/03049352d47188dfbbe5.jpg",
           "asset:uploads/ad077f3cfb159f3af2d3.jpg",
           "asset:uploads/0e0aa0e6ca4706479e05.jpg",

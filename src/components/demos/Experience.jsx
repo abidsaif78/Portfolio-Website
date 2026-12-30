@@ -13,7 +13,8 @@ const initial={history:['home'],issue:'',error:'',menu:false}
 export default function Experience({app,prototype,lang,onClose}){
  const [s,set]=useState(initial)
  const [ar,language]=useState(lang==='ar')
- const [gallery,show]=useState(false)
+ const original=app==='bfare'
+ const [gallery,show]=useState(original)
  const scroll=useRef(null)
  const [,name,color,description]=demos[app]
  const t=(en,arabic)=>ar?arabic:en
@@ -36,7 +37,7 @@ export default function Experience({app,prototype,lang,onClose}){
    const timer=setTimeout(()=>set(prev=>({...prev,issue:''})),1200)
    return ()=>clearTimeout(timer)
  },[s.issue])
- if(gallery)return <Journeys prototype={prototype} accent={color} onClose={()=>show(false)}/>
+ if(gallery)return <Journeys prototype={prototype} accent={color} onClose={original?onClose:()=>show(false)}/>
  const act=(text,action,secondary=false,disabled=false)=><button className={secondary?'dx-ghost':'dx-primary'} disabled={disabled} onClick={typeof action==='string'?()=>go(action):action}>{text}</button>
  const row=(Icon,text,detail,action)=><button className="dx-row" onClick={typeof action==='string'?()=>go(action):action}><Icon/><span>{text}<small>{detail}</small></span><ChevronRight/></button>
  const field=(key,label,placeholder='',type='text')=><label className="dx-field">{label}<input type={type} maxLength={130} placeholder={placeholder} value={s[key]??''} onChange={e=>update({[key]:e.target.value})}/></label>
