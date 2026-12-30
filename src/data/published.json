@@ -121,6 +121,38 @@
         "desc": "A set of social media posts for Khuld Builders & Developers, a real estate company in Islamabad and Rawalpindi. The posts cover location, leadership quotes, community work, hiring and follow-us messages in the brand's navy and gold."
       },
       {
+        "id": "50",
+        "category": "App Social Media",
+        "industry": "Marketplace app",
+        "accent": "#f26a21",
+        "tags": [
+          "Social Media",
+          "App Launch",
+          "Campaign Design"
+        ],
+        "image": "asset:uploads/marcha-marlo-01-shumaila-book.jpg",
+        "screens": [
+          "asset:uploads/marcha-marlo-01-shumaila-book.jpg",
+          "asset:uploads/marcha-marlo-02-parveen-fridge.jpg",
+          "asset:uploads/marcha-marlo-03-download-app-tiles.jpg",
+          "asset:uploads/marcha-marlo-04-bike-or-mobile.jpg",
+          "asset:uploads/marcha-marlo-05-guitar-rockstar.jpg",
+          "asset:uploads/marcha-marlo-06-download-today.jpg",
+          "asset:uploads/marcha-marlo-07-laptop-or-mobile.jpg",
+          "asset:uploads/marcha-marlo-08-swap-it-dude.jpg",
+          "asset:uploads/marcha-marlo-09-marcha-deals-car.jpg",
+          "asset:uploads/marcha-marlo-10-fridge-krygi.jpg",
+          "asset:uploads/marcha-marlo-11-bike-125-swap.jpg",
+          "asset:uploads/marcha-marlo-12-sara-bag.jpg",
+          "asset:uploads/marcha-marlo-13-hybrid-petrol.jpg"
+        ],
+        "featured": false,
+        "hidden": false,
+        "title": "Marcha Marlo: App Launch Social Media",
+        "company": "Marcha Marlo · Pakistan",
+        "desc": "A social media campaign for Marcha Marlo, a swap-and-trade app. The posts use Urdu-English wordplay, real-life swap scenes and the app icon as a recurring 3D object, in the brand's orange."
+      },
+      {
         "id": "04",
         "category": "Product & Brand Design",
         "title": "Kulud Pharmacy: App Redesign & Brand System",
@@ -2758,6 +2790,38 @@
         "title": "خلد للبناء والتطوير: تصميم وسائل التواصل الاجتماعي",
         "company": "خلد للبناء والتطوير · باكستان",
         "desc": "مجموعة منشورات لوسائل التواصل الاجتماعي لشركة خلد للبناء والتطوير العقارية في إسلام آباد وراولبندي، تشمل الموقع واقتباسات القيادة والعمل المجتمعي والتوظيف ودعوات المتابعة بألوان العلامة الكحلي والذهبي."
+      },
+      {
+        "id": "50",
+        "category": "وسائل التواصل للتطبيقات",
+        "industry": "تطبيق سوق",
+        "accent": "#f26a21",
+        "tags": [
+          "وسائل التواصل",
+          "إطلاق تطبيق",
+          "تصميم حملات"
+        ],
+        "image": "asset:uploads/marcha-marlo-01-shumaila-book.jpg",
+        "screens": [
+          "asset:uploads/marcha-marlo-01-shumaila-book.jpg",
+          "asset:uploads/marcha-marlo-02-parveen-fridge.jpg",
+          "asset:uploads/marcha-marlo-03-download-app-tiles.jpg",
+          "asset:uploads/marcha-marlo-04-bike-or-mobile.jpg",
+          "asset:uploads/marcha-marlo-05-guitar-rockstar.jpg",
+          "asset:uploads/marcha-marlo-06-download-today.jpg",
+          "asset:uploads/marcha-marlo-07-laptop-or-mobile.jpg",
+          "asset:uploads/marcha-marlo-08-swap-it-dude.jpg",
+          "asset:uploads/marcha-marlo-09-marcha-deals-car.jpg",
+          "asset:uploads/marcha-marlo-10-fridge-krygi.jpg",
+          "asset:uploads/marcha-marlo-11-bike-125-swap.jpg",
+          "asset:uploads/marcha-marlo-12-sara-bag.jpg",
+          "asset:uploads/marcha-marlo-13-hybrid-petrol.jpg"
+        ],
+        "featured": false,
+        "hidden": false,
+        "title": "مارچا مارلو: منشورات إطلاق التطبيق",
+        "company": "مارچا مارلو · باكستان",
+        "desc": "حملة منشورات لوسائل التواصل لتطبيق مارچا مارلو لتبادل المنتجات، تعتمد على لعب لغوي بالأردية والإنجليزية ومشاهد تبادل من الحياة اليومية وأيقونة التطبيق كعنصر ثلاثي الأبعاد متكرر بلون العلامة البرتقالي."
       },
       {
         "id": "04",
