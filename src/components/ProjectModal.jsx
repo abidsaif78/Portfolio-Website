@@ -478,18 +478,6 @@ export default function ProjectModal({ project, number, onClose, onStepProject, 
               </a>
             )}
 
-            {canTry && (
-              <button type="button" onClick={openPrototype} disabled={protoLoading} style={{
-                display: 'inline-flex', alignItems: 'center', gap: '10px', marginBottom: '20px',
-                padding: '14px 22px', borderRadius: '100px', border: 'none', cursor: 'pointer',
-                background: project.accent, color: '#06130f', fontWeight: 800, fontSize: '14px',
-                fontFamily: 'var(--font-display)', letterSpacing: '0.01em',
-                boxShadow: `0 10px 30px ${project.accent}55`,
-              }}>
-                <Play size={16} fill="currentColor" />{stepCopy.tryApp}
-              </button>
-            )}
-
             <div style={{ marginBottom: '32px', '--tint': project.accent }}><PdfDownloads project={project} /></div>
 
             {/* Keywords / Tags */}
@@ -585,12 +573,18 @@ export default function ProjectModal({ project, number, onClose, onStepProject, 
               onMouseLeave={e => { e.currentTarget.style.scale = '1'; e.currentTarget.style.background = 'rgba(8,8,8,0.5)'; }}
             >✕</button>}
 
-            {gallery.uiux && (
+            {(gallery.uiux || canTry) && (
               <div className="case-gallery-switch" role="group" aria-label={galleryCopy.label}>
-                {(gallery.uiux.length + gallery.brand.length === gallery.all.length && section !== 'all' ? ['uiux', 'brand'] : ['uiux', 'brand', 'all']).map(key => (
+                {gallery.uiux && (gallery.uiux.length + gallery.brand.length === gallery.all.length && section !== 'all' ? ['uiux', 'brand'] : ['uiux', 'brand', 'all']).map(key => (
                   <button key={key} type="button" aria-pressed={section === key}
                     onClick={() => switchGallery(key)}>{galleryCopy[key]}</button>
                 ))}
+                {canTry && (
+                  <button type="button" className="case-try-app" onClick={openPrototype} disabled={protoLoading}
+                    style={{ '--try-accent': project.accent }}>
+                    <Play size={14} fill="currentColor" />{stepCopy.tryApp}
+                  </button>
+                )}
               </div>
             )}
             <ViewerBar lang={lang} project={project} screen={screenIndexes[activeScreen]} src={screens[activeScreen]} accent={project.accent}

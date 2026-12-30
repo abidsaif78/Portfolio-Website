@@ -67,3 +67,13 @@
   background: #f2ede8;
   color: #151515;
 }
+
+.case-gallery-switch button.case-try-app {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-color: transparent;
+  background: var(--try-accent, #f4cf89);
+  color: #06130f;
+}
+.case-gallery-switch button.case-try-app:hover { border-color: #f2ede8; filter: brightness(1.08); }
