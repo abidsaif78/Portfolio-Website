@@ -60,7 +60,6 @@ export default function Hero() {
     objectPosition: `${media.posX}% ${media.posY}%`,
     transform: `scale(${media.scale})`,
     transformOrigin: `${media.posX}% ${media.posY}%`,
-    scale: lang === 'ar' && media.arMirror ? '-1 1' : undefined,
     filter: `brightness(${media.brightness}%) contrast(${media.contrast}%)${media.blur > 0 ? ` blur(${media.blur}px)` : ''}`,
   };
   const lightLook = {
