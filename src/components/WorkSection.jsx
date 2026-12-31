@@ -164,6 +164,9 @@ export default function WorkSection() {
   const t = content.text;
   const [filter, setFilter] = useState('all');
   const [expanded, setExpanded] = useState(false);
+  const gridRef = useRef(null);
+  const [cols, setCols] = useState(1);
+  const [leadExtra, setLeadExtra] = useState(0); // extra cells taken by the big first card
   const [activeId, setActiveId] = useState(null);
   const [modalProject, setModalProject] = useState(null);
   const [linkedId, setLinkedId] = useState(linkedProjectId);
@@ -202,6 +205,23 @@ export default function WorkSection() {
     return () => window.removeEventListener('work-filter', onPick);
   }, []);
 
+  // Count the grid's columns so the first batch always ends on a full row.
+  useEffect(() => {
+    const grid = gridRef.current;
+    if (!grid) return undefined;
+    const measure = () => {
+      setCols(Math.max(1, getComputedStyle(grid).gridTemplateColumns.split(' ').length));
+      const first = grid.firstElementChild;
+      const next = first && first.nextElementSibling;
+      const big = first && next && first.offsetWidth > next.offsetWidth * 1.5;
+      setLeadExtra(big ? 3 : 0);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(grid);
+    return () => ro.disconnect();
+  }, [view, filter, query]);
+
   const needle = query.trim().toLowerCase();
   const matched = projects.filter(p => (filter === 'all' || inGroup(p, filter)) && (!needle || needle.split(/\s+/).every(w => haystack(p).includes(w))));
   const rankOf = id => { const i = rank ? rank.ids.indexOf(id) : -1; return i < 0 ? 999 : i; };
@@ -209,8 +229,10 @@ export default function WorkSection() {
   const countIn = group => projects.filter(p => group === 'all' || inGroup(p, group)).length;
   const restart = () => { setSettling(true); setOffset(0); setActiveId(null); };
   // The grid (any screen) and the phone list start with the best 12; a button opens the rest. The desktop list keeps its scrolling window.
-  const canExpand = list.length > FIRST_COUNT && (view === 'grid' || !desktop);
-  const shown = !canExpand || expanded ? list : list.slice(0, FIRST_COUNT);
+  // The grid shows whole rows only: the smallest count of at least 12 that fills them (the big first card takes 4 cells).
+  const firstCount = view === 'grid' ? Math.ceil((FIRST_COUNT + leadExtra) / cols) * cols - leadExtra : FIRST_COUNT;
+  const canExpand = list.length > firstCount && (view === 'grid' || !desktop);
+  const shown = !canExpand || expanded ? list : list.slice(0, firstCount);
   const active = shown.find(p => p.id === activeId) || shown[0];
   const maxTop = Math.max(0, shown.length - VISIBLE_ROWS);
   const windowTop = Math.min(Math.max(offset, 0), maxTop);
@@ -402,7 +424,7 @@ export default function WorkSection() {
       )}
 
       {active && view === 'grid' && (
-        <ul className="work-grid">
+        <ul className="work-grid" ref={gridRef}>
           {shown.map(project => (
             <GridCard key={project.id} project={project} cover={libraryPreview(project, filter).cover} onOpen={setModalProject}
               kind={[project.industry || project.category, (KIND_LABEL[lang] || KIND_LABEL.en)[projectKind(project)]].filter(Boolean).join(' · ')} />
@@ -435,7 +457,7 @@ export default function WorkSection() {
 
       {canExpand && (
         <button type="button" className="work-more" aria-expanded={expanded} onClick={() => setExpanded(v => !v)}>
-          {expanded ? t.showLess : `${lang === 'ar' ? 'عرض المزيد من المشاريع' : 'View more projects'} (${list.length - FIRST_COUNT})`}
+          {expanded ? t.showLess : `${lang === 'ar' ? 'عرض المزيد من المشاريع' : 'View more projects'} (${list.length - firstCount})`}
         </button>
       )}
 
