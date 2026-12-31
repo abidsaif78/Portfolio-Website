@@ -207,7 +207,7 @@ export default function ProjectModal({ project, number, onClose, onStepProject, 
     setSection(key);
     setActiveScreen(0);
   };
-  const comparePair = project?.beforeAfter?.find((it) => it.before && it.before === screens[activeScreen]) || null;
+  const comparePair = project?.beforeAfter?.find((it) => it.before && (it.before === screens[activeScreen] || it.after === screens[activeScreen])) || null;
 
   // Warm the next and previous screens so flipping through a project never shows a blank frame.
   useEffect(() => {

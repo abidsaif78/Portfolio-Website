@@ -213,7 +213,11 @@
           "asset:uploads/1fe97375270b1ff1c133.jpg",
           "asset:uploads/f7c552f317eefe1c3fcb.jpg",
           "asset:uploads/6e133993e6d25b070b3c.jpg",
-          "asset:uploads/35af00a3b4354dd0ba07.jpg"
+          "asset:uploads/35af00a3b4354dd0ba07.jpg",
+          "asset:uploads/wire-45-0.webp",
+          "asset:uploads/wire-45-1.webp",
+          "asset:uploads/wire-45-2.webp",
+          "asset:uploads/wire-45-3.webp"
         ],
         "featured": true,
         "industry": "Pharmacy",
@@ -247,6 +251,50 @@
             "before": "",
             "after": "asset:uploads/kulud-after-product.webp",
             "caption": "The redesigned product page."
+          },
+          {
+            "title": "Flow 1",
+            "before": "asset:uploads/wire-45-0.webp",
+            "after": "asset:uploads/1fe97375270b1ff1c133.jpg",
+            "caption": "Left: the low-fidelity wireframe, structure only. Right: the finished high-fidelity design.",
+            "labels": {
+              "before": "Low fidelity",
+              "after": "High fidelity"
+            },
+            "start": 84
+          },
+          {
+            "title": "Flow 2",
+            "before": "asset:uploads/wire-45-1.webp",
+            "after": "asset:uploads/f7c552f317eefe1c3fcb.jpg",
+            "caption": "Left: the low-fidelity wireframe, structure only. Right: the finished high-fidelity design.",
+            "labels": {
+              "before": "Low fidelity",
+              "after": "High fidelity"
+            },
+            "start": 84
+          },
+          {
+            "title": "Flow 3",
+            "before": "asset:uploads/wire-45-2.webp",
+            "after": "asset:uploads/6e133993e6d25b070b3c.jpg",
+            "caption": "Left: the low-fidelity wireframe, structure only. Right: the finished high-fidelity design.",
+            "labels": {
+              "before": "Low fidelity",
+              "after": "High fidelity"
+            },
+            "start": 84
+          },
+          {
+            "title": "Flow 4",
+            "before": "asset:uploads/wire-45-3.webp",
+            "after": "asset:uploads/35af00a3b4354dd0ba07.jpg",
+            "caption": "Left: the low-fidelity wireframe, structure only. Right: the finished high-fidelity design.",
+            "labels": {
+              "before": "Low fidelity",
+              "after": "High fidelity"
+            },
+            "start": 84
           }
         ],
         "caseLeadScreen": 32,
@@ -312,7 +360,11 @@
           "asset:uploads/rcm-concept-web-services.jpg",
           "asset:uploads/rcm-concept-web-specialties.jpg",
           "asset:uploads/rcm-concept-web-audit.jpg",
-          "asset:uploads/rcm-concept-laptop-wide.jpg"
+          "asset:uploads/rcm-concept-laptop-wide.jpg",
+          "asset:uploads/wire-46-0.webp",
+          "asset:uploads/wire-46-1.webp",
+          "asset:uploads/wire-46-2.webp",
+          "asset:uploads/wire-46-3.webp"
         ],
         "industry": "Healthcare billing",
         "role": "Lead UI/UX designer · Atlantis Tech, USA (remote)",
@@ -322,7 +374,53 @@
         "evidence": "Outcome | Shipped Atlantis RCM billing platform — used daily by the billing team.\nProduct visual | The gallery opens on the product screens; the brand guidelines are in the Brand system tab.\nDesign system | The guidelines document interface elements, typography, colour, and identity applications.",
         "hidden": false,
         "caseLeadScreen": 24,
-        "kind": "client"
+        "kind": "client",
+        "beforeAfter": [
+          {
+            "title": "Flow 1",
+            "before": "asset:uploads/wire-46-0.webp",
+            "after": "asset:uploads/rcm-concept-dashboard.jpg",
+            "caption": "Left: the low-fidelity wireframe, structure only. Right: the finished high-fidelity design.",
+            "labels": {
+              "before": "Low fidelity",
+              "after": "High fidelity"
+            },
+            "start": 84
+          },
+          {
+            "title": "Flow 2",
+            "before": "asset:uploads/wire-46-1.webp",
+            "after": "asset:uploads/rcm-concept-claims.jpg",
+            "caption": "Left: the low-fidelity wireframe, structure only. Right: the finished high-fidelity design.",
+            "labels": {
+              "before": "Low fidelity",
+              "after": "High fidelity"
+            },
+            "start": 84
+          },
+          {
+            "title": "Flow 3",
+            "before": "asset:uploads/wire-46-2.webp",
+            "after": "asset:uploads/rcm-concept-claim-detail.jpg",
+            "caption": "Left: the low-fidelity wireframe, structure only. Right: the finished high-fidelity design.",
+            "labels": {
+              "before": "Low fidelity",
+              "after": "High fidelity"
+            },
+            "start": 84
+          },
+          {
+            "title": "Flow 4",
+            "before": "asset:uploads/wire-46-3.webp",
+            "after": "asset:uploads/rcm-concept-denials.jpg",
+            "caption": "Left: the low-fidelity wireframe, structure only. Right: the finished high-fidelity design.",
+            "labels": {
+              "before": "Low fidelity",
+              "after": "High fidelity"
+            },
+            "start": 84
+          }
+        ]
       },
       {
         "hidden": true,
@@ -2921,7 +3019,11 @@
           "asset:uploads/1fe97375270b1ff1c133.jpg",
           "asset:uploads/f7c552f317eefe1c3fcb.jpg",
           "asset:uploads/6e133993e6d25b070b3c.jpg",
-          "asset:uploads/35af00a3b4354dd0ba07.jpg"
+          "asset:uploads/35af00a3b4354dd0ba07.jpg",
+          "asset:uploads/wire-45-0.webp",
+          "asset:uploads/wire-45-1.webp",
+          "asset:uploads/wire-45-2.webp",
+          "asset:uploads/wire-45-3.webp"
         ],
         "featured": true,
         "industry": "صيدلية",
@@ -2955,6 +3057,50 @@
             "before": "",
             "after": "asset:uploads/kulud-after-product.webp",
             "caption": "صفحة المنتج بعد إعادة التصميم."
+          },
+          {
+            "title": "Flow 1",
+            "before": "asset:uploads/wire-45-0.webp",
+            "after": "asset:uploads/1fe97375270b1ff1c133.jpg",
+            "caption": "يسارًا: المخطط الأولي منخفض الدقة، الهيكل فقط. يمينًا: التصميم النهائي عالي الدقة.",
+            "labels": {
+              "before": "دقة منخفضة",
+              "after": "دقة عالية"
+            },
+            "start": 84
+          },
+          {
+            "title": "Flow 2",
+            "before": "asset:uploads/wire-45-1.webp",
+            "after": "asset:uploads/f7c552f317eefe1c3fcb.jpg",
+            "caption": "يسارًا: المخطط الأولي منخفض الدقة، الهيكل فقط. يمينًا: التصميم النهائي عالي الدقة.",
+            "labels": {
+              "before": "دقة منخفضة",
+              "after": "دقة عالية"
+            },
+            "start": 84
+          },
+          {
+            "title": "Flow 3",
+            "before": "asset:uploads/wire-45-2.webp",
+            "after": "asset:uploads/6e133993e6d25b070b3c.jpg",
+            "caption": "يسارًا: المخطط الأولي منخفض الدقة، الهيكل فقط. يمينًا: التصميم النهائي عالي الدقة.",
+            "labels": {
+              "before": "دقة منخفضة",
+              "after": "دقة عالية"
+            },
+            "start": 84
+          },
+          {
+            "title": "Flow 4",
+            "before": "asset:uploads/wire-45-3.webp",
+            "after": "asset:uploads/35af00a3b4354dd0ba07.jpg",
+            "caption": "يسارًا: المخطط الأولي منخفض الدقة، الهيكل فقط. يمينًا: التصميم النهائي عالي الدقة.",
+            "labels": {
+              "before": "دقة منخفضة",
+              "after": "دقة عالية"
+            },
+            "start": 84
           }
         ],
         "caseLeadScreen": 32,
@@ -3020,7 +3166,11 @@
           "asset:uploads/rcm-concept-web-services.jpg",
           "asset:uploads/rcm-concept-web-specialties.jpg",
           "asset:uploads/rcm-concept-web-audit.jpg",
-          "asset:uploads/rcm-concept-laptop-wide.jpg"
+          "asset:uploads/rcm-concept-laptop-wide.jpg",
+          "asset:uploads/wire-46-0.webp",
+          "asset:uploads/wire-46-1.webp",
+          "asset:uploads/wire-46-2.webp",
+          "asset:uploads/wire-46-3.webp"
         ],
         "industry": "إدارة الإيرادات الطبية",
         "role": "قائد تصميم UI/UX · أتلانتس تك، الولايات المتحدة (عن بُعد)",
@@ -3030,7 +3180,53 @@
         "evidence": "النتيجة | منصة أتلانتس RCM للفوترة بعد الإطلاق — يستخدمها فريق الفوترة يومياً.\nصورة المنتج | يبدأ المعرض بصفحة تطبيق لوحة التحكم من دليل الهوية.\nنظام التصميم | يوثّق الدليل عناصر الواجهة والخطوط والألوان وتطبيقات الهوية.",
         "hidden": false,
         "caseLeadScreen": 24,
-        "kind": "client"
+        "kind": "client",
+        "beforeAfter": [
+          {
+            "title": "Flow 1",
+            "before": "asset:uploads/wire-46-0.webp",
+            "after": "asset:uploads/rcm-concept-dashboard.jpg",
+            "caption": "يسارًا: المخطط الأولي منخفض الدقة، الهيكل فقط. يمينًا: التصميم النهائي عالي الدقة.",
+            "labels": {
+              "before": "دقة منخفضة",
+              "after": "دقة عالية"
+            },
+            "start": 84
+          },
+          {
+            "title": "Flow 2",
+            "before": "asset:uploads/wire-46-1.webp",
+            "after": "asset:uploads/rcm-concept-claims.jpg",
+            "caption": "يسارًا: المخطط الأولي منخفض الدقة، الهيكل فقط. يمينًا: التصميم النهائي عالي الدقة.",
+            "labels": {
+              "before": "دقة منخفضة",
+              "after": "دقة عالية"
+            },
+            "start": 84
+          },
+          {
+            "title": "Flow 3",
+            "before": "asset:uploads/wire-46-2.webp",
+            "after": "asset:uploads/rcm-concept-claim-detail.jpg",
+            "caption": "يسارًا: المخطط الأولي منخفض الدقة، الهيكل فقط. يمينًا: التصميم النهائي عالي الدقة.",
+            "labels": {
+              "before": "دقة منخفضة",
+              "after": "دقة عالية"
+            },
+            "start": 84
+          },
+          {
+            "title": "Flow 4",
+            "before": "asset:uploads/wire-46-3.webp",
+            "after": "asset:uploads/rcm-concept-denials.jpg",
+            "caption": "يسارًا: المخطط الأولي منخفض الدقة، الهيكل فقط. يمينًا: التصميم النهائي عالي الدقة.",
+            "labels": {
+              "before": "دقة منخفضة",
+              "after": "دقة عالية"
+            },
+            "start": 84
+          }
+        ]
       },
       {
         "hidden": true,

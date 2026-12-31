@@ -19,6 +19,7 @@ import ContactSection from './components/ContactSection';
 import UxExtras from './components/UxExtras';
 import PageDeck from './components/PageDeck';
 import { DECK_ON } from './hooks/deck';
+import ClientStrip from './components/ClientStrip';
 
 const AdminApp = lazy(() => import('./admin/Login'));
 const SECTIONS = {
@@ -98,7 +99,7 @@ function PortfolioApp() {
       {DECK_ON ? (
         <main>
           <PageDeck pages={[
-            { id: 'hero', node: <Hero /> },
+            { id: 'hero', node: <><Hero /><ClientStrip /></> },
             ...visible.map(({ id }, i) => {
               const Section = SECTIONS[id];
               return { id, node: <>{<Section />}{i === visible.length - 1 && <Footer />}</> };
@@ -108,6 +109,7 @@ function PortfolioApp() {
       ) : (
         <main style={{ position: 'relative', zIndex: 1 }}>
           <Hero />
+          <ClientStrip />
           {visible.map(({ id }) => {
             const Section = SECTIONS[id];
             return <Section key={id} />;

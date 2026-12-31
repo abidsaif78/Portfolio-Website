@@ -1,0 +1,24 @@
+/* Background-free grayscale client logos that drift right to left; hover pauses the strip and lights one logo. */
+.client-strip { background: rgb(var(--bg-dark-rgb)); padding: clamp(56px, 7vw, 96px) 0 clamp(56px, 7vw, 96px); border-top: 1px solid rgba(var(--text-rgb), 0.08); overflow: hidden; }
+.client-strip-label {
+  text-align: center; margin: 0 0 clamp(28px, 3.4vw, 44px); padding: 0 24px; font: 700 11px var(--font-display); letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--accent);
+}
+.client-strip-track {
+  display: flex; width: max-content; direction: ltr; animation: client-slide 45s linear infinite;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.client-strip:hover .client-strip-track { animation-play-state: paused; }
+.client-strip-list { display: flex; align-items: center; list-style: none; margin: 0; padding: 0; flex-shrink: 0; }
+.client-strip-list li { height: 64px; display: flex; align-items: center; padding: 0 clamp(24px, 3.4vw, 52px); }
+.client-strip-list img { height: 100%; width: auto; max-width: 190px; object-fit: contain; display: block; opacity: 0.42; transition: opacity 0.25s; }
+.client-strip-list li:hover img { opacity: 1; }
+.client-strip-text { font: 800 17px var(--font-display); letter-spacing: -0.01em; white-space: nowrap; color: var(--text-light); opacity: 0.42; transition: opacity 0.25s; }
+.client-strip-list li:hover .client-strip-text { opacity: 1; }
+@keyframes client-slide { to { transform: translateX(-50%); } }
+@media (max-width: 640px) { .client-strip-list li { height: 44px; padding: 0 22px; } .client-strip-text { font-size: 14px; } }
+@media (prefers-reduced-motion: reduce) {
+  .client-strip-track { animation: none; width: auto; flex-wrap: wrap; justify-content: center; -webkit-mask-image: none; mask-image: none; }
+  .client-strip-list[aria-hidden] { display: none; }
+  .client-strip-list { flex-wrap: wrap; justify-content: center; row-gap: 14px; padding: 0 24px; }
+}
