@@ -90,6 +90,7 @@ export default function Hero() {
           <p className="hero-kicker">{t.heroKicker}</p>
           <h1 id="hero-title"><Rich text={t.heroHeading} mark={{ color: 'var(--accent)' }} /></h1>
           <p className="hero-bio">{content.hero.bio}</p>
+          {content.hero.status && <p className="hero-status">{content.hero.status}</p>}
           <div className="hero-actions">
             <a className="hero-btn primary" href={`${import.meta.env.BASE_URL}Abid_Saif_CV.pdf`} download>{lang === 'ar' ? 'تحميل السيرة الذاتية' : 'Download CV'}</a>
             {content.contact.email && <a className="hero-btn" href={`mailto:${content.contact.email}`}>{lang === 'ar' ? 'راسلني' : 'Email me'}</a>}

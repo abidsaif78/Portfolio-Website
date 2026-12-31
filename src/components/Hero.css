@@ -117,3 +117,5 @@ button.hero-btn { background: transparent; cursor: pointer; }
 :root[dir="rtl"] .hero-skim:hover .hero-skim-arrow { transform: scaleX(-1) translateX(4px); }
 .hero-skim:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .hero-skim, .hero-skim-arrow { transition: none; } }
+
+.hero-status { margin: 10px 0 0; max-width: 56ch; font: 500 14px/1.5 var(--font-body); color: var(--text-muted, rgba(255,255,255,.75)); }

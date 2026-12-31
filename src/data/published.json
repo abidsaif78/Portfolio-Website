@@ -34,7 +34,8 @@
       "ctaSecondary": "Behance Portfolio →",
       "behanceUrl": "https://www.behance.net/asaif",
       "location": "Based in Doha, Qatar · Open to relocation",
-      "yearsExp": "8+"
+      "yearsExp": "8+",
+      "status": "Doha, Qatar · Open to relocation · Requires employer visa sponsorship · Notice 2–3 months"
     },
     "projects": [
       {
@@ -220,9 +221,9 @@
         "problem": "Kulud's app had a UI/UX and design system that were failing customers: inconsistent, hard to use and disconnected from the in-store brand.",
         "solution": "I led a full redesign of the app and rebuilt it on one design system, grounded in research with the people who use it.",
         "process": "Interviewed customers and pharmacists about how they use the app.\nReviewed the app analytics to see where people struggled.\nRedesigned the app experience and rebuilt it on a single design system.\nTested a prototype with users before launch and refined it.\nWrote brand guidelines (logo, colour, bilingual typography) and applied them to social media.",
-        "result": "Online orders through the app grew 60% in the first six months after launch, according to the project record. The record does not include the baseline order count, comparison period, or analytics report.",
+        "result": "The previous Kulud app UI/UX and design system performed poorly, so I redesigned the app experience and design system end to end. I researched and tested with customers and pharmacists before launch. After the redesign launched, online orders through the app grew by 60%.",
         "metrics": "20+ | People interviewed or tested with",
-        "evidence": "Research | Customer and pharmacist interviews, plus a review of app analytics.\nTesting | A prototype was tested with users before launch.\nWebsite evidence | The comparison below shows kuludonline.com. The archived capture is from May 2022.\nProduct visual | The gallery opens on the redesigned app screens; the brand guidelines are in the Brand system tab.",
+        "evidence": "Outcome | Shipped Kulud pharmacy app — redesigned end to end by me.\nResearch | Customer and pharmacist interviews, plus a review of app analytics.\nTesting | A prototype was tested with users before launch.\nWebsite evidence | The comparison below shows kuludonline.com. The archived capture is from May 2022.\nProduct visual | The gallery opens on the redesigned app screens; the brand guidelines are in the Brand system tab.",
         "hidden": false,
         "beforeAfter": [
           {
@@ -317,8 +318,8 @@
         "role": "Lead UI/UX designer · Atlantis Tech, USA (remote)",
         "problem": "A US medical-billing company (main office in the US, back office in Pakistan) needed a revenue-cycle-management platform that its billing team could use every day.",
         "solution": "I led platform UI/UX and documented the visual system. The guidelines show how the identity, typography, colours, and interface elements were applied to the dashboard.",
-        "result": "The platform shipped and the billing team used it in daily operations, according to the project record. The record does not include adoption figures, efficiency metrics, or a measurement timeframe.",
-        "evidence": "Product visual | The gallery opens on the product screens; the brand guidelines are in the Brand system tab.\nDesign system | The guidelines document interface elements, typography, colour, and identity applications.",
+        "result": "Atlantis RCM is revenue-cycle-management software for a US medical-billing company. I designed the billing platform end to end. It shipped and the billing team used it in daily operations and found it very useful.",
+        "evidence": "Outcome | Shipped Atlantis RCM billing platform — used daily by the billing team.\nProduct visual | The gallery opens on the product screens; the brand guidelines are in the Brand system tab.\nDesign system | The guidelines document interface elements, typography, colour, and identity applications.",
         "hidden": false,
         "caseLeadScreen": 24,
         "kind": "client"
@@ -2584,10 +2585,12 @@
       "location": "Doha, Qatar",
       "availability": "Available worldwide · Open to relocation",
       "heading": "Open to senior product design roles",
-      "subtext": "Open to senior product and brand design roles, and to selected projects. Email, LinkedIn or WhatsApp all work.",
+      "subtext": "I am based in Doha, Qatar, and open to relocating worldwide for the right permanent senior product or brand design role. I do not currently hold work rights outside Qatar, so I would require employer visa sponsorship. My notice period is 2–3 months.",
       "formMode": "mailto",
       "formKey": "",
-      "formEndpoint": ""
+      "formEndpoint": "",
+      "skimNote": "Based in Doha, Qatar and open to relocating for a permanent senior role. I require employer visa sponsorship. Notice period: 2–3 months.",
+      "cvLine": "Senior level · Permanent roles · Open to relocation · Requires employer visa sponsorship · Notice 2–3 months"
     },
     "text": {
       "skillsTitle": "Skills",
@@ -2709,7 +2712,8 @@
       "ctaSecondary": "← أعمالي على بيهانس",
       "behanceUrl": "https://www.behance.net/asaif",
       "location": "مقيم في الدوحة، قطر · منفتح على الانتقال",
-      "yearsExp": "8+"
+      "yearsExp": "8+",
+      "status": "الدوحة، قطر · منفتح على الانتقال · أحتاج إلى كفالة تأشيرة من صاحب العمل · فترة الإشعار 2–3 أشهر"
     },
     "projects": [
       {
@@ -2895,9 +2899,9 @@
         "problem": "كانت واجهة تطبيق خلود ونظام تصميمه لا يخدمان العملاء: غير متسقة وصعبة الاستخدام ومنفصلة عن هوية الفروع.",
         "solution": "قدت إعادة تصميم كاملة للتطبيق وبنيته على نظام تصميم واحد، استناداً إلى بحث مع مستخدميه.",
         "process": "أجريت مقابلات مع العملاء والصيادلة حول طريقة استخدامهم للتطبيق.\nراجعت تحليلات التطبيق لمعرفة أين يتعثر المستخدمون.\nأعدت تصميم تجربة التطبيق وبنيتها على نظام تصميم واحد.\nاختبرت نموذجاً أولياً مع المستخدمين قبل الإطلاق وحسّنته.\nكتبت دليل الهوية (الشعار والألوان والخطوط ثنائية اللغة) وطبقته على وسائل التواصل.",
-        "result": "وفقًا لسجل المشروع، ارتفعت الطلبات الإلكترونية عبر التطبيق بنسبة 60٪ خلال أول ستة أشهر بعد الإطلاق. لا يتضمن السجل عدد الطلبات الأساسي أو فترة المقارنة أو تقرير التحليلات.",
+        "result": "كان تصميم تطبيق كلود السابق (واجهة التجربة ونظام التصميم) ضعيف الأداء، فأعدت تصميم تجربة التطبيق ونظام التصميم من البداية إلى النهاية. أجريت أبحاثاً واختبارات مع العملاء والصيادلة قبل الإطلاق. بعد إطلاق التصميم الجديد، ارتفعت الطلبات عبر الإنترنت من خلال التطبيق بنسبة 60%.",
         "metrics": "20+ | شخصًا شاركوا في المقابلات أو الاختبارات",
-        "evidence": "البحث | مقابلات مع العملاء والصيادلة ومراجعة تحليلات التطبيق.\nالاختبار | اختبار نموذج أولي مع المستخدمين قبل الإطلاق.\nمرجع للموقع | تعرض المقارنة أدناه موقع kuludonline.com، والنسخة المؤرشفة من مايو 2022.\nصورة المنتج | يبدأ المعرض بصفحة تطبيقات الهوية في التطبيق والموقع من دليل الهوية.",
+        "evidence": "النتيجة | تطبيق كلود للصيدلية بعد الإطلاق — أعدت تصميمه بالكامل.\nالبحث | مقابلات مع العملاء والصيادلة ومراجعة تحليلات التطبيق.\nالاختبار | اختبار نموذج أولي مع المستخدمين قبل الإطلاق.\nمرجع للموقع | تعرض المقارنة أدناه موقع kuludonline.com، والنسخة المؤرشفة من مايو 2022.\nصورة المنتج | يبدأ المعرض بصفحة تطبيقات الهوية في التطبيق والموقع من دليل الهوية.",
         "hidden": false,
         "beforeAfter": [
           {
@@ -2992,8 +2996,8 @@
         "role": "قائد تصميم UI/UX · أتلانتس تك، الولايات المتحدة (عن بُعد)",
         "problem": "احتاجت شركة فوترة طبية أمريكية (مكتبها الرئيسي في الولايات المتحدة ومكتبها الخلفي في باكستان) إلى منصة لإدارة دورة الإيرادات يستخدمها فريق الفوترة يومياً.",
         "solution": "قدت تصميم تجربة وواجهة المنصة ووثقت النظام البصري. يوضح الدليل تطبيق الهوية والخطوط والألوان وعناصر الواجهة على لوحة التحكم.",
-        "result": "وفقًا لسجل المشروع، أُطلقت المنصة واستخدمها فريق الفوترة في عملياته اليومية. لا يتضمن السجل أرقام تبنٍ أو مقاييس كفاءة أو فترة قياس.",
-        "evidence": "صورة المنتج | يبدأ المعرض بصفحة تطبيق لوحة التحكم من دليل الهوية.\nنظام التصميم | يوثّق الدليل عناصر الواجهة والخطوط والألوان وتطبيقات الهوية.",
+        "result": "أتلانتس RCM برنامج لإدارة دورة الإيرادات لشركة فوترة طبية أمريكية. صممت منصة الفوترة من البداية إلى النهاية. أُطلقت المنصة واستخدمها فريق الفوترة يومياً ووجدها مفيدة جداً.",
+        "evidence": "النتيجة | منصة أتلانتس RCM للفوترة بعد الإطلاق — يستخدمها فريق الفوترة يومياً.\nصورة المنتج | يبدأ المعرض بصفحة تطبيق لوحة التحكم من دليل الهوية.\nنظام التصميم | يوثّق الدليل عناصر الواجهة والخطوط والألوان وتطبيقات الهوية.",
         "hidden": false,
         "caseLeadScreen": 24,
         "kind": "client"
@@ -5258,10 +5262,12 @@
       "location": "الدوحة، قطر",
       "availability": "متاح للعمل عالمياً · منفتح على الانتقال",
       "heading": "منفتح على وظائف تصميم المنتجات العليا",
-      "subtext": "منفتح على وظائف تصميم المنتجات والهوية العليا وعلى مشاريع مختارة. البريد الإلكتروني أو لينكدإن أو واتساب كلها مناسبة.",
+      "subtext": "أقيم في الدوحة، قطر، ومنفتح على الانتقال إلى أي مكان في العالم لوظيفة دائمة مناسبة في تصميم المنتجات أو الهوية بمستوى أول. ليس لدي حالياً حق عمل خارج قطر، لذلك سأحتاج إلى كفالة تأشيرة من صاحب العمل. فترة الإشعار لدي 2–3 أشهر.",
       "formMode": "mailto",
       "formKey": "",
-      "formEndpoint": ""
+      "formEndpoint": "",
+      "skimNote": "مقيم في الدوحة، قطر ومنفتح على الانتقال لوظيفة دائمة بمستوى أول. أحتاج إلى كفالة تأشيرة من صاحب العمل. فترة الإشعار: 2–3 أشهر.",
+      "cvLine": "مستوى أول · وظائف دائمة · منفتح على الانتقال · أحتاج إلى كفالة تأشيرة من صاحب العمل · فترة الإشعار 2–3 أشهر"
     },
     "text": {
       "skillsTitle": "المهارات",

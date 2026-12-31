@@ -18,3 +18,4 @@
 .skim-facts b { display: block; }
 .skim-result b { display: inline-block; }
 .skim .skim-facts { padding: 0; margin: 0; width: 100%; box-sizing: border-box; }
+.skim-note { margin: 14px 0 0; font-size: 14px; line-height: 1.55; opacity: .85; }

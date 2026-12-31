@@ -81,6 +81,7 @@ export default function SkimView() {
             })}
           </ol>
           {tools.length > 0 && (<><h3 className="jf-label">{c.tools}</h3><p className="skim-tools">{tools.join(' · ')}</p></>)}
+          {content.contact.skimNote && <p className="skim-note">{content.contact.skimNote}</p>}
           <div className="skim-actions">
             <a className="skim-link" {...callLinkProps(content.contact)}>{callLabel(lang)}</a>
             {link(`mailto:${content.contact.email}`, c.email)}
