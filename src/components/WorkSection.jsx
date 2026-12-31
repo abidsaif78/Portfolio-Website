@@ -1,5 +1,5 @@
 import { motion, useInView } from 'framer-motion';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, lazy, Suspense } from 'react';
 import { useLocale } from '../hooks/useLocale';
 import { useAdmin } from '../hooks/useAdmin';
 import { useLanguage } from '../hooks/useLanguage';
@@ -10,6 +10,9 @@ import { previewFor } from '../data/previews';
 import { projectGallery } from '../data/projectGallery';
 import { projectLink, linkedProjectId } from '../data/projectLink';
 import PdfDownloads from './PdfDownloads';
+import depthMaps from '../data/depthMaps.json';
+import { variant } from '../utils/img';
+const HeroDepth = lazy(() => import('./HeroDepth'));
 import WorkSlides from './WorkSlides';
 import './Work.css';
 
@@ -123,6 +126,33 @@ function Preview({ project, preview, viewLabel, onOpen, position, total, onStep,
         </div>
       )}
     </aside>
+  );
+}
+
+// A grid thumbnail with a depth map tilts in 3D under the pointer (maps come from scripts/make_depth.py).
+const depthFor = (src) => {
+  const stem = (src || '').split('/').pop().replace(/\.[a-z0-9]+$/i, '').replace(/-s$/, '');
+  return depthMaps.includes(stem) ? `${import.meta.env.BASE_URL}depth/${stem}.png` : '';
+};
+
+function GridCard({ project, cover, onOpen, kind }) {
+  const hostRef = useRef(null);
+  const depthSrc = depthFor(cover);
+  const stem = cover.split('/').pop().replace(/\.[a-z0-9]+$/i, '').replace(/-s$/, '');
+  // Small preview copies live in /previews; the full-size texture comes from the uploads folder.
+  const texture = cover.includes('/previews/') ? `${import.meta.env.BASE_URL}uploads/w1600/${stem}.webp` : variant(cover, 1600);
+  return (
+    <li style={tint(project)}>
+      <button type="button" ref={hostRef} onClick={() => onOpen(project)}>
+        {depthSrc ? (
+          <div className="depth-thumb">
+            <img src={cover} alt="" loading="lazy" decoding="async" />
+            <Suspense fallback={null}><HeroDepth className="depth-canvas" src={texture} depthSrc={depthSrc} posX={50} posY={50} hostRef={hostRef} /></Suspense>
+          </div>
+        ) : <img src={cover} alt="" loading="lazy" decoding="async" />}
+        <span><strong>{project.title}</strong><small>{kind}</small></span>
+      </button>
+    </li>
   );
 }
 
@@ -374,12 +404,8 @@ export default function WorkSection() {
       {active && view === 'grid' && (
         <ul className="work-grid">
           {shown.map(project => (
-            <li key={project.id} style={tint(project)}>
-              <button type="button" onClick={() => setModalProject(project)}>
-                <img src={libraryPreview(project, filter).cover} alt="" loading="lazy" decoding="async" />
-                <span><strong>{project.title}</strong><small>{[project.industry || project.category, (KIND_LABEL[lang] || KIND_LABEL.en)[projectKind(project)]].filter(Boolean).join(' · ')}</small></span>
-              </button>
-            </li>
+            <GridCard key={project.id} project={project} cover={libraryPreview(project, filter).cover} onOpen={setModalProject}
+              kind={[project.industry || project.category, (KIND_LABEL[lang] || KIND_LABEL.en)[projectKind(project)]].filter(Boolean).join(' · ')} />
           ))}
         </ul>
       )}
