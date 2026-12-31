@@ -208,9 +208,9 @@ export default function WorkSection() {
   const list = sort === 'role' && rank ? [...matched].sort((a, b) => rankOf(a.id) - rankOf(b.id)) : sort === 'az' ? [...matched].sort((a, b) => shortName(a.title).localeCompare(shortName(b.title))) : matched;
   const countIn = group => projects.filter(p => group === 'all' || inGroup(p, group)).length;
   const restart = () => { setSettling(true); setOffset(0); setActiveId(null); };
-  const canExpand = !desktop && list.length > FIRST_COUNT;
-  // On desktop every project sits in the scrolling window; phones keep the "show all" list.
-  const shown = desktop || expanded ? list : list.slice(0, FIRST_COUNT);
+  // The grid (any screen) and the phone list start with the best 12; a button opens the rest. The desktop list keeps its scrolling window.
+  const canExpand = list.length > FIRST_COUNT && (view === 'grid' || !desktop);
+  const shown = !canExpand || expanded ? list : list.slice(0, FIRST_COUNT);
   const active = shown.find(p => p.id === activeId) || shown[0];
   const maxTop = Math.max(0, shown.length - VISIBLE_ROWS);
   const windowTop = Math.min(Math.max(offset, 0), maxTop);
@@ -435,7 +435,7 @@ export default function WorkSection() {
 
       {canExpand && (
         <button type="button" className="work-more" aria-expanded={expanded} onClick={() => setExpanded(v => !v)}>
-          {expanded ? t.showLess : `${t.showAll} (${list.length})`}
+          {expanded ? t.showLess : `${lang === 'ar' ? 'عرض المزيد من المشاريع' : 'View more projects'} (${list.length - FIRST_COUNT})`}
         </button>
       )}
 
