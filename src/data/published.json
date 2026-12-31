@@ -346,20 +346,20 @@
           "asset:uploads/43b43cb191a9cd92a355.jpg",
           "asset:uploads/a6df3fd01e2cfe866d21.jpg",
           "asset:uploads/c1cd139bbabf2b5a95f2.jpg",
-          "asset:uploads/rcm-concept-dashboard.jpg",
-          "asset:uploads/rcm-concept-claims.jpg",
-          "asset:uploads/rcm-concept-claim-detail.jpg",
-          "asset:uploads/rcm-concept-denials.jpg",
-          "asset:uploads/rcm-concept-eligibility.jpg",
-          "asset:uploads/rcm-concept-payments.jpg",
-          "asset:uploads/rcm-concept-reports.jpg",
-          "asset:uploads/rcm-concept-providers.jpg",
-          "asset:uploads/rcm-concept-work-queue.jpg",
-          "asset:uploads/rcm-concept-settings.jpg",
-          "asset:uploads/rcm-concept-web-home.jpg",
-          "asset:uploads/rcm-concept-web-services.jpg",
-          "asset:uploads/rcm-concept-web-specialties.jpg",
-          "asset:uploads/rcm-concept-web-audit.jpg",
+          "asset:uploads/rcm-concept-dashboard-v2.jpg",
+          "asset:uploads/rcm-concept-claims-v2.jpg",
+          "asset:uploads/rcm-concept-claim-detail-v2.jpg",
+          "asset:uploads/rcm-concept-denials-v2.jpg",
+          "asset:uploads/rcm-concept-eligibility-v2.jpg",
+          "asset:uploads/rcm-concept-payments-v2.jpg",
+          "asset:uploads/rcm-concept-reports-v2.jpg",
+          "asset:uploads/rcm-concept-providers-v2.jpg",
+          "asset:uploads/rcm-concept-work-queue-v2.jpg",
+          "asset:uploads/rcm-concept-settings-v2.jpg",
+          "asset:uploads/rcm-concept-web-home-v2.jpg",
+          "asset:uploads/rcm-concept-web-services-v2.jpg",
+          "asset:uploads/rcm-concept-web-specialties-v2.jpg",
+          "asset:uploads/rcm-concept-web-audit-v2.jpg",
           "asset:uploads/rcm-concept-laptop-wide.jpg",
           "asset:uploads/wire-46-0.webp",
           "asset:uploads/wire-46-1.webp",
@@ -379,7 +379,7 @@
           {
             "title": "Flow 1",
             "before": "asset:uploads/wire-46-0.webp",
-            "after": "asset:uploads/rcm-concept-dashboard.jpg",
+            "after": "asset:uploads/rcm-concept-dashboard-v2.jpg",
             "caption": "Left: the low-fidelity wireframe, structure only. Right: the finished high-fidelity design.",
             "labels": {
               "before": "Low fidelity",
@@ -390,7 +390,7 @@
           {
             "title": "Flow 2",
             "before": "asset:uploads/wire-46-1.webp",
-            "after": "asset:uploads/rcm-concept-claims.jpg",
+            "after": "asset:uploads/rcm-concept-claims-v2.jpg",
             "caption": "Left: the low-fidelity wireframe, structure only. Right: the finished high-fidelity design.",
             "labels": {
               "before": "Low fidelity",
@@ -401,7 +401,7 @@
           {
             "title": "Flow 3",
             "before": "asset:uploads/wire-46-2.webp",
-            "after": "asset:uploads/rcm-concept-claim-detail.jpg",
+            "after": "asset:uploads/rcm-concept-claim-detail-v2.jpg",
             "caption": "Left: the low-fidelity wireframe, structure only. Right: the finished high-fidelity design.",
             "labels": {
               "before": "Low fidelity",
@@ -412,7 +412,7 @@
           {
             "title": "Flow 4",
             "before": "asset:uploads/wire-46-3.webp",
-            "after": "asset:uploads/rcm-concept-denials.jpg",
+            "after": "asset:uploads/rcm-concept-denials-v2.jpg",
             "caption": "Left: the low-fidelity wireframe, structure only. Right: the finished high-fidelity design.",
             "labels": {
               "before": "Low fidelity",
@@ -525,22 +525,22 @@
           "Healthcare",
           "SaaS"
         ],
-        "image": "asset:uploads/rcm-concept-dashboard.jpg",
+        "image": "asset:uploads/rcm-concept-dashboard-v2.jpg",
         "screens": [
           "asset:uploads/wire-46-0.webp",
-          "asset:uploads/rcm-concept-dashboard.jpg",
+          "asset:uploads/rcm-concept-dashboard-v2.jpg",
           "asset:uploads/wire-46-1.webp",
-          "asset:uploads/rcm-concept-claims.jpg",
+          "asset:uploads/rcm-concept-claims-v2.jpg",
           "asset:uploads/wire-46-2.webp",
-          "asset:uploads/rcm-concept-claim-detail.jpg",
+          "asset:uploads/rcm-concept-claim-detail-v2.jpg",
           "asset:uploads/wire-46-3.webp",
-          "asset:uploads/rcm-concept-denials.jpg",
-          "asset:uploads/rcm-concept-eligibility.jpg",
-          "asset:uploads/rcm-concept-payments.jpg",
-          "asset:uploads/rcm-concept-reports.jpg",
-          "asset:uploads/rcm-concept-providers.jpg",
-          "asset:uploads/rcm-concept-work-queue.jpg",
-          "asset:uploads/rcm-concept-settings.jpg"
+          "asset:uploads/rcm-concept-denials-v2.jpg",
+          "asset:uploads/rcm-concept-eligibility-v2.jpg",
+          "asset:uploads/rcm-concept-payments-v2.jpg",
+          "asset:uploads/rcm-concept-reports-v2.jpg",
+          "asset:uploads/rcm-concept-providers-v2.jpg",
+          "asset:uploads/rcm-concept-work-queue-v2.jpg",
+          "asset:uploads/rcm-concept-settings-v2.jpg"
         ],
         "role": "UI/UX designer (self-initiated concept)",
         "problem": "Billing teams need to see claim health, find denied claims and know the next action without digging through tables.",
@@ -553,7 +553,7 @@
           {
             "title": "Flow 1",
             "before": "asset:uploads/wire-46-0.webp",
-            "after": "asset:uploads/rcm-concept-dashboard.jpg",
+            "after": "asset:uploads/rcm-concept-dashboard-v2.jpg",
             "caption": "Left: the low-fidelity wireframe, structure only. Right: the finished high-fidelity design.",
             "labels": {
               "before": "Low fidelity",
@@ -564,7 +564,7 @@
           {
             "title": "Flow 2",
             "before": "asset:uploads/wire-46-1.webp",
-            "after": "asset:uploads/rcm-concept-claims.jpg",
+            "after": "asset:uploads/rcm-concept-claims-v2.jpg",
             "caption": "Left: the low-fidelity wireframe, structure only. Right: the finished high-fidelity design.",
             "labels": {
               "before": "Low fidelity",
@@ -575,7 +575,7 @@
           {
             "title": "Flow 3",
             "before": "asset:uploads/wire-46-2.webp",
-            "after": "asset:uploads/rcm-concept-claim-detail.jpg",
+            "after": "asset:uploads/rcm-concept-claim-detail-v2.jpg",
             "caption": "Left: the low-fidelity wireframe, structure only. Right: the finished high-fidelity design.",
             "labels": {
               "before": "Low fidelity",
@@ -586,7 +586,7 @@
           {
             "title": "Flow 4",
             "before": "asset:uploads/wire-46-3.webp",
-            "after": "asset:uploads/rcm-concept-denials.jpg",
+            "after": "asset:uploads/rcm-concept-denials-v2.jpg",
             "caption": "Left: the low-fidelity wireframe, structure only. Right: the finished high-fidelity design.",
             "labels": {
               "before": "Low fidelity",
@@ -3140,20 +3140,20 @@
           "asset:uploads/43b43cb191a9cd92a355.jpg",
           "asset:uploads/a6df3fd01e2cfe866d21.jpg",
           "asset:uploads/c1cd139bbabf2b5a95f2.jpg",
-          "asset:uploads/rcm-concept-dashboard.jpg",
-          "asset:uploads/rcm-concept-claims.jpg",
-          "asset:uploads/rcm-concept-claim-detail.jpg",
-          "asset:uploads/rcm-concept-denials.jpg",
-          "asset:uploads/rcm-concept-eligibility.jpg",
-          "asset:uploads/rcm-concept-payments.jpg",
-          "asset:uploads/rcm-concept-reports.jpg",
-          "asset:uploads/rcm-concept-providers.jpg",
-          "asset:uploads/rcm-concept-work-queue.jpg",
-          "asset:uploads/rcm-concept-settings.jpg",
-          "asset:uploads/rcm-concept-web-home.jpg",
-          "asset:uploads/rcm-concept-web-services.jpg",
-          "asset:uploads/rcm-concept-web-specialties.jpg",
-          "asset:uploads/rcm-concept-web-audit.jpg",
+          "asset:uploads/rcm-concept-dashboard-v2.jpg",
+          "asset:uploads/rcm-concept-claims-v2.jpg",
+          "asset:uploads/rcm-concept-claim-detail-v2.jpg",
+          "asset:uploads/rcm-concept-denials-v2.jpg",
+          "asset:uploads/rcm-concept-eligibility-v2.jpg",
+          "asset:uploads/rcm-concept-payments-v2.jpg",
+          "asset:uploads/rcm-concept-reports-v2.jpg",
+          "asset:uploads/rcm-concept-providers-v2.jpg",
+          "asset:uploads/rcm-concept-work-queue-v2.jpg",
+          "asset:uploads/rcm-concept-settings-v2.jpg",
+          "asset:uploads/rcm-concept-web-home-v2.jpg",
+          "asset:uploads/rcm-concept-web-services-v2.jpg",
+          "asset:uploads/rcm-concept-web-specialties-v2.jpg",
+          "asset:uploads/rcm-concept-web-audit-v2.jpg",
           "asset:uploads/rcm-concept-laptop-wide.jpg",
           "asset:uploads/wire-46-0.webp",
           "asset:uploads/wire-46-1.webp",
@@ -3173,7 +3173,7 @@
           {
             "title": "Flow 1",
             "before": "asset:uploads/wire-46-0.webp",
-            "after": "asset:uploads/rcm-concept-dashboard.jpg",
+            "after": "asset:uploads/rcm-concept-dashboard-v2.jpg",
             "caption": "يسارًا: المخطط الأولي منخفض الدقة، الهيكل فقط. يمينًا: التصميم النهائي عالي الدقة.",
             "labels": {
               "before": "دقة منخفضة",
@@ -3184,7 +3184,7 @@
           {
             "title": "Flow 2",
             "before": "asset:uploads/wire-46-1.webp",
-            "after": "asset:uploads/rcm-concept-claims.jpg",
+            "after": "asset:uploads/rcm-concept-claims-v2.jpg",
             "caption": "يسارًا: المخطط الأولي منخفض الدقة، الهيكل فقط. يمينًا: التصميم النهائي عالي الدقة.",
             "labels": {
               "before": "دقة منخفضة",
@@ -3195,7 +3195,7 @@
           {
             "title": "Flow 3",
             "before": "asset:uploads/wire-46-2.webp",
-            "after": "asset:uploads/rcm-concept-claim-detail.jpg",
+            "after": "asset:uploads/rcm-concept-claim-detail-v2.jpg",
             "caption": "يسارًا: المخطط الأولي منخفض الدقة، الهيكل فقط. يمينًا: التصميم النهائي عالي الدقة.",
             "labels": {
               "before": "دقة منخفضة",
@@ -3206,7 +3206,7 @@
           {
             "title": "Flow 4",
             "before": "asset:uploads/wire-46-3.webp",
-            "after": "asset:uploads/rcm-concept-denials.jpg",
+            "after": "asset:uploads/rcm-concept-denials-v2.jpg",
             "caption": "يسارًا: المخطط الأولي منخفض الدقة، الهيكل فقط. يمينًا: التصميم النهائي عالي الدقة.",
             "labels": {
               "before": "دقة منخفضة",
@@ -3319,22 +3319,22 @@
           "رعاية صحية",
           "SaaS"
         ],
-        "image": "asset:uploads/rcm-concept-dashboard.jpg",
+        "image": "asset:uploads/rcm-concept-dashboard-v2.jpg",
         "screens": [
           "asset:uploads/wire-46-0.webp",
-          "asset:uploads/rcm-concept-dashboard.jpg",
+          "asset:uploads/rcm-concept-dashboard-v2.jpg",
           "asset:uploads/wire-46-1.webp",
-          "asset:uploads/rcm-concept-claims.jpg",
+          "asset:uploads/rcm-concept-claims-v2.jpg",
           "asset:uploads/wire-46-2.webp",
-          "asset:uploads/rcm-concept-claim-detail.jpg",
+          "asset:uploads/rcm-concept-claim-detail-v2.jpg",
           "asset:uploads/wire-46-3.webp",
-          "asset:uploads/rcm-concept-denials.jpg",
-          "asset:uploads/rcm-concept-eligibility.jpg",
-          "asset:uploads/rcm-concept-payments.jpg",
-          "asset:uploads/rcm-concept-reports.jpg",
-          "asset:uploads/rcm-concept-providers.jpg",
-          "asset:uploads/rcm-concept-work-queue.jpg",
-          "asset:uploads/rcm-concept-settings.jpg"
+          "asset:uploads/rcm-concept-denials-v2.jpg",
+          "asset:uploads/rcm-concept-eligibility-v2.jpg",
+          "asset:uploads/rcm-concept-payments-v2.jpg",
+          "asset:uploads/rcm-concept-reports-v2.jpg",
+          "asset:uploads/rcm-concept-providers-v2.jpg",
+          "asset:uploads/rcm-concept-work-queue-v2.jpg",
+          "asset:uploads/rcm-concept-settings-v2.jpg"
         ],
         "role": "مصمم UI/UX (مفهوم ذاتي)",
         "problem": "تحتاج فرق الفوترة إلى رؤية صحة المطالبات وإيجاد المطالبات المرفوضة ومعرفة الإجراء التالي دون البحث في الجداول.",
@@ -3347,7 +3347,7 @@
           {
             "title": "Flow 1",
             "before": "asset:uploads/wire-46-0.webp",
-            "after": "asset:uploads/rcm-concept-dashboard.jpg",
+            "after": "asset:uploads/rcm-concept-dashboard-v2.jpg",
             "caption": "يسارًا: المخطط الأولي منخفض الدقة، الهيكل فقط. يمينًا: التصميم النهائي عالي الدقة.",
             "labels": {
               "before": "دقة منخفضة",
@@ -3358,7 +3358,7 @@
           {
             "title": "Flow 2",
             "before": "asset:uploads/wire-46-1.webp",
-            "after": "asset:uploads/rcm-concept-claims.jpg",
+            "after": "asset:uploads/rcm-concept-claims-v2.jpg",
             "caption": "يسارًا: المخطط الأولي منخفض الدقة، الهيكل فقط. يمينًا: التصميم النهائي عالي الدقة.",
             "labels": {
               "before": "دقة منخفضة",
@@ -3369,7 +3369,7 @@
           {
             "title": "Flow 3",
             "before": "asset:uploads/wire-46-2.webp",
-            "after": "asset:uploads/rcm-concept-claim-detail.jpg",
+            "after": "asset:uploads/rcm-concept-claim-detail-v2.jpg",
             "caption": "يسارًا: المخطط الأولي منخفض الدقة، الهيكل فقط. يمينًا: التصميم النهائي عالي الدقة.",
             "labels": {
               "before": "دقة منخفضة",
@@ -3380,7 +3380,7 @@
           {
             "title": "Flow 4",
             "before": "asset:uploads/wire-46-3.webp",
-            "after": "asset:uploads/rcm-concept-denials.jpg",
+            "after": "asset:uploads/rcm-concept-denials-v2.jpg",
             "caption": "يسارًا: المخطط الأولي منخفض الدقة، الهيكل فقط. يمينًا: التصميم النهائي عالي الدقة.",
             "labels": {
               "before": "دقة منخفضة",

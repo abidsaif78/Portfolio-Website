@@ -10,13 +10,13 @@
 }
 .client-strip:hover .client-strip-track { animation-play-state: paused; }
 .client-strip-list { display: flex; align-items: center; list-style: none; margin: 0; padding: 0; flex-shrink: 0; }
-.client-strip-list li { height: 64px; display: flex; align-items: center; padding: 0 clamp(24px, 3.4vw, 52px); }
-.client-strip-list img { height: 100%; width: auto; max-width: 190px; object-fit: contain; display: block; opacity: 0.42; transition: opacity 0.25s; }
+.client-strip-list li { height: 48px; display: flex; align-items: center; padding: 0 clamp(24px, 3.4vw, 52px); }
+.client-strip-list img { height: 100%; width: auto; max-width: 150px; object-fit: contain; display: block; opacity: 0.42; transition: opacity 0.25s; }
 .client-strip-list li:hover img { opacity: 1; }
-.client-strip-text { font: 800 17px var(--font-display); letter-spacing: -0.01em; white-space: nowrap; color: var(--text-light); opacity: 0.42; transition: opacity 0.25s; }
+.client-strip-text { font: 800 22px/48px var(--font-display); letter-spacing: -0.01em; white-space: nowrap; color: var(--text-light); opacity: 0.42; transition: opacity 0.25s; }
 .client-strip-list li:hover .client-strip-text { opacity: 1; }
 @keyframes client-slide { to { transform: translateX(-50%); } }
-@media (max-width: 640px) { .client-strip-list li { height: 44px; padding: 0 22px; } .client-strip-text { font-size: 14px; } }
+@media (max-width: 640px) { .client-strip-list li { height: 36px; padding: 0 22px; } .client-strip-text { font: 800 17px/36px var(--font-display); } }
 @media (prefers-reduced-motion: reduce) {
   .client-strip-track { animation: none; width: auto; flex-wrap: wrap; justify-content: center; -webkit-mask-image: none; mask-image: none; }
   .client-strip-list[aria-hidden] { display: none; }
